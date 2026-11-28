@@ -19,7 +19,7 @@ NOTORYX Core Ham is the amateur radio (FCC Part 97) edition of NOTORYX Core. Pai
 
 > **Status: test builds.** The newest is always at the top of **[the releases page](https://github.com/TheLogsAreScreaming/NOTORYX-Core-Ham-Releases/releases)**. The app and firmware pass automated tests and a mesh simulator, but have **not been tested on the air yet**. Use them only on a bench with dummy loads or minimum power until they have been. Everything you send is readable by anyone: that's the law on amateur bands, not a bug.
 >
-> The newest firmware is **[firmware test 4](https://github.com/TheLogsAreScreaming/NOTORYX-Core-Ham-Releases/releases/tag/v1.18.0-ham-test.4)**.
+> The newest firmware is **[firmware test 5](https://github.com/TheLogsAreScreaming/NOTORYX-Core-Ham-Releases/releases/tag/v1.18.0-ham-test.5)** (54 of 77 board targets compiled; two boards excluded due to build errors).
 
 ## What makes it a ham app
 
@@ -54,7 +54,7 @@ The NOTORYX Ham firmware isn't compatible with ordinary MeshCore on the air. Eve
 
 The Station G2 and G3 Bluetooth companion is in [firmware test 3](https://github.com/TheLogsAreScreaming/NOTORYX-Core-Ham-Releases/releases/tag/v1.18.0-ham-test.3).
 
-**Compiled but never flashed:** [firmware test 4](https://github.com/TheLogsAreScreaming/NOTORYX-Core-Ham-Releases/releases/tag/v1.18.0-ham-test.4) adds companion and repeater builds for 14 more boards: Heltec V3, Heltec Wireless Stick Lite V3, Seeed SenseCAP Solar Node, Seeed Wio Tracker L1, Seeed Xiao nRF52 kit, Seeed Xiao S3, LilyGO T-Beam (SX1262 or SX1276), LilyGO T-Beam S3, nRF52 Pro Micro DIY, LilyGO T-Echo, LilyGO T-LoRa V2.1-1.6, LilyGO T3-S3 (SX1262 or SX1276), LilyGO T-Deck and RAK WisMesh Tag. None has been run on its board yet, so they may not boot.
+**Compiled but never flashed** ([firmware test 5](https://github.com/TheLogsAreScreaming/NOTORYX-Core-Ham-Releases/releases/tag/v1.18.0-ham-test.5)): Heltec V3, Heltec Wireless Stick Lite V3, Seeed SenseCAP Solar Node, Seeed Wio Tracker L1, Seeed Xiao nRF52 kit, Seeed Xiao S3, LilyGO T-Beam (SX1262 or SX1276), LilyGO T-Beam S3, nRF52 Pro Micro DIY, LilyGO T-Echo, LilyGO T-LoRa V2.1-1.6, LilyGO T3-S3 (SX1262 or SX1276), LilyGO T-Deck and RAK WisMesh Tag, plus many more boards added in test 5. None has been run on its board yet, so they may not boot.
 
 Companion builds can be flashed from the browser with the **[web flasher](https://www.meshmayhem.org/hamwebflasher/)**. The firmware's transmit power is the radio chip's setting; boards with an amplifier put out more, so use the least power that works.
 
