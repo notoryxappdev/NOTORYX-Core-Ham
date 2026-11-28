@@ -2140,6 +2140,20 @@ class _MessageBubble extends StatelessWidget {
                                       color: MeshPalette.warn,
                                     ),
                                   ),
+                                  const SizedBox(width: 3),
+                                  GestureDetector(
+                                    onTap: () => context
+                                        .read<MeshCoreConnector>()
+                                        .stopRetrying(message),
+                                    child: Tooltip(
+                                      message: context.l10n.chat_stopRetrying,
+                                      child: Icon(
+                                        Icons.cancel_outlined,
+                                        size: 12 * textScale,
+                                        color: MeshPalette.warn,
+                                      ),
+                                    ),
+                                  ),
                                 ],
                                 if (enableTracing &&
                                     message.tripTimeMs != null &&
