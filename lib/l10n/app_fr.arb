@@ -4449,6 +4449,7 @@
   "a11y_sendLocation": "Envoyer ma position",
   "a11y_toggleFlash": "Lampe torche",
   "a11y_switchCamera": "Changer de caméra",
+  "a11y_photoLibrary": "Médiathèque",
   "los_worst": "PIRE",
   "los_selectedObstruction": "Obstacle sélectionné",
   "bastionHome_stationOk": "Nom du nœud et bande corrects",
