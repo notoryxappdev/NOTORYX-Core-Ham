@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../l10n/l10n.dart';
@@ -30,6 +31,9 @@ class QrScannerWidget extends StatefulWidget {
   /// Whether to show the camera switch button
   final bool showCameraSwitchButton;
 
+  /// Whether to show the photo library button
+  final bool showPhotoLibraryButton;
+
   /// Custom overlay widget (defaults to scan window frame)
   final Widget? overlay;
 
@@ -49,6 +53,7 @@ class QrScannerWidget extends StatefulWidget {
     this.onValidationFailed,
     this.showFlashButton = true,
     this.showCameraSwitchButton = true,
+    this.showPhotoLibraryButton = true,
     this.overlay,
     this.instructions,
     this.continuousScanning = false,
@@ -231,6 +236,14 @@ class _QrScannerWidgetState extends State<QrScannerWidget>
     );
   }
 
+  Future<void> _pickFromGallery() async {
+    final file = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (file == null) return;
+    final capture = await _controller.analyzeImage(file.path);
+    if (capture == null || !mounted) return;
+    _handleDetection(capture);
+  }
+
   Widget _buildControls(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -254,7 +267,20 @@ class _QrScannerWidgetState extends State<QrScannerWidget>
               );
             },
           ),
-        if (widget.showFlashButton && widget.showCameraSwitchButton)
+        if (widget.showFlashButton && widget.showPhotoLibraryButton)
+          const SizedBox(width: 24),
+        if (widget.showPhotoLibraryButton)
+          IconButton.filled(
+            tooltip: context.l10n.a11y_photoLibrary,
+            onPressed: _pickFromGallery,
+            icon: const Icon(Icons.photo_library_outlined),
+            style: IconButton.styleFrom(
+              backgroundColor: Colors.black54,
+              foregroundColor: Colors.white,
+            ),
+          ),
+        if ((widget.showFlashButton || widget.showPhotoLibraryButton) &&
+            widget.showCameraSwitchButton)
           const SizedBox(width: 24),
         if (widget.showCameraSwitchButton)
           IconButton.filled(
