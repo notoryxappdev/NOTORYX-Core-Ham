@@ -4320,6 +4320,7 @@
   "a11y_sendLocation": "发送我的位置",
   "a11y_toggleFlash": "手电筒",
   "a11y_switchCamera": "切换摄像头",
+  "a11y_photoLibrary": "照片图库",
   "los_worst": "最差",
   "los_selectedObstruction": "选中的障碍物",
   "bastionHome_stationOk": "节点名称和频段正常",
