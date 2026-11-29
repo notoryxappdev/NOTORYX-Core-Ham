@@ -9018,6 +9018,13 @@ class AppLocalizationsJa extends AppLocalizations {
       'メッセージ内のリンクのタイトルを表示します。既定はオフ：ページを取得するとそのサイトに IP アドレスが伝わります。';
 
   @override
+  String get settings_shareNetworkStats => 'Share network stats';
+
+  @override
+  String get settings_shareNetworkStatsHint =>
+      'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names, call signs or locations. Off by default: sending tells that site your IP address.';
+
+  @override
   String get guide_title => 'フィールドガイド';
 
   @override

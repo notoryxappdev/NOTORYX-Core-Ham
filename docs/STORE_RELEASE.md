@@ -18,7 +18,8 @@ These are the steps that need the maintainer's own accounts. Everything the repo
 5. Privacy policy URL: publish `docs/PRIVACY_POLICY.md` on a public page (for example GitHub Pages on the releases repo) and paste the link.
 6. **Data safety:**
    - Location is used on the device for maps and positions. It's shared over the mesh only when the user sends it, and with an MQTT broker only if observer sharing is on.
-   - No ads, no analytics.
+   - No ads, and no analytics about how the app is used.
+   - Network stats sharing is off by default. When the user turns it on, the app sends packet counts, best signal, most hops and short scrambled node IDs to sentinel.meshmayhem.org. No messages, names, call signs or locations.
    - MQTT credentials stay on the device.
 7. **Permission declarations:**
    - Foreground service type `connectedDevice` (radio link).

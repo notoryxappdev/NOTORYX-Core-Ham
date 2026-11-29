@@ -123,6 +123,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   const AnalyzerCard(),
                   const LinkPreviewsCard(),
+                  const ShareNetworkStatsCard(),
                   const SignPostsCard(),
                   const SizedBox(height: MeshSpace.md),
                   const ReactionsOverRadioCard(),
@@ -2411,6 +2412,28 @@ class LinkPreviewsCard extends StatelessWidget {
         subtitle: Text(l10n.settings_linkPreviewsHint),
         value: settings.settings.linkPreviews,
         onChanged: settings.setLinkPreviews,
+      ),
+    );
+  }
+}
+
+/// Opt-in network stats sharing, with what is sent spelled out.
+class ShareNetworkStatsCard extends StatelessWidget {
+  const ShareNetworkStatsCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<AppSettingsService>();
+    final l10n = context.l10n;
+    return MeshCard(
+      padding: EdgeInsets.zero,
+      child: SwitchListTile(
+        key: const ValueKey('share-network-stats'),
+        secondary: const Icon(Icons.insights),
+        title: Text(l10n.settings_shareNetworkStats),
+        subtitle: Text(l10n.settings_shareNetworkStatsHint),
+        value: settings.settings.shareNetworkStats,
+        onChanged: settings.setShareNetworkStats,
       ),
     );
   }

@@ -15757,6 +15757,18 @@ abstract class AppLocalizations {
   /// **'Shows the title of a link in a message. Off by default: fetching the page tells that site your IP address.'**
   String get settings_linkPreviewsHint;
 
+  /// No description provided for @settings_shareNetworkStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Share network stats'**
+  String get settings_shareNetworkStats;
+
+  /// No description provided for @settings_shareNetworkStatsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names, call signs or locations. Off by default: sending tells that site your IP address.'**
+  String get settings_shareNetworkStatsHint;
+
   /// No description provided for @guide_title.
   ///
   /// In en, this message translates to:
