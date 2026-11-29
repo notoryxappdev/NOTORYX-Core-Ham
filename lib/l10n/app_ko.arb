@@ -4449,6 +4449,7 @@
   "a11y_sendLocation": "내 위치 보내기",
   "a11y_toggleFlash": "손전등",
   "a11y_switchCamera": "카메라 전환",
+  "a11y_photoLibrary": "사진 라이브러리",
   "los_worst": "최악",
   "los_selectedObstruction": "선택한 장애물",
   "bastionHome_stationOk": "노드 이름과 대역이 정상입니다",
