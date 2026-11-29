@@ -4449,6 +4449,7 @@
   "a11y_sendLocation": "Invia la mia posizione",
   "a11y_toggleFlash": "Torcia",
   "a11y_switchCamera": "Cambia fotocamera",
+  "a11y_photoLibrary": "Libreria foto",
   "los_worst": "PEGGIORE",
   "los_selectedObstruction": "Ostacolo selezionato",
   "bastionHome_stationOk": "Nome del nodo e banda corretti",
