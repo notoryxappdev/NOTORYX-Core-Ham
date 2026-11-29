@@ -8832,6 +8832,13 @@ class AppLocalizationsZh extends AppLocalizations {
       '显示消息中链接的标题。默认关闭：获取页面会让该网站得知你的 IP 地址。';
 
   @override
+  String get settings_shareNetworkStats => 'Share network stats';
+
+  @override
+  String get settings_shareNetworkStatsHint =>
+      'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names, call signs or locations. Off by default: sending tells that site your IP address.';
+
+  @override
   String get guide_title => '野外指南';
 
   @override

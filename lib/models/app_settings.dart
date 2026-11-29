@@ -162,6 +162,11 @@ class AppSettings {
   /// fetching tells the site your IP address.
   final bool linkPreviews;
 
+  /// Send a small summary of what the radio hears (packet count, best
+  /// signal, most hops, short node hashes) for the live network numbers
+  /// on the site. Off by default: sending tells the site your IP address.
+  final bool shareNetworkStats;
+
   /// Reconnect to the last radio by itself when the app opens.
   final bool autoConnectRadio;
 
@@ -306,6 +311,7 @@ class AppSettings {
     this.batterySaver = false,
     this.refreshRate = 'normal',
     this.linkPreviews = false,
+    this.shareNetworkStats = false,
     this.autoConnectRadio = false,
     this.mapShowTelemetry = false,
     this.staleAfterHours = 24,
@@ -402,6 +408,7 @@ class AppSettings {
       'battery_saver': batterySaver,
       'refresh_rate': refreshRate,
       'link_previews': linkPreviews,
+      'share_network_stats': shareNetworkStats,
       'auto_connect_radio': autoConnectRadio,
       'map_show_telemetry': mapShowTelemetry,
       'stale_after_hours': staleAfterHours,
@@ -534,6 +541,7 @@ class AppSettings {
       batterySaver: json['battery_saver'] as bool? ?? false,
       refreshRate: json['refresh_rate'] as String? ?? 'normal',
       linkPreviews: json['link_previews'] as bool? ?? false,
+      shareNetworkStats: json['share_network_stats'] as bool? ?? false,
       autoConnectRadio: json['auto_connect_radio'] as bool? ?? false,
       mapShowTelemetry: json['map_show_telemetry'] as bool? ?? false,
       staleAfterHours: json['stale_after_hours'] as int? ?? 24,
@@ -675,6 +683,7 @@ class AppSettings {
     bool? batterySaver,
     String? refreshRate,
     bool? linkPreviews,
+    bool? shareNetworkStats,
     bool? autoConnectRadio,
     bool? mapShowTelemetry,
     int? staleAfterHours,
@@ -769,6 +778,7 @@ class AppSettings {
       batterySaver: batterySaver ?? this.batterySaver,
       refreshRate: refreshRate ?? this.refreshRate,
       linkPreviews: linkPreviews ?? this.linkPreviews,
+      shareNetworkStats: shareNetworkStats ?? this.shareNetworkStats,
       autoConnectRadio: autoConnectRadio ?? this.autoConnectRadio,
       mapShowTelemetry: mapShowTelemetry ?? this.mapShowTelemetry,
       staleAfterHours: staleAfterHours ?? this.staleAfterHours,

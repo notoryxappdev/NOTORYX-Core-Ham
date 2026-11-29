@@ -5685,6 +5685,8 @@
   "pathFilter_useCommand": "Use command",
   "settings_linkPreviews": "Link previews",
   "settings_linkPreviewsHint": "Shows the title of a link in a message. Off by default: fetching the page tells that site your IP address.",
+  "settings_shareNetworkStats": "Share network stats",
+  "settings_shareNetworkStatsHint": "Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names, call signs or locations. Off by default: sending tells that site your IP address.",
   "guide_title": "Field guide",
   "guide_subtitle": "Basics, cold-weather batteries, solar and antennas",
   "guide_secMesh": "Getting on the mesh",

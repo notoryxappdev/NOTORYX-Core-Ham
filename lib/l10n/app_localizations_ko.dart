@@ -9030,6 +9030,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '메시지 속 링크의 제목을 보여 줍니다. 기본값은 꺼짐: 페이지를 가져오면 그 사이트에 IP 주소가 알려집니다.';
 
   @override
+  String get settings_shareNetworkStats => 'Share network stats';
+
+  @override
+  String get settings_shareNetworkStatsHint =>
+      'Every few minutes, sends meshmayhem.org a count of the packets your radio heard, the best signal, the most hops and a short scrambled ID for each node heard, for the live network numbers on the site. Never messages, names, call signs or locations. Off by default: sending tells that site your IP address.';
+
+  @override
   String get guide_title => '현장 가이드';
 
   @override

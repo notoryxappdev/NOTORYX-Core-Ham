@@ -1,6 +1,6 @@
 # NOTORYX Core Ham privacy policy (release review draft)
 
-**Last reviewed:** November 9, 2026  
+**Last reviewed:** November 28, 2026  
 **Status:** Draft for code and distribution review before public release.
 
 ## About NOTORYX Core Ham
@@ -37,6 +37,12 @@ Permissions can be managed through the phone's settings, although denying a perm
 ## Third-party network services
 
 Depending on the features and settings used, the app may request map tiles from OpenStreetMap or Stadia Maps, terrain elevation from Open-Meteo, trail and place data from the OpenStreetMap Overpass service when you download an area for trail routing, optional models from Hugging Face, and GIF results from Giphy. Those requests can reveal your IP address and relevant request data (for example, map tile coordinates, selected path coordinates or a GIF search query) to the provider. Review each provider's privacy policy before using the feature.
+
+**Network stats sharing** is off unless you turn it on (Settings → Share network stats). While it is on, every few minutes the app sends sentinel.meshmayhem.org a summary of the amateur frames your radio heard: how many packets, the best signal, the most hops and a short scrambled ID for each node whose advert it heard, so a node heard by several people is counted once. The totals are shown on meshmayhem.org. No message text, names, call signs, keys or locations are sent, and nothing identifies you or your radio, but the server sees your IP address. It keeps a scrambled form of that address for a day to limit how often one address can send, and the summaries for 30 days. Turning the feature off stops sending and drops anything not yet sent. This goes over the internet only; it never makes your radio transmit.
+
+## What NOTORYX Core Ham doesn't do
+
+No account, no advertising, no crash reporting and no analytics about how you use the app. The developers receive nothing unless you turn on network stats sharing or send it yourself, for example by attaching an exported log to an issue.
 
 ## Diagnostics and data removal
 

@@ -86,6 +86,7 @@ import 'services/corescope.dart';
 import 'services/my_sensors_service.dart';
 import 'services/network_scan_service.dart';
 import 'services/rx_log_service.dart';
+import 'services/network_stats_sharing_service.dart';
 import 'services/wardrive_service.dart';
 import 'services/timeline_service.dart';
 import 'services/track_log_service.dart';
@@ -324,6 +325,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
   late final WardriveService _wardrive;
   late final NetworkScanService _networkScan;
   late final RxLogService _rxLog;
+  late final NetworkStatsSharingService _networkStatsSharing;
   late final FavoriteReturnService _favoriteReturn;
   late final NetworkChangeService _networkChanges;
   late final NodeJournalService _nodeJournal;
@@ -397,6 +399,10 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
     )..load();
     _sosRelay = SosRelayService.forConnector(widget.connector)..load();
     _rxLog = RxLogService(widget.connector.rxPackets);
+    _networkStatsSharing = NetworkStatsSharingService(
+      widget.connector.rxPackets,
+      enabled: () => widget.appSettingsService.settings.shareNetworkStats,
+    );
     _favoriteReturn = FavoriteReturnService(
       widget.connector,
       quietHours: () => widget.appSettingsService.settings.favoriteReturnHours,
@@ -531,6 +537,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
   @override
   void dispose() {
     _rxLog.dispose();
+    _networkStatsSharing.dispose();
     _favoriteReturn.dispose();
     _networkChanges.dispose();
     _nodeJournal.dispose();
