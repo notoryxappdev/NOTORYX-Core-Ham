@@ -1,50 +1,33 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
 import '../models/contact.dart';
 import '../utils/app_logger.dart';
-import 'secure_prefs.dart';
+import 'contact_database.dart';
 
 class ContactStore {
-  static const String _keyPrefix = 'contacts';
-
   String publicKeyHex = '';
   set setPublicKeyHex(String value) =>
       publicKeyHex = value.length > 10 ? value.substring(0, 10) : '';
 
-  String get keyFor => '$_keyPrefix$publicKeyHex';
+  ContactDatabase? _contactDb;
+  String _lastDbKey = '';
+
+  ContactDatabase _db() {
+    if (_contactDb == null || _lastDbKey != publicKeyHex) {
+      _contactDb?.close();
+      _contactDb = ContactDatabase(publicKeyHex);
+      _lastDbKey = publicKeyHex;
+    }
+    return _contactDb!;
+  }
 
   Future<List<Contact>> loadContacts() async {
     if (publicKeyHex.isEmpty) {
       appLogger.warn('Public key hex is not set. Cannot load contacts.');
       return [];
     }
-    String? jsonString = SecurePrefs.getString(keyFor);
-    if (jsonString == null || jsonString.isEmpty) {
-      // Attempt migration from legacy unscoped key on first load
-      final legacyJsonString = SecurePrefs.getString(_keyPrefix);
-      SecurePrefs.remove(_keyPrefix);
-      if (legacyJsonString != null && legacyJsonString.isNotEmpty) {
-        appLogger.info(
-          'Migrating contacts from legacy key $_keyPrefix to scoped key $keyFor',
-        );
-        await SecurePrefs.setString(keyFor, legacyJsonString);
-        jsonString = legacyJsonString;
-      }
-    }
-    if (jsonString == null || jsonString.isEmpty) {
-      jsonString = SecurePrefs.getString(keyFor);
-    }
-    if (jsonString == null || jsonString.isEmpty) {
-      return [];
-    }
-
     try {
-      final jsonList = jsonDecode(jsonString) as List<dynamic>;
-      return jsonList
-          .map((entry) => _fromJson(entry as Map<String, dynamic>))
-          .toList();
-    } catch (_) {
+      return await _db().loadContacts();
+    } catch (e) {
+      appLogger.error('Failed to load contacts: $e', tag: 'ContactStore');
       return [];
     }
   }
@@ -54,91 +37,19 @@ class ContactStore {
       appLogger.warn('Public key hex is not set. Cannot save contacts.');
       return;
     }
-    final jsonList = contacts.map(_toJson).toList();
-    await SecurePrefs.setString(keyFor, jsonEncode(jsonList));
-  }
-
-  Map<String, dynamic> _toJson(Contact contact) {
-    return {
-      'publicKey': base64Encode(contact.publicKey),
-      'name': contact.name,
-      'type': contact.type,
-      'flags': contact.flags,
-      'pathLength': contact.pathLength,
-      'path': base64Encode(contact.path),
-      'pathOverride': contact.pathOverride,
-      'pathOverrideBytes': contact.pathOverrideBytes != null
-          ? base64Encode(contact.pathOverrideBytes!)
-          : null,
-      'latitude': contact.latitude,
-      'longitude': contact.longitude,
-      'lastSeen': contact.lastSeen.millisecondsSinceEpoch,
-      'lastModified': contact.lastModified?.millisecondsSinceEpoch,
-      'lastMessageAt': contact.lastMessageAt.millisecondsSinceEpoch,
-      'isActive': contact.isActive,
-      'rawPacket': contact.rawPacket != null
-          ? base64Encode(contact.rawPacket!)
-          : null,
-    };
-  }
-
-  Contact _fromJson(Map<String, dynamic> json) {
-    final lastSeenMs = json['lastSeen'] as int? ?? 0;
-    final lastMessageMs = json['lastMessageAt'] as int?;
-    final lastModifiedMs = json['lastModified'] as int?;
-
-    final rawPathLength = json['pathLength'] as int? ?? -1;
-    final rawPath = json['path'] != null
-        ? Uint8List.fromList(base64Decode(json['path'] as String))
-        : Uint8List(0);
-
-    int decodedPathLength = rawPathLength;
-    Uint8List decodedPath = rawPath;
-
-    if (rawPathLength == 0xFF || rawPathLength < 0) {
-      decodedPathLength = -1;
-      decodedPath = Uint8List(0);
-    } else if (rawPathLength >= 64) {
-      final mode = (rawPathLength & 0xC0) >> 6;
-      final hopCount = rawPathLength & 0x3F;
-      final width = mode + 1;
-      final byteLen = hopCount * width;
-      decodedPathLength = hopCount;
-      if (byteLen <= rawPath.length) {
-        decodedPath = rawPath.sublist(0, byteLen);
-      } else {
-        decodedPath = Uint8List(0);
+    try {
+      final db = _db();
+      final existing = await db.loadContacts();
+      final existingKeys = {for (final c in existing) c.publicKeyHex};
+      final newKeys = {for (final c in contacts) c.publicKeyHex};
+      for (final key in existingKeys.difference(newKeys)) {
+        await db.deleteContact(key);
       }
-    } else if (rawPathLength == 0) {
-      decodedPath = Uint8List(0);
+      for (final contact in contacts) {
+        await db.saveContact(contact);
+      }
+    } catch (e) {
+      appLogger.error('Failed to save contacts: $e', tag: 'ContactStore');
     }
-
-    return Contact(
-      publicKey: Uint8List.fromList(base64Decode(json['publicKey'] as String)),
-      name: json['name'] as String? ?? 'Unknown',
-      type: json['type'] as int? ?? 0,
-      flags: json['flags'] as int? ?? 0,
-      pathLength: decodedPathLength,
-      path: decodedPath,
-      pathOverride: json['pathOverride'] as int?,
-      pathOverrideBytes: json['pathOverrideBytes'] != null
-          ? Uint8List.fromList(
-              base64Decode(json['pathOverrideBytes'] as String),
-            )
-          : null,
-      latitude: (json['latitude'] as num?)?.toDouble(),
-      longitude: (json['longitude'] as num?)?.toDouble(),
-      lastSeen: DateTime.fromMillisecondsSinceEpoch(lastSeenMs),
-      lastModified: lastModifiedMs == null
-          ? null
-          : DateTime.fromMillisecondsSinceEpoch(lastModifiedMs),
-      lastMessageAt: DateTime.fromMillisecondsSinceEpoch(
-        lastMessageMs ?? lastSeenMs,
-      ),
-      isActive: json['isActive'] as bool? ?? true,
-      rawPacket: json['rawPacket'] != null
-          ? Uint8List.fromList(base64Decode(json['rawPacket'] as String))
-          : null,
-    );
   }
 }
