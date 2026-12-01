@@ -30,9 +30,7 @@ jobs:
         run: flutter analyze --fatal-infos --fatal-warnings
 
       - name: Verify formatting
-        run: |
-          dart format .
-          git diff --exit-code
+        run: dart format --output=none --set-exit-if-changed .
 
       - name: Run tests
         run: bash tools/ci_retry.sh flutter test -r github

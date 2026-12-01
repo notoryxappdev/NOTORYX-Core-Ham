@@ -19,8 +19,9 @@ class ContactDatabase {
   Database? _db;
 
   ContactDatabase(String pubKeyHex)
-      : _radioKeyPrefix =
-            pubKeyHex.length > 10 ? pubKeyHex.substring(0, 10) : pubKeyHex;
+    : _radioKeyPrefix = pubKeyHex.length > 10
+          ? pubKeyHex.substring(0, 10)
+          : pubKeyHex;
 
   String get _tableName => 'contacts_$_radioKeyPrefix';
 
@@ -148,22 +149,25 @@ class ContactDatabase {
       'pathLength': c.pathLength,
       'path': Uint8List.fromList(c.path),
       'pathOverride': c.pathOverride,
-      'pathOverrideBytes':
-          c.pathOverrideBytes != null ? Uint8List.fromList(c.pathOverrideBytes!) : null,
+      'pathOverrideBytes': c.pathOverrideBytes != null
+          ? Uint8List.fromList(c.pathOverrideBytes!)
+          : null,
       'latitude': c.latitude,
       'longitude': c.longitude,
       'lastSeen': c.lastSeen.millisecondsSinceEpoch,
       'lastModified': c.lastModified?.millisecondsSinceEpoch,
       'lastMessageAt': c.lastMessageAt.millisecondsSinceEpoch,
       'isActive': c.isActive ? 1 : 0,
-      'rawPacket':
-          c.rawPacket != null ? Uint8List.fromList(c.rawPacket!) : null,
+      'rawPacket': c.rawPacket != null
+          ? Uint8List.fromList(c.rawPacket!)
+          : null,
     };
   }
 
   Contact _fromRow(Map<String, dynamic> row) {
-    Uint8List blob(dynamic v) =>
-        v == null ? Uint8List(0) : Uint8List.fromList(List<int>.from(v as List));
+    Uint8List blob(dynamic v) => v == null
+        ? Uint8List(0)
+        : Uint8List.fromList(List<int>.from(v as List));
     Uint8List? blobOrNull(dynamic v) =>
         v == null ? null : Uint8List.fromList(List<int>.from(v as List));
 
@@ -222,8 +226,7 @@ class ContactDatabase {
     }
 
     return Contact(
-      publicKey:
-          Uint8List.fromList(base64Decode(json['publicKey'] as String)),
+      publicKey: Uint8List.fromList(base64Decode(json['publicKey'] as String)),
       name: json['name'] as String? ?? 'Unknown',
       type: json['type'] as int? ?? 0,
       flags: json['flags'] as int? ?? 0,
