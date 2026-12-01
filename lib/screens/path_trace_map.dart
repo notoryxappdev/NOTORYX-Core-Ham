@@ -138,6 +138,16 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
   bool _animationEnabled = true;
   bool _followPacket = false;
 
+  // Incremental fallback: when the first trace times out, strip one hop at a
+  // time from the far end until a hop responds, so we show exactly where the
+  // path breaks instead of a plain failure screen.
+  bool _findingWhereStops = false;
+  bool _partialResult = false;
+  int _fallbackHopsStripped = 0;
+  int _fallbackOriginalHopCount = 0;
+  Uint8List? _fullTraceExpandedPath;
+  int _cachedTraceWidth = 1;
+
   String _formatPathPrefixes(Uint8List pathBytes, [int? hashByteWidth]) {
     return PathHelper.splitPathBytes(
       pathBytes,
@@ -403,6 +413,10 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
 
   Future<void> _doPathTrace() async {
     _playback.stop();
+    _findingWhereStops = false;
+    _partialResult = false;
+    _fallbackHopsStripped = 0;
+    _fullTraceExpandedPath = null;
     if (mounted) {
       setState(() {
         _isLoading = true;
@@ -412,6 +426,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
 
     final connector = Provider.of<MeshCoreConnector>(context, listen: false);
     final traceHashByteWidth = _traceHashByteWidth(widget.pathHashByteWidth);
+    _cachedTraceWidth = traceHashByteWidth;
     final livePath = _resolveLivePath(connector);
     _tracedPath = livePath;
 
@@ -430,6 +445,13 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
         _failed2Loaded = true;
       });
       return;
+    }
+
+    // Cache for incremental fallback: only for one-way traces; round-trip
+    // (flipPathAround) paths are symmetric so stripping from the end is wrong.
+    if (!widget.flipPathAround) {
+      _fullTraceExpandedPath = path;
+      _fallbackOriginalHopCount = path.length ~/ traceHashByteWidth;
     }
 
     appLogger.info(
@@ -482,6 +504,85 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
     });
   }
 
+  /// Kick off the first fallback attempt: strip the final hop and retry.
+  void _startFallback() {
+    // Round-trip traces have a mirrored path; stripping from the end is not
+    // meaningful there, so just show the failure immediately.
+    if (widget.flipPathAround) {
+      setState(() {
+        _isLoading = false;
+        _failed2Loaded = true;
+      });
+      return;
+    }
+    final full = _fullTraceExpandedPath;
+    final hopCount = full == null ? 0 : full.length ~/ _cachedTraceWidth;
+    if (hopCount < 2) {
+      // Nothing to strip — only 0 or 1 hops in the original path.
+      setState(() {
+        _isLoading = false;
+        _failed2Loaded = true;
+      });
+      return;
+    }
+    _fallbackHopsStripped = 1;
+    _findingWhereStops = true;
+    _doFallbackTrace();
+  }
+
+  /// Called on each subsequent timeout during the incremental fallback.
+  void _continueFallback() {
+    final full = _fullTraceExpandedPath;
+    if (full == null) {
+      _findingWhereStops = false;
+      setState(() {
+        _isLoading = false;
+        _failed2Loaded = true;
+      });
+      return;
+    }
+    final hopCount = full.length ~/ _cachedTraceWidth;
+    _fallbackHopsStripped++;
+    if (_fallbackHopsStripped >= hopCount) {
+      // We've stripped every hop and nothing answered.
+      _findingWhereStops = false;
+      setState(() {
+        _isLoading = false;
+        _failed2Loaded = true;
+      });
+      return;
+    }
+    _doFallbackTrace();
+  }
+
+  /// Send a trace with the last [_fallbackHopsStripped] hops removed.
+  void _doFallbackTrace() {
+    if (!mounted) return;
+    setState(() {
+      _isLoading = true;
+      _failed2Loaded = false;
+    });
+
+    final full = _fullTraceExpandedPath!;
+    final totalHops = full.length ~/ _cachedTraceWidth;
+    final hopsToSend = totalHops - _fallbackHopsStripped;
+    final shortPath = full.sublist(0, hopsToSend * _cachedTraceWidth);
+
+    final sentTag = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    _sentTagBytes = Uint8List(4)
+      ..[0] = sentTag & 0xFF
+      ..[1] = (sentTag >> 8) & 0xFF
+      ..[2] = (sentTag >> 16) & 0xFF
+      ..[3] = (sentTag >> 24) & 0xFF;
+
+    final flags = _traceFlagsForHashWidth(_cachedTraceWidth);
+    final payload = shortPath.isEmpty ? Uint8List(1) : shortPath;
+    final frame = buildTraceReq(sentTag, 0, flags, payload: payload);
+
+    final connector = Provider.of<MeshCoreConnector>(context, listen: false);
+    connector.sendFrame(frame);
+  }
+
   void _setupFrameListener() {
     final connector = Provider.of<MeshCoreConnector>(context, listen: false);
     Uint8List tagData = Uint8List(4);
@@ -497,16 +598,19 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
           tagData = frameBuffer.readBytes(4);
           final timeoutMilliseconds = frameBuffer.readUInt32LE();
 
-          // Start timeout timer for trace response
+          // Start timeout timer for trace response.
+          // On expiry, start (or continue) the incremental fallback instead
+          // of immediately showing a failure.
           _timeoutTimer?.cancel();
           _timeoutTimer = Timer(
             Duration(milliseconds: timeoutMilliseconds),
             () {
               if (!mounted) return;
-              setState(() {
-                _isLoading = false;
-                _failed2Loaded = true;
-              });
+              if (_findingWhereStops) {
+                _continueFallback();
+              } else {
+                _startFallback();
+              }
             },
           );
         }
@@ -543,6 +647,13 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
   }
 
   Future<void> _handleTraceResponse(Uint8List frame) async {
+    // If we were in the incremental fallback, record that this is a partial
+    // result so the UI can show a warning banner.
+    if (_findingWhereStops) {
+      _findingWhereStops = false;
+      _partialResult = true;
+    }
+
     final connector = Provider.of<MeshCoreConnector>(context, listen: false);
     _traceRoundTrip = _traceWatch.elapsed;
     _traceWatch.stop();
@@ -1141,6 +1252,15 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
                         if (_isLoading)
                           CircularProgressIndicator(color: MeshPalette.accent),
                         const SizedBox(height: 16),
+                        if (_isLoading && _findingWhereStops)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 32),
+                            child: Text(
+                              'Finding where path stops…',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: scheme.onSurfaceVariant),
+                            ),
+                          ),
                         if (!_isLoading && _failed2Loaded)
                           Text(
                             context.l10n.pathTrace_notAvailable,
@@ -1939,6 +2059,31 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
                   followEnabled: _followPacket,
                   onToggleFollow: _toggleFollowPacket,
                 ),
+                if (_partialResult)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 2, 12, 0),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.warning_amber_rounded,
+                          size: 14,
+                          color: MeshPalette.warn,
+                        ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            _fallbackHopsStripped > 0
+                                ? 'Last $_fallbackHopsStripped of $_fallbackOriginalHopCount hop(s) didn’t respond'
+                                : 'Partial result',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              color: MeshPalette.warn,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 if (!_panelCollapsed) ...[
                   if (selected != null && selected.unresolvedHops > 0)
                     Padding(
