@@ -451,8 +451,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
     // (flipPathAround) paths are symmetric so stripping from the end is wrong.
     if (!widget.flipPathAround) {
       _fullTraceExpandedPath = path;
-      _fallbackOriginalHopCount =
-          path.isEmpty ? 0 : path.length ~/ traceHashByteWidth;
+      _fallbackOriginalHopCount = path.length ~/ traceHashByteWidth;
     }
 
     appLogger.info(
@@ -565,8 +564,8 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
     });
 
     final full = _fullTraceExpandedPath!;
-    final hopsToSend =
-        (full.length ~/ _cachedTraceWidth) - _fallbackHopsStripped;
+    final totalHops = full.length ~/ _cachedTraceWidth;
+    final hopsToSend = totalHops - _fallbackHopsStripped;
     final shortPath = full.sublist(0, hopsToSend * _cachedTraceWidth);
 
     final sentTag = DateTime.now().millisecondsSinceEpoch ~/ 1000;
@@ -577,8 +576,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
       ..[3] = (sentTag >> 24) & 0xFF;
 
     final flags = _traceFlagsForHashWidth(_cachedTraceWidth);
-    final payload =
-        shortPath.isEmpty ? Uint8List.fromList([0x00]) : shortPath;
+    final payload = shortPath.isEmpty ? Uint8List(1) : shortPath;
     final frame = buildTraceReq(sentTag, 0, flags, payload: payload);
 
     final connector = Provider.of<MeshCoreConnector>(context, listen: false);
@@ -1256,14 +1254,11 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
                         const SizedBox(height: 16),
                         if (_isLoading && _findingWhereStops)
                           Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 32),
+                            padding: const EdgeInsets.symmetric(horizontal: 32),
                             child: Text(
                               'Finding where path stops…',
                               textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: scheme.onSurfaceVariant,
-                              ),
+                              style: TextStyle(color: scheme.onSurfaceVariant),
                             ),
                           ),
                         if (!_isLoading && _failed2Loaded)
