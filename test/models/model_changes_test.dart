@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -14,6 +15,7 @@ import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/storage/message_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart' as sqlite;
 
 // Builds a valid contact frame with the given pathLen and optional overrides.
 // Frame layout: [respCode(1)][pubKey(32)][type(1)][flags(1)][pathLen(1)][path(64)][name(32)][timestamp(4)][lat(4)][lon(4)]
@@ -76,6 +78,21 @@ Uint8List _buildChannelMessageFrameV3({
   writer.addByte(0x00);
 
   return Uint8List.fromList(writer.toBytes());
+}
+
+Future<void> _setUpContactDatabase() async {
+  final directory = await Directory.systemTemp.createTemp('contact_migration_');
+  final factory = sqlite.databaseFactoryFfi;
+  final oldPath = await factory.getDatabasesPath();
+  final oldFactory = sqlite.databaseFactoryOrNull;
+  sqlite.databaseFactory = factory;
+  await factory.setDatabasesPath(directory.path);
+  addTearDown(() async {
+    await factory.deleteDatabase('${directory.path}/meshcore_contacts.db');
+    await factory.setDatabasesPath(oldPath);
+    sqlite.databaseFactory = oldFactory;
+    await directory.delete(recursive: true);
+  });
 }
 
 void main() {
@@ -496,6 +513,7 @@ void main() {
     test(
       'ContactStore decodes and migrates legacy mode-encoded paths',
       () async {
+        await _setUpContactDatabase();
         final store = ContactStore()..publicKeyHex = '1234567890';
 
         // Let's create a contact with legacy 64 path length (mode 1, 0 hops)
@@ -515,7 +533,7 @@ void main() {
         ];
 
         final prefs = PrefsManager.instance;
-        await prefs.setString(store.keyFor, jsonEncode(contactJson));
+        await prefs.setString('contacts1234567890', jsonEncode(contactJson));
 
         final contacts = await store.loadContacts();
         expect(contacts, hasLength(1));
@@ -527,6 +545,7 @@ void main() {
     test(
       'ContactStore decodes and migrates legacy mode-1 paths with hops',
       () async {
+        await _setUpContactDatabase();
         final store = ContactStore()..publicKeyHex = '1234567890';
 
         // Contact with legacy 65 path length (mode 1, 1 hop)
@@ -548,7 +567,7 @@ void main() {
         ];
 
         final prefs = PrefsManager.instance;
-        await prefs.setString(store.keyFor, jsonEncode(contactJson));
+        await prefs.setString('contacts1234567890', jsonEncode(contactJson));
 
         final contacts = await store.loadContacts();
         expect(contacts, hasLength(1));

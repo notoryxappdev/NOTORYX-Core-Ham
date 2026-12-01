@@ -85,6 +85,7 @@ hooks:
             backends: [cpu]
 
 dev_dependencies:
+  sqflite_common_ffi: ^2.4.7
   file: ^7.0.1
   flutter_test:
     sdk: flutter
