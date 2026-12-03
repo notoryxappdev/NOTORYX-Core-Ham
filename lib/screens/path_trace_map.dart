@@ -736,7 +736,9 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
         _targetContactIsGuessed = targetGuessed;
 
         _points = <LatLng>[];
-        _points.add(LatLng(connector.selfLatitude!, connector.selfLongitude!));
+        if (connector.selfLatitude != null && connector.selfLongitude != null) {
+          _points.add(LatLng(connector.selfLatitude!, connector.selfLongitude!));
+        }
         String hopLast = '';
         String hopLastLast = '';
         for (final hop in _traceData!.pathData) {
