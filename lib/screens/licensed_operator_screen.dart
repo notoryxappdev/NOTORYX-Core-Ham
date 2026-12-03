@@ -7,6 +7,7 @@ import '../connector/meshcore_connector.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n.dart';
+import 'ham_shack_screen.dart';
 import 'station_log_screen.dart';
 import '../models/operator_profile.dart';
 import '../services/operator_profile_service.dart';
@@ -19,7 +20,7 @@ import '../widgets/ui/mesh_states.dart';
 
 /// Where operators read what to coordinate before going on the air.
 final Uri coordinationGuideUrl = Uri.parse(
-  'https://github.com/TheLogsAreScreaming/NOTORYX-Core-Ham-Releases/blob/main/COORDINATION.md',
+  'https://gitlab.com/notoryx1/notoryx-core-ham-releases/-/blob/main/COORDINATION.md',
 );
 
 /// The operator's call sign, licence class and coordination acknowledgment,
@@ -119,6 +120,14 @@ class _LicensedOperatorScreenState extends State<LicensedOperatorScreen> {
       appBar: AppBar(
         title: Text(l10n.ham_licensedOperator),
         actions: [
+          IconButton(
+            key: const ValueKey('open-ham-shack'),
+            icon: const Icon(Icons.cell_tower),
+            tooltip: l10n.shack_title,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const HamShackScreen()),
+            ),
+          ),
           IconButton(
             key: const ValueKey('open-station-log'),
             icon: const Icon(Icons.menu_book_outlined),

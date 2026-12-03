@@ -143,10 +143,59 @@ void main() {
     );
     expect(
       stationLogCsv(log),
-      'call,start_utc,end_utc,band,frequency_mhz,sent,received\n'
+      'call,start_utc,end_utc,band,frequency_mhz,sent,received,'
+      'grid,my_grid,distance_km,my_sig,my_sig_info\n'
       'W1AW,2026-11-08T14:05:09.000Z,2026-11-08T14:05:09.000Z,70cm,'
-      '433.000,1,0\n',
+      '433.000,1,0,,,,,\n',
     );
+  });
+
+  test('grids, distance and activation reach ADIF, CSV and JSON', () {
+    final log = logMessage(
+      const [],
+      call: 'W1AW',
+      at: t0,
+      outgoing: true,
+      freqKhz: 906875,
+      sig: 'POTA',
+      sigInfo: 'US-0228',
+      grid: 'FN31pr',
+      myGrid: 'FN31aa',
+      distanceKm: 42.4,
+    );
+    final adi = stationLogAdif(log, stationCall: 'N0XAA', programVersion: '1');
+    expect(adi, contains('<GRIDSQUARE:6>FN31pr'));
+    expect(adi, contains('<MY_GRIDSQUARE:6>FN31aa'));
+    expect(adi, contains('<DISTANCE:2>42'));
+    expect(adi, contains('<MY_SIG:4>POTA<MY_SIG_INFO:7>US-0228'));
+    expect(adi, contains('<MY_POTA_REF:7>US-0228'));
+    expect(stationLogCsv(log), contains(',FN31pr,FN31aa,42,POTA,US-0228\n'));
+    expect(StationLogEntry.fromJson(log.single.toJson()), log.single);
+  });
+
+  test('a new activation starts a new entry; grids fill in later', () {
+    var log = logMessage(const [], call: 'W1AW', at: t0, outgoing: true);
+    log = logMessage(
+      log,
+      call: 'W1AW',
+      at: t0.add(const Duration(minutes: 1)),
+      outgoing: false,
+      grid: 'FN31pr',
+      distanceKm: 10,
+    );
+    expect(log, hasLength(1));
+    expect(log.single.grid, 'FN31pr');
+    expect(log.single.distanceKm, 10);
+    log = logMessage(
+      log,
+      call: 'W1AW',
+      at: t0.add(const Duration(minutes: 2)),
+      outgoing: true,
+      sig: 'POTA',
+      sigInfo: 'US-0228',
+    );
+    expect(log, hasLength(2));
+    expect(log.first.sigInfo, 'US-0228');
   });
 
   test('automated transmissions export as CSV, formulas escaped', () {
