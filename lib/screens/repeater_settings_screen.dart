@@ -742,7 +742,8 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
       return context.l10n.ham_repeaterNameNeedsCall;
     }
     if (_passwordController.text.isNotEmpty ||
-        _guestPasswordController.text.isNotEmpty) {
+        _guestPasswordController.text.isNotEmpty ||
+        _roPasswordController.text.isNotEmpty) {
       return context.l10n.ham_repeaterPasswordsSerial;
     }
     final mhz = double.tryParse(_freqController.text.trim());
@@ -812,6 +813,12 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
         pending.add((
           field: null,
           command: 'set guest.password ${_guestPasswordController.text}',
+        ));
+      }
+      if (_roPasswordController.text.isNotEmpty) {
+        pending.add((
+          field: null,
+          command: 'set ro.password ${_roPasswordController.text}',
         ));
       }
 
@@ -1032,6 +1039,7 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
       if (!passwordsFailed) {
         _passwordController.clear();
         _guestPasswordController.clear();
+        _roPasswordController.clear();
       }
       setState(() {
         _isLoading = false;
@@ -1260,6 +1268,16 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
                 decoration: InputDecoration(
                   labelText: l10n.repeater_guestPassword,
                   helperText: l10n.repeater_guestPasswordHelper,
+                ),
+                obscureText: true,
+                onChanged: (_) => _flagHasChanges(),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _roPasswordController,
+                decoration: const InputDecoration(
+                  labelText: 'Read-only password',
+                  helperText: 'Leave blank to disable',
                 ),
                 obscureText: true,
                 onChanged: (_) => _flagHasChanges(),
