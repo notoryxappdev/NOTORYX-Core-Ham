@@ -4,19 +4,27 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 
 import '../connector/meshcore_connector.dart';
+import '../models/activation.dart';
 import '../models/contact.dart';
 import '../models/message.dart';
 import '../models/station_log.dart';
 import '../storage/prefs_manager.dart';
 import '../utils/amateur_radio.dart';
 import '../utils/app_logger.dart';
+import '../utils/grid_coords.dart';
 
 /// Keeps the station log: every direct message sent to or received from a
 /// station whose node name starts with a call sign. Stored on this device
 /// only; nothing here is sent anywhere unless the user exports it.
 class StationLogService extends ChangeNotifier {
-  StationLogService(this._connector, {DateTime Function()? clock})
-    : _clock = clock ?? DateTime.now;
+  StationLogService(
+    this._connector, {
+    DateTime Function()? clock,
+    this.activation,
+  }) : _clock = clock ?? DateTime.now;
+
+  /// The park or summit being activated, if any.
+  final Activation? Function()? activation;
 
   static const _prefKey = 'ham_station_log';
   static const _autoKey = 'ham_automated_tx_log';
@@ -112,16 +120,35 @@ class StationLogService extends ChangeNotifier {
   void _record(Contact contact, {required bool outgoing}) {
     final call = callsignOf(contact.name);
     if (call == null) return;
+    final site = activation?.call()?.site;
+    final (theirLat, theirLon) = _known(contact.latitude, contact.longitude);
+    final (myLat, myLon) = _known(
+      _connector.selfLatitude,
+      _connector.selfLongitude,
+    );
     _log = logMessage(
       _log,
       call: call,
       at: _clock(),
       outgoing: outgoing,
       freqKhz: _connector.currentFreqHz,
+      sig: site?.program.sig ?? '',
+      sigInfo: site?.reference ?? '',
+      grid: theirLat == null ? '' : toMaidenhead(theirLat, theirLon!),
+      myGrid: myLat == null ? '' : toMaidenhead(myLat, myLon!),
+      distanceKm: theirLat == null || myLat == null
+          ? null
+          : distanceKm(myLat, myLon!, theirLat, theirLon!),
     );
     notifyListeners();
     unawaited(_save());
   }
+
+  /// A position, or nulls when it is missing or 0, 0 (no fix).
+  static (double?, double?) _known(double? lat, double? lon) =>
+      lat == null || lon == null || (lat == 0 && lon == 0)
+      ? (null, null)
+      : (lat, lon);
 
   /// Deletes every entry.
   Future<void> clear() async {

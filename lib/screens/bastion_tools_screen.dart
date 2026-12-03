@@ -31,6 +31,15 @@ import 'bastion_field_ops_screen.dart';
 import 'checklists_screen.dart';
 import 'bastion_diagnostics_screen.dart';
 import 'bastion_field_stats_screen.dart';
+import 'activation_screen.dart';
+import 'aprs_is_screen.dart';
+import 'band_plan_screen.dart';
+import 'callsign_lookup_screen.dart';
+import 'grids_worked_screen.dart';
+import 'ham_forms_screen.dart';
+import 'ham_shack_screen.dart';
+import 'net_control_screen.dart';
+import 'station_id_screen.dart';
 import 'bastion_map_hub_screen.dart';
 import 'bastion_path_hub_screen.dart';
 import 'bastion_repeater_tools_screen.dart';
@@ -75,6 +84,68 @@ class _BastionToolsScreenState extends State<BastionToolsScreen> {
             title: l10n.ham_licensedOperator,
             subtitle: l10n.ham_operatorCardIncomplete,
             builder: (_) => const LicensedOperatorScreen(),
+          ),
+          _ToolAction(
+            icon: Icons.cell_tower,
+            title: l10n.shack_title,
+            subtitle: l10n.shack_intro,
+            builder: (_) => const HamShackScreen(),
+          ),
+          _ToolAction(
+            icon: Icons.groups_outlined,
+            title: l10n.shack_netControl,
+            subtitle: l10n.shack_netControlHint,
+            builder: (_) => const NetControlScreen(),
+            searchOnly: true,
+          ),
+          _ToolAction(
+            icon: Icons.assignment_outlined,
+            title: l10n.shack_forms,
+            subtitle: l10n.shack_formsHint,
+            builder: (_) => const HamFormsScreen(),
+            searchOnly: true,
+          ),
+          _ToolAction(
+            icon: Icons.verified_user_outlined,
+            title: l10n.shack_lookup,
+            subtitle: l10n.shack_lookupHint,
+            builder: (_) => const CallsignLookupScreen(),
+            searchOnly: true,
+          ),
+          _ToolAction(
+            icon: Icons.park_outlined,
+            title: l10n.shack_activation,
+            subtitle: l10n.shack_activationHint,
+            builder: (_) => const ActivationScreen(),
+            searchOnly: true,
+          ),
+          _ToolAction(
+            icon: Icons.tune_outlined,
+            title: l10n.shack_bandPlan,
+            subtitle: l10n.shack_bandPlanHint,
+            builder: (_) => const BandPlanScreen(),
+            searchOnly: true,
+          ),
+          _ToolAction(
+            icon: Icons.grid_on_outlined,
+            title: l10n.shack_grids,
+            subtitle: l10n.shack_gridsHint,
+            builder: (_) => const GridsWorkedScreen(),
+            searchOnly: true,
+          ),
+          _ToolAction(
+            icon: Icons.record_voice_over_outlined,
+            title: l10n.shack_stationId,
+            subtitle: l10n.shack_stationIdHint,
+            builder: (_) => const StationIdScreen(),
+            searchOnly: true,
+          ),
+          _ToolAction(
+            icon: Icons.public_outlined,
+            title: l10n.shack_aprs,
+            subtitle: l10n.shack_aprsHint,
+            builder: (_) => const AprsIsScreen(),
+            searchOnly: true,
           ),
           _ToolAction(
             icon: Icons.settings_input_antenna,
