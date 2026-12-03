@@ -129,6 +129,7 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _guestPasswordController =
       TextEditingController();
+  final TextEditingController _roPasswordController = TextEditingController();
 
   // Radio settings
   final TextEditingController _freqController = TextEditingController();
@@ -215,6 +216,7 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
     _nameController.dispose();
     _passwordController.dispose();
     _guestPasswordController.dispose();
+    _roPasswordController.dispose();
     _freqController.dispose();
     _txPowerController.dispose();
     _latController.dispose();
