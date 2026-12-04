@@ -42,6 +42,12 @@ import 'services/network_monitor.dart';
 import 'services/secure_mqtt_credentials_store.dart';
 import 'services/operator_profile_service.dart';
 import 'services/automation_service.dart';
+import 'services/activation_service.dart';
+import 'services/aprs_is_service.dart';
+import 'services/callsign_lookup_service.dart';
+import 'services/ham_forms_service.dart';
+import 'services/net_control_service.dart';
+import 'services/phone_location.dart';
 import 'services/station_log_service.dart';
 import 'services/sos_relay_service.dart';
 import 'services/image_chunk_transport.dart';
@@ -333,6 +339,12 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
   final _operatorProfile = OperatorProfileService()..load();
   final _appLock = AppLockService(PrefsManager.instance);
   late final StationLogService _stationLog;
+  late final NetControlService _netControl;
+  late final HamFormsService _hamForms;
+  final _callsignLookup = CallsignLookupService();
+  final _activation = ActivationService()..load();
+  late final AprsIsService _aprsIs;
+  String _appVersion = '';
   late final AutomationService _automation;
   late final CoverageHexService _coverageHex;
   late final ReadAloudService _readAloud;
@@ -359,7 +371,30 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
     _positionHistory = PositionHistoryService(widget.connector);
     _fieldOps = FieldOpsService(widget.connector);
     unawaited(_fieldOps.load());
-    _stationLog = StationLogService(widget.connector)..start();
+    _stationLog = StationLogService(
+      widget.connector,
+      activation: () => _activation.current,
+    )..start();
+    _netControl = NetControlService(widget.connector)..start();
+    _hamForms = HamFormsService(widget.connector)..start();
+    _aprsIs = AprsIsService(
+      callsign: () => _operatorProfile.profile.callsign,
+      version: () => _appVersion,
+      position: () async {
+        final lat = widget.connector.selfLatitude;
+        final lon = widget.connector.selfLongitude;
+        if (lat != null && lon != null && !(lat == 0 && lon == 0)) {
+          return (lat: lat, lon: lon);
+        }
+        final fix = await askForPhoneFix();
+        return fix == null ? null : (lat: fix.lat, lon: fix.lon);
+      },
+    )..start();
+    unawaited(
+      PackageInfo.fromPlatform()
+          .then((p) => _appVersion = p.version)
+          .catchError((Object _) => _appVersion),
+    );
     _automation = AutomationService(
       widget.connector,
       operator: _operatorProfile,
@@ -547,6 +582,11 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
     _fieldOps.dispose();
     _automation.dispose();
     _stationLog.dispose();
+    _netControl.dispose();
+    _hamForms.dispose();
+    _callsignLookup.dispose();
+    _activation.dispose();
+    _aprsIs.dispose();
     _regionalPresets.dispose();
     _directRepeaters.dispose();
     _timeline.dispose();
@@ -749,6 +789,11 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
         ChangeNotifierProvider.value(value: _operatorProfile),
         ChangeNotifierProvider<AppLockService>.value(value: _appLock),
         ChangeNotifierProvider.value(value: _stationLog),
+        ChangeNotifierProvider.value(value: _netControl),
+        ChangeNotifierProvider.value(value: _hamForms),
+        ChangeNotifierProvider.value(value: _callsignLookup),
+        ChangeNotifierProvider.value(value: _activation),
+        ChangeNotifierProvider.value(value: _aprsIs),
         ChangeNotifierProvider.value(value: _automation),
         ChangeNotifierProvider.value(value: _coverageHex),
         ChangeNotifierProvider<NodeJournalService?>.value(value: _nodeJournal),

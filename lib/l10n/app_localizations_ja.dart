@@ -10089,6 +10089,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get a11y_switchCamera => 'カメラを切り替え';
 
   @override
+  String get a11y_photoLibrary => 'フォトライブラリ';
+
+  @override
   String get los_worst => '最悪';
 
   @override
@@ -12841,4 +12844,615 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get whoRepeatsMe_toolHint =>
       'Which repeaters are part of your mesh paths';
+
+  @override
+  String get shack_title => 'Ham Shack';
+
+  @override
+  String get shack_intro =>
+      'Run nets, pass formal traffic, check licences and log activations. Everything that goes on the air waits for you to tap send.';
+
+  @override
+  String get shack_netControl => 'Net control';
+
+  @override
+  String get shack_netControlHint =>
+      'Run a directed net with a live roster and an ICS-309 log';
+
+  @override
+  String shack_netOpenSummary(String name, int count) {
+    return '$name is open, $count checked in';
+  }
+
+  @override
+  String get shack_forms => 'ICS-213 and radiograms';
+
+  @override
+  String get shack_formsHint => 'Formal messages with receipts';
+
+  @override
+  String shack_formsAwaiting(int count) {
+    return '$count received, no receipt sent yet';
+  }
+
+  @override
+  String get shack_lookup => 'Call sign lookup';
+
+  @override
+  String get shack_lookupHint => 'Check a licence in the FCC database';
+
+  @override
+  String get shack_activation => 'Parks and summits';
+
+  @override
+  String get shack_activationHint =>
+      'POTA and SOTA activations, logged with the reference';
+
+  @override
+  String get shack_grids => 'Grids worked';
+
+  @override
+  String get shack_gridsHint =>
+      'Grid squares reached and your longest contacts, from the station log';
+
+  @override
+  String get shack_stationId => 'Station ID';
+
+  @override
+  String get shack_stationIdHint =>
+      'What call sign goes out with every transmission';
+
+  @override
+  String get shack_bandPlan => 'Band plan';
+
+  @override
+  String get shack_bandPlanHint =>
+      'Where your frequency sits in the 70 cm and 33 cm plans';
+
+  @override
+  String get shack_aprs => 'APRS-IS position';
+
+  @override
+  String get shack_aprsHint =>
+      'Send your own position to APRS-IS over the internet';
+
+  @override
+  String shack_aprsOn(int minutes) {
+    return 'On, every $minutes minutes';
+  }
+
+  @override
+  String get shack_send => 'Send';
+
+  @override
+  String shack_sendBytes(int used, int max) {
+    return '$used of $max bytes';
+  }
+
+  @override
+  String get shack_plainTextOnAir =>
+      'Plain text: anyone listening can read this. Your call sign goes out with it.';
+
+  @override
+  String get shack_callSign => 'Call sign';
+
+  @override
+  String get shack_export => 'Export';
+
+  @override
+  String get shack_exportIcs309 => 'ICS-309 log (text)';
+
+  @override
+  String get shack_exportCsv => 'Log as CSV';
+
+  @override
+  String get shack_noPosition => 'No position from the radio or the phone.';
+
+  @override
+  String get shack_netIntro =>
+      'Open a net on a channel. Stations that send on that channel while the net is open are checked in from the call sign in their node name. Messages only go out when you tap send.';
+
+  @override
+  String get shack_netName => 'Net name';
+
+  @override
+  String get shack_netControlStation => 'Net control call sign';
+
+  @override
+  String get shack_netChannel => 'Channel';
+
+  @override
+  String get shack_netOpen => 'Open the net';
+
+  @override
+  String get shack_netHistory => 'Earlier nets';
+
+  @override
+  String shack_netStations(int count) {
+    return '$count stations';
+  }
+
+  @override
+  String shack_netRunningOn(String channel, String ncs, String time) {
+    return 'On $channel, net control $ncs, opened $time';
+  }
+
+  @override
+  String get shack_netCheckIns => 'Checked in';
+
+  @override
+  String get shack_netInNet => 'In the net';
+
+  @override
+  String get shack_netTraffic => 'Traffic';
+
+  @override
+  String get shack_netTrafficDone => 'Traffic handled';
+
+  @override
+  String get shack_netTrafficList => 'Traffic waiting';
+
+  @override
+  String get shack_netTrafficHandle => 'Tick when handled';
+
+  @override
+  String get shack_netSendOpening => 'Send opening';
+
+  @override
+  String get shack_netCallCheckIns => 'Call for check-ins';
+
+  @override
+  String get shack_netMessage => 'Message the net';
+
+  @override
+  String get shack_netAddCheckIn => 'Add check-in';
+
+  @override
+  String get shack_netClose => 'Close the net';
+
+  @override
+  String get shack_netRoster => 'Roster';
+
+  @override
+  String get shack_netRosterEmpty => 'No check-ins yet.';
+
+  @override
+  String get shack_netManual => 'added by hand';
+
+  @override
+  String get shack_netCheckedOut => 'checked out';
+
+  @override
+  String get shack_netCheckOut => 'Check out';
+
+  @override
+  String get shack_netBackIn => 'Back in';
+
+  @override
+  String get shack_netLog => 'Log';
+
+  @override
+  String shack_netChannelGone(String channel) {
+    return 'The radio no longer has the channel $channel.';
+  }
+
+  @override
+  String get shack_ics213 => 'ICS-213 general message';
+
+  @override
+  String get shack_ics213Hint => 'The standard incident message form';
+
+  @override
+  String get shack_radiogram => 'Radiogram';
+
+  @override
+  String get shack_radiogramHint => 'ARRL radiogram with automatic check';
+
+  @override
+  String get shack_formsIntro =>
+      'Forms go out as plain text any mesh app can read. Long forms are split into numbered parts and put back together here.';
+
+  @override
+  String get shack_formsEmpty => 'No forms yet';
+
+  @override
+  String get shack_formNew => 'New form';
+
+  @override
+  String get shack_formNumber => 'Form number';
+
+  @override
+  String get shack_formSendTo => 'Send to';
+
+  @override
+  String shack_formChannel(String name) {
+    return 'Channel $name';
+  }
+
+  @override
+  String shack_formParts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return 'Goes out as $_temp0';
+  }
+
+  @override
+  String get shack_formTooLong =>
+      'Too long: shorten the message to fit in 9 parts.';
+
+  @override
+  String shack_formReceipt(String call) {
+    return 'Receipt from $call';
+  }
+
+  @override
+  String get shack_formNoReceipt => 'No receipt sent';
+
+  @override
+  String get shack_formSendReceipt => 'Send receipt';
+
+  @override
+  String get shack_formWaitingReceipt => 'Waiting for a receipt';
+
+  @override
+  String shack_formCantReply(String peer) {
+    return 'Can\'t reach $peer to send the receipt.';
+  }
+
+  @override
+  String get shack_fieldTo => 'To';
+
+  @override
+  String get shack_fieldFrom => 'From';
+
+  @override
+  String get shack_fieldSubject => 'Subject';
+
+  @override
+  String get shack_fieldDate => 'Date';
+
+  @override
+  String get shack_fieldTime => 'Time';
+
+  @override
+  String get shack_fieldMessage => 'Message';
+
+  @override
+  String get shack_fieldApproved => 'Approved by';
+
+  @override
+  String get shack_fieldNumber => 'Number';
+
+  @override
+  String get shack_fieldPrecedence => 'Precedence';
+
+  @override
+  String get shack_fieldHandling => 'Handling instructions (HX)';
+
+  @override
+  String get shack_fieldStation => 'Station of origin';
+
+  @override
+  String get shack_fieldPlace => 'Place of origin';
+
+  @override
+  String get shack_fieldPhone => 'Telephone';
+
+  @override
+  String get shack_fieldText => 'Text';
+
+  @override
+  String get shack_fieldSignature => 'Signature';
+
+  @override
+  String shack_radiogramCheck(int count) {
+    return 'Check: $count words';
+  }
+
+  @override
+  String get shack_lookupEnable => 'Look up call signs';
+
+  @override
+  String get shack_lookupPrivacy =>
+      'Each lookup sends the call sign to callook.info over the internet. Nothing goes out on the air. Answers are kept on this phone for a week.';
+
+  @override
+  String get shack_lookupGo => 'Look up';
+
+  @override
+  String get shack_lookupFailed =>
+      'Couldn\'t look that up. Check the call sign and your internet connection.';
+
+  @override
+  String get shack_lookupHeard => 'Stations your radio knows';
+
+  @override
+  String get shack_lookupCheckAll => 'Check all';
+
+  @override
+  String get shack_lookupNotChecked => 'Not checked yet';
+
+  @override
+  String get shack_lookupStatus => 'Licence';
+
+  @override
+  String get shack_lookupName => 'Name';
+
+  @override
+  String get shack_lookupClass => 'Class';
+
+  @override
+  String get shack_lookupGrid => 'Grid';
+
+  @override
+  String get shack_lookupCity => 'City';
+
+  @override
+  String get shack_lookupExpires => 'Expires';
+
+  @override
+  String get shack_licenseValid => 'Active';
+
+  @override
+  String get shack_licenseExpired => 'Expired';
+
+  @override
+  String get shack_licenseNotFound => 'Not found in the FCC database';
+
+  @override
+  String get shack_activationIntro =>
+      'Pick the park or summit you\'re on. Until you end the activation, every station log entry carries its reference, ready for the ADIF upload.';
+
+  @override
+  String get shack_activationRef => 'Reference';
+
+  @override
+  String get shack_activationStart => 'Start';
+
+  @override
+  String get shack_activationNearby => 'Find parks near me';
+
+  @override
+  String get shack_activationInternet =>
+      'Looking up parks and summits uses the internet. Nothing goes out on the air.';
+
+  @override
+  String get shack_activationBadRef => 'That doesn\'t look like a reference.';
+
+  @override
+  String get shack_activationNotFound =>
+      'Couldn\'t find that reference. Check it, or try again with internet.';
+
+  @override
+  String get shack_activationNoneNearby => 'No parks found nearby.';
+
+  @override
+  String get shack_activationHistory => 'Earlier activations';
+
+  @override
+  String shack_activationProgress(int done, int needed) {
+    return '$done of $needed contacts';
+  }
+
+  @override
+  String get shack_activationValid => 'Enough contacts for a valid activation.';
+
+  @override
+  String get shack_activationLogNote =>
+      'Contacts count when you exchange direct messages with a station whose node name starts with a call sign.';
+
+  @override
+  String get shack_activationEnd => 'End activation';
+
+  @override
+  String get shack_spot => 'Spot me';
+
+  @override
+  String get shack_spotPublic =>
+      'Posts a public spot to POTA over the internet with your call sign, frequency and this comment.';
+
+  @override
+  String get shack_spotComment => 'Comment';
+
+  @override
+  String get shack_spotDefault => 'LoRa mesh text';
+
+  @override
+  String get shack_spotNeeds =>
+      'Spotting needs your call sign and a connected radio.';
+
+  @override
+  String get shack_spotSent => 'Spot posted.';
+
+  @override
+  String get shack_spotFailed =>
+      'POTA didn\'t take the spot. Try again with internet.';
+
+  @override
+  String get shack_idSentOnEveryFrame =>
+      'The NOTORYX Ham firmware adds this call sign to the end of every frame it sends.';
+
+  @override
+  String get shack_idFirmware => 'Ham firmware';
+
+  @override
+  String get shack_idFirmwareOk => 'Adds your call sign to every transmission.';
+
+  @override
+  String get shack_idFirmwareStock =>
+      'Stock firmware sends no station ID. Install the NOTORYX Ham firmware.';
+
+  @override
+  String get shack_idNotConnected => 'No radio connected';
+
+  @override
+  String get shack_idMatchesProfile => 'Matches your operator card';
+
+  @override
+  String shack_idMatches(String call) {
+    return 'The radio sends $call.';
+  }
+
+  @override
+  String get shack_idMismatch =>
+      'The node name doesn\'t start with the call sign on your operator card.';
+
+  @override
+  String get shack_idLastTx => 'Last sent from this app';
+
+  @override
+  String get shack_idNoTxYet => 'Nothing sent yet this session';
+
+  @override
+  String shack_idMinutesAgo(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes ago',
+      one: '1 minute ago',
+      zero: 'Less than a minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shack_idRule =>
+      'Part 97.119 asks for your call sign at least every 10 minutes and at the end of a contact. Because every frame carries it, each message identifies your station.';
+
+  @override
+  String get shack_idKissNote =>
+      'KISS modem builds of the firmware don\'t add a station ID. Use a companion or repeater build.';
+
+  @override
+  String get shack_band70 => '70 cm, 420 to 450 MHz';
+
+  @override
+  String get shack_band33 => '33 cm, 902 to 928 MHz';
+
+  @override
+  String get shack_bandGoodForLora => 'good for LoRa';
+
+  @override
+  String get shack_bandAllClear => 'Nothing to check here.';
+
+  @override
+  String get shack_bandPlanNote =>
+      'This is the national ARRL band plan. Local coordinators may use different segments, and their plan comes first.';
+
+  @override
+  String get shack_bandOutside =>
+      'Part of the signal falls outside the amateur band. Move the frequency in or narrow the bandwidth.';
+
+  @override
+  String get shack_bandCrosses =>
+      'The signal is wide enough to spill into the next segment.';
+
+  @override
+  String get shack_bandSatellite => '435 to 438 MHz is for satellites only.';
+
+  @override
+  String get shack_bandCoordinate =>
+      'Repeater or ATV segment: talk to your frequency coordinator before using it.';
+
+  @override
+  String get shack_bandWeakSignal =>
+      'Weak signal segment: wideband LoRa can bury the stations working here.';
+
+  @override
+  String get shack_bandLineA =>
+      '420 to 430 MHz is not available north of Line A, near the Canadian border. Check where you are.';
+
+  @override
+  String get shack_bandCoWy =>
+      '33 cm use is limited in parts of Colorado and Wyoming. Check Part 97.303 for your location.';
+
+  @override
+  String get shack_bandTxNm =>
+      '33 cm use is limited in parts of Texas and New Mexico. Check Part 97.303 for your location.';
+
+  @override
+  String get shack_bandRadar =>
+      'You may be near the Beale or Cape Cod radar, where 70 cm power is limited. Check Part 97.313.';
+
+  @override
+  String get shack_gridsEmpty => 'No contacts logged yet';
+
+  @override
+  String get shack_gridsCount => 'Grids';
+
+  @override
+  String get shack_gridsStations => 'Stations';
+
+  @override
+  String get shack_gridsBest => 'Longest';
+
+  @override
+  String get shack_gridsNoPositions =>
+      'Grids show up once stations you exchange messages with share a position.';
+
+  @override
+  String get shack_gridsLongest => 'Longest contacts';
+
+  @override
+  String get shack_aprsIntro =>
+      'Sends your own position to APRS-IS over the internet, so it shows on APRS maps. Nothing goes out on the air and no other station\'s position is sent.';
+
+  @override
+  String get shack_aprsEnable => 'Send my position';
+
+  @override
+  String get shack_aprsNeedsCall =>
+      'Add your call sign on the operator card first';
+
+  @override
+  String get shack_aprsSsid => 'SSID';
+
+  @override
+  String get shack_aprsNoSsid => 'None';
+
+  @override
+  String get shack_aprsInterval => 'Minutes between reports';
+
+  @override
+  String shack_aprsIntervalHint(int minutes) {
+    return 'At least $minutes';
+  }
+
+  @override
+  String get shack_aprsComment => 'Comment';
+
+  @override
+  String get shack_aprsPasscode => 'APRS-IS passcode';
+
+  @override
+  String get shack_aprsPasscodeHint =>
+      'Your own passcode. The app never works one out for you.';
+
+  @override
+  String get shack_aprsPasscodeSaved =>
+      'Saved on this device. Type a new one to replace it.';
+
+  @override
+  String get shack_aprsPasscodeBad => 'A passcode is a number up to 32767';
+
+  @override
+  String get shack_aprsSendNow => 'Send now';
+
+  @override
+  String shack_aprsSent(String time) {
+    return 'Sent at $time';
+  }
+
+  @override
+  String shack_aprsFailed(String reason) {
+    return 'Not sent: $reason';
+  }
+
+  @override
+  String get shack_aprsRules =>
+      'Reports go only while the app is running. APRS-IS is for licensed amateurs; keep the interval long.';
 }

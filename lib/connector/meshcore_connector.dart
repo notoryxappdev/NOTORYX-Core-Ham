@@ -834,6 +834,12 @@ class MeshCoreConnector extends ChangeNotifier {
 
   int? get currentFreqHz => _currentFreqHz;
 
+  /// When this app last handed a message or advert to the radio to
+  /// transmit, or null this session.
+  DateTime? get lastTransmitAt => _lastTransmitAt;
+  DateTime? _lastTransmitAt;
+  void _markTransmit() => _lastTransmitAt = DateTime.now();
+
   /// Whether the radio is on the EU 863–870 MHz band, where duty-cycle
   /// limits make every extra packet count.
   bool get isOnEuDutyCycleBand {
@@ -4414,6 +4420,7 @@ class MeshCoreConnector extends ChangeNotifier {
     String? translationModelId,
   }) async {
     if (!isConnected || text.isEmpty) return;
+    _markTransmit();
 
     final outboundBytes = utf8.encode(
       prepareContactOutboundText(contact, text),
@@ -4857,6 +4864,7 @@ class MeshCoreConnector extends ChangeNotifier {
     bool sign = false,
   }) async {
     if (!isConnected || text.isEmpty) return;
+    _markTransmit();
 
     // Check if this is a reaction - if so, process it immediately instead of adding as a message
     final reactionInfo = ReactionHelper.parseReaction(text);
@@ -5615,6 +5623,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
   Future<void> sendSelfAdvert({bool flood = true}) async {
     if (!isConnected) return;
+    _markTransmit();
     await sendFrame(buildSendSelfAdvertFrame(flood: flood));
     if (!flood) {
       _lastZeroHopAdvertAt = DateTime.now();
