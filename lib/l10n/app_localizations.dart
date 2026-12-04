@@ -17617,6 +17617,12 @@ abstract class AppLocalizations {
   /// **'Switch camera'**
   String get a11y_switchCamera;
 
+  /// No description provided for @a11y_photoLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo library'**
+  String get a11y_photoLibrary;
+
   /// No description provided for @los_worst.
   ///
   /// In en, this message translates to:
@@ -22076,6 +22082,1050 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Which repeaters are part of your mesh paths'**
   String get whoRepeatsMe_toolHint;
+
+  /// No description provided for @shack_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Ham Shack'**
+  String get shack_title;
+
+  /// No description provided for @shack_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Run nets, pass formal traffic, check licences and log activations. Everything that goes on the air waits for you to tap send.'**
+  String get shack_intro;
+
+  /// No description provided for @shack_netControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Net control'**
+  String get shack_netControl;
+
+  /// No description provided for @shack_netControlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Run a directed net with a live roster and an ICS-309 log'**
+  String get shack_netControlHint;
+
+  /// No description provided for @shack_netOpenSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is open, {count} checked in'**
+  String shack_netOpenSummary(String name, int count);
+
+  /// No description provided for @shack_forms.
+  ///
+  /// In en, this message translates to:
+  /// **'ICS-213 and radiograms'**
+  String get shack_forms;
+
+  /// No description provided for @shack_formsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Formal messages with receipts'**
+  String get shack_formsHint;
+
+  /// No description provided for @shack_formsAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} received, no receipt sent yet'**
+  String shack_formsAwaiting(int count);
+
+  /// No description provided for @shack_lookup.
+  ///
+  /// In en, this message translates to:
+  /// **'Call sign lookup'**
+  String get shack_lookup;
+
+  /// No description provided for @shack_lookupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a licence in the FCC database'**
+  String get shack_lookupHint;
+
+  /// No description provided for @shack_activation.
+  ///
+  /// In en, this message translates to:
+  /// **'Parks and summits'**
+  String get shack_activation;
+
+  /// No description provided for @shack_activationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'POTA and SOTA activations, logged with the reference'**
+  String get shack_activationHint;
+
+  /// No description provided for @shack_grids.
+  ///
+  /// In en, this message translates to:
+  /// **'Grids worked'**
+  String get shack_grids;
+
+  /// No description provided for @shack_gridsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid squares reached and your longest contacts, from the station log'**
+  String get shack_gridsHint;
+
+  /// No description provided for @shack_stationId.
+  ///
+  /// In en, this message translates to:
+  /// **'Station ID'**
+  String get shack_stationId;
+
+  /// No description provided for @shack_stationIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What call sign goes out with every transmission'**
+  String get shack_stationIdHint;
+
+  /// No description provided for @shack_bandPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Band plan'**
+  String get shack_bandPlan;
+
+  /// No description provided for @shack_bandPlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your frequency sits in the 70 cm and 33 cm plans'**
+  String get shack_bandPlanHint;
+
+  /// No description provided for @shack_aprs.
+  ///
+  /// In en, this message translates to:
+  /// **'APRS-IS position'**
+  String get shack_aprs;
+
+  /// No description provided for @shack_aprsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your own position to APRS-IS over the internet'**
+  String get shack_aprsHint;
+
+  /// No description provided for @shack_aprsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On, every {minutes} minutes'**
+  String shack_aprsOn(int minutes);
+
+  /// No description provided for @shack_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get shack_send;
+
+  /// No description provided for @shack_sendBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {max} bytes'**
+  String shack_sendBytes(int used, int max);
+
+  /// No description provided for @shack_plainTextOnAir.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain text: anyone listening can read this. Your call sign goes out with it.'**
+  String get shack_plainTextOnAir;
+
+  /// No description provided for @shack_callSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Call sign'**
+  String get shack_callSign;
+
+  /// No description provided for @shack_export.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get shack_export;
+
+  /// No description provided for @shack_exportIcs309.
+  ///
+  /// In en, this message translates to:
+  /// **'ICS-309 log (text)'**
+  String get shack_exportIcs309;
+
+  /// No description provided for @shack_exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Log as CSV'**
+  String get shack_exportCsv;
+
+  /// No description provided for @shack_noPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'No position from the radio or the phone.'**
+  String get shack_noPosition;
+
+  /// No description provided for @shack_netIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a net on a channel. Stations that send on that channel while the net is open are checked in from the call sign in their node name. Messages only go out when you tap send.'**
+  String get shack_netIntro;
+
+  /// No description provided for @shack_netName.
+  ///
+  /// In en, this message translates to:
+  /// **'Net name'**
+  String get shack_netName;
+
+  /// No description provided for @shack_netControlStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Net control call sign'**
+  String get shack_netControlStation;
+
+  /// No description provided for @shack_netChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel'**
+  String get shack_netChannel;
+
+  /// No description provided for @shack_netOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the net'**
+  String get shack_netOpen;
+
+  /// No description provided for @shack_netHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier nets'**
+  String get shack_netHistory;
+
+  /// No description provided for @shack_netStations.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stations'**
+  String shack_netStations(int count);
+
+  /// No description provided for @shack_netRunningOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On {channel}, net control {ncs}, opened {time}'**
+  String shack_netRunningOn(String channel, String ncs, String time);
+
+  /// No description provided for @shack_netCheckIns.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in'**
+  String get shack_netCheckIns;
+
+  /// No description provided for @shack_netInNet.
+  ///
+  /// In en, this message translates to:
+  /// **'In the net'**
+  String get shack_netInNet;
+
+  /// No description provided for @shack_netTraffic.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic'**
+  String get shack_netTraffic;
+
+  /// No description provided for @shack_netTrafficDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic handled'**
+  String get shack_netTrafficDone;
+
+  /// No description provided for @shack_netTrafficList.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic waiting'**
+  String get shack_netTrafficList;
+
+  /// No description provided for @shack_netTrafficHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick when handled'**
+  String get shack_netTrafficHandle;
+
+  /// No description provided for @shack_netSendOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Send opening'**
+  String get shack_netSendOpening;
+
+  /// No description provided for @shack_netCallCheckIns.
+  ///
+  /// In en, this message translates to:
+  /// **'Call for check-ins'**
+  String get shack_netCallCheckIns;
+
+  /// No description provided for @shack_netMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message the net'**
+  String get shack_netMessage;
+
+  /// No description provided for @shack_netAddCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add check-in'**
+  String get shack_netAddCheckIn;
+
+  /// No description provided for @shack_netClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the net'**
+  String get shack_netClose;
+
+  /// No description provided for @shack_netRoster.
+  ///
+  /// In en, this message translates to:
+  /// **'Roster'**
+  String get shack_netRoster;
+
+  /// No description provided for @shack_netRosterEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No check-ins yet.'**
+  String get shack_netRosterEmpty;
+
+  /// No description provided for @shack_netManual.
+  ///
+  /// In en, this message translates to:
+  /// **'added by hand'**
+  String get shack_netManual;
+
+  /// No description provided for @shack_netCheckedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'checked out'**
+  String get shack_netCheckedOut;
+
+  /// No description provided for @shack_netCheckOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out'**
+  String get shack_netCheckOut;
+
+  /// No description provided for @shack_netBackIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back in'**
+  String get shack_netBackIn;
+
+  /// No description provided for @shack_netLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log'**
+  String get shack_netLog;
+
+  /// No description provided for @shack_netChannelGone.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio no longer has the channel {channel}.'**
+  String shack_netChannelGone(String channel);
+
+  /// No description provided for @shack_ics213.
+  ///
+  /// In en, this message translates to:
+  /// **'ICS-213 general message'**
+  String get shack_ics213;
+
+  /// No description provided for @shack_ics213Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'The standard incident message form'**
+  String get shack_ics213Hint;
+
+  /// No description provided for @shack_radiogram.
+  ///
+  /// In en, this message translates to:
+  /// **'Radiogram'**
+  String get shack_radiogram;
+
+  /// No description provided for @shack_radiogramHint.
+  ///
+  /// In en, this message translates to:
+  /// **'ARRL radiogram with automatic check'**
+  String get shack_radiogramHint;
+
+  /// No description provided for @shack_formsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Forms go out as plain text any mesh app can read. Long forms are split into numbered parts and put back together here.'**
+  String get shack_formsIntro;
+
+  /// No description provided for @shack_formsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No forms yet'**
+  String get shack_formsEmpty;
+
+  /// No description provided for @shack_formNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New form'**
+  String get shack_formNew;
+
+  /// No description provided for @shack_formNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Form number'**
+  String get shack_formNumber;
+
+  /// No description provided for @shack_formSendTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to'**
+  String get shack_formSendTo;
+
+  /// No description provided for @shack_formChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel {name}'**
+  String shack_formChannel(String name);
+
+  /// No description provided for @shack_formParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes out as {count, plural, =1{1 message} other{{count} messages}}'**
+  String shack_formParts(int count);
+
+  /// No description provided for @shack_formTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long: shorten the message to fit in 9 parts.'**
+  String get shack_formTooLong;
+
+  /// No description provided for @shack_formReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt from {call}'**
+  String shack_formReceipt(String call);
+
+  /// No description provided for @shack_formNoReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'No receipt sent'**
+  String get shack_formNoReceipt;
+
+  /// No description provided for @shack_formSendReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Send receipt'**
+  String get shack_formSendReceipt;
+
+  /// No description provided for @shack_formWaitingReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a receipt'**
+  String get shack_formWaitingReceipt;
+
+  /// No description provided for @shack_formCantReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach {peer} to send the receipt.'**
+  String shack_formCantReply(String peer);
+
+  /// No description provided for @shack_fieldTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get shack_fieldTo;
+
+  /// No description provided for @shack_fieldFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get shack_fieldFrom;
+
+  /// No description provided for @shack_fieldSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get shack_fieldSubject;
+
+  /// No description provided for @shack_fieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get shack_fieldDate;
+
+  /// No description provided for @shack_fieldTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get shack_fieldTime;
+
+  /// No description provided for @shack_fieldMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get shack_fieldMessage;
+
+  /// No description provided for @shack_fieldApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved by'**
+  String get shack_fieldApproved;
+
+  /// No description provided for @shack_fieldNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get shack_fieldNumber;
+
+  /// No description provided for @shack_fieldPrecedence.
+  ///
+  /// In en, this message translates to:
+  /// **'Precedence'**
+  String get shack_fieldPrecedence;
+
+  /// No description provided for @shack_fieldHandling.
+  ///
+  /// In en, this message translates to:
+  /// **'Handling instructions (HX)'**
+  String get shack_fieldHandling;
+
+  /// No description provided for @shack_fieldStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Station of origin'**
+  String get shack_fieldStation;
+
+  /// No description provided for @shack_fieldPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place of origin'**
+  String get shack_fieldPlace;
+
+  /// No description provided for @shack_fieldPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Telephone'**
+  String get shack_fieldPhone;
+
+  /// No description provided for @shack_fieldText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get shack_fieldText;
+
+  /// No description provided for @shack_fieldSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature'**
+  String get shack_fieldSignature;
+
+  /// No description provided for @shack_radiogramCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check: {count} words'**
+  String shack_radiogramCheck(int count);
+
+  /// No description provided for @shack_lookupEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up call signs'**
+  String get shack_lookupEnable;
+
+  /// No description provided for @shack_lookupPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Each lookup sends the call sign to callook.info over the internet. Nothing goes out on the air. Answers are kept on this phone for a week.'**
+  String get shack_lookupPrivacy;
+
+  /// No description provided for @shack_lookupGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up'**
+  String get shack_lookupGo;
+
+  /// No description provided for @shack_lookupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t look that up. Check the call sign and your internet connection.'**
+  String get shack_lookupFailed;
+
+  /// No description provided for @shack_lookupHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Stations your radio knows'**
+  String get shack_lookupHeard;
+
+  /// No description provided for @shack_lookupCheckAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Check all'**
+  String get shack_lookupCheckAll;
+
+  /// No description provided for @shack_lookupNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet'**
+  String get shack_lookupNotChecked;
+
+  /// No description provided for @shack_lookupStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence'**
+  String get shack_lookupStatus;
+
+  /// No description provided for @shack_lookupName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get shack_lookupName;
+
+  /// No description provided for @shack_lookupClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get shack_lookupClass;
+
+  /// No description provided for @shack_lookupGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get shack_lookupGrid;
+
+  /// No description provided for @shack_lookupCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get shack_lookupCity;
+
+  /// No description provided for @shack_lookupExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get shack_lookupExpires;
+
+  /// No description provided for @shack_licenseValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get shack_licenseValid;
+
+  /// No description provided for @shack_licenseExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get shack_licenseExpired;
+
+  /// No description provided for @shack_licenseNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found in the FCC database'**
+  String get shack_licenseNotFound;
+
+  /// No description provided for @shack_activationIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the park or summit you\'re on. Until you end the activation, every station log entry carries its reference, ready for the ADIF upload.'**
+  String get shack_activationIntro;
+
+  /// No description provided for @shack_activationRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get shack_activationRef;
+
+  /// No description provided for @shack_activationStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get shack_activationStart;
+
+  /// No description provided for @shack_activationNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Find parks near me'**
+  String get shack_activationNearby;
+
+  /// No description provided for @shack_activationInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up parks and summits uses the internet. Nothing goes out on the air.'**
+  String get shack_activationInternet;
+
+  /// No description provided for @shack_activationBadRef.
+  ///
+  /// In en, this message translates to:
+  /// **'That doesn\'t look like a reference.'**
+  String get shack_activationBadRef;
+
+  /// No description provided for @shack_activationNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t find that reference. Check it, or try again with internet.'**
+  String get shack_activationNotFound;
+
+  /// No description provided for @shack_activationNoneNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'No parks found nearby.'**
+  String get shack_activationNoneNearby;
+
+  /// No description provided for @shack_activationHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier activations'**
+  String get shack_activationHistory;
+
+  /// No description provided for @shack_activationProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {needed} contacts'**
+  String shack_activationProgress(int done, int needed);
+
+  /// No description provided for @shack_activationValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough contacts for a valid activation.'**
+  String get shack_activationValid;
+
+  /// No description provided for @shack_activationLogNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts count when you exchange direct messages with a station whose node name starts with a call sign.'**
+  String get shack_activationLogNote;
+
+  /// No description provided for @shack_activationEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End activation'**
+  String get shack_activationEnd;
+
+  /// No description provided for @shack_spot.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot me'**
+  String get shack_spot;
+
+  /// No description provided for @shack_spotPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts a public spot to POTA over the internet with your call sign, frequency and this comment.'**
+  String get shack_spotPublic;
+
+  /// No description provided for @shack_spotComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get shack_spotComment;
+
+  /// No description provided for @shack_spotDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'LoRa mesh text'**
+  String get shack_spotDefault;
+
+  /// No description provided for @shack_spotNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Spotting needs your call sign and a connected radio.'**
+  String get shack_spotNeeds;
+
+  /// No description provided for @shack_spotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot posted.'**
+  String get shack_spotSent;
+
+  /// No description provided for @shack_spotFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'POTA didn\'t take the spot. Try again with internet.'**
+  String get shack_spotFailed;
+
+  /// No description provided for @shack_idSentOnEveryFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'The NOTORYX Ham firmware adds this call sign to the end of every frame it sends.'**
+  String get shack_idSentOnEveryFrame;
+
+  /// No description provided for @shack_idFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Ham firmware'**
+  String get shack_idFirmware;
+
+  /// No description provided for @shack_idFirmwareOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds your call sign to every transmission.'**
+  String get shack_idFirmwareOk;
+
+  /// No description provided for @shack_idFirmwareStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock firmware sends no station ID. Install the NOTORYX Ham firmware.'**
+  String get shack_idFirmwareStock;
+
+  /// No description provided for @shack_idNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'No radio connected'**
+  String get shack_idNotConnected;
+
+  /// No description provided for @shack_idMatchesProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches your operator card'**
+  String get shack_idMatchesProfile;
+
+  /// No description provided for @shack_idMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio sends {call}.'**
+  String shack_idMatches(String call);
+
+  /// No description provided for @shack_idMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The node name doesn\'t start with the call sign on your operator card.'**
+  String get shack_idMismatch;
+
+  /// No description provided for @shack_idLastTx.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sent from this app'**
+  String get shack_idLastTx;
+
+  /// No description provided for @shack_idNoTxYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing sent yet this session'**
+  String get shack_idNoTxYet;
+
+  /// No description provided for @shack_idMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =0{Less than a minute ago} =1{1 minute ago} other{{minutes} minutes ago}}'**
+  String shack_idMinutesAgo(int minutes);
+
+  /// No description provided for @shack_idRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Part 97.119 asks for your call sign at least every 10 minutes and at the end of a contact. Because every frame carries it, each message identifies your station.'**
+  String get shack_idRule;
+
+  /// No description provided for @shack_idKissNote.
+  ///
+  /// In en, this message translates to:
+  /// **'KISS modem builds of the firmware don\'t add a station ID. Use a companion or repeater build.'**
+  String get shack_idKissNote;
+
+  /// No description provided for @shack_band70.
+  ///
+  /// In en, this message translates to:
+  /// **'70 cm, 420 to 450 MHz'**
+  String get shack_band70;
+
+  /// No description provided for @shack_band33.
+  ///
+  /// In en, this message translates to:
+  /// **'33 cm, 902 to 928 MHz'**
+  String get shack_band33;
+
+  /// No description provided for @shack_bandGoodForLora.
+  ///
+  /// In en, this message translates to:
+  /// **'good for LoRa'**
+  String get shack_bandGoodForLora;
+
+  /// No description provided for @shack_bandAllClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to check here.'**
+  String get shack_bandAllClear;
+
+  /// No description provided for @shack_bandPlanNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the national ARRL band plan. Local coordinators may use different segments, and their plan comes first.'**
+  String get shack_bandPlanNote;
+
+  /// No description provided for @shack_bandOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the signal falls outside the amateur band. Move the frequency in or narrow the bandwidth.'**
+  String get shack_bandOutside;
+
+  /// No description provided for @shack_bandCrosses.
+  ///
+  /// In en, this message translates to:
+  /// **'The signal is wide enough to spill into the next segment.'**
+  String get shack_bandCrosses;
+
+  /// No description provided for @shack_bandSatellite.
+  ///
+  /// In en, this message translates to:
+  /// **'435 to 438 MHz is for satellites only.'**
+  String get shack_bandSatellite;
+
+  /// No description provided for @shack_bandCoordinate.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeater or ATV segment: talk to your frequency coordinator before using it.'**
+  String get shack_bandCoordinate;
+
+  /// No description provided for @shack_bandWeakSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak signal segment: wideband LoRa can bury the stations working here.'**
+  String get shack_bandWeakSignal;
+
+  /// No description provided for @shack_bandLineA.
+  ///
+  /// In en, this message translates to:
+  /// **'420 to 430 MHz is not available north of Line A, near the Canadian border. Check where you are.'**
+  String get shack_bandLineA;
+
+  /// No description provided for @shack_bandCoWy.
+  ///
+  /// In en, this message translates to:
+  /// **'33 cm use is limited in parts of Colorado and Wyoming. Check Part 97.303 for your location.'**
+  String get shack_bandCoWy;
+
+  /// No description provided for @shack_bandTxNm.
+  ///
+  /// In en, this message translates to:
+  /// **'33 cm use is limited in parts of Texas and New Mexico. Check Part 97.303 for your location.'**
+  String get shack_bandTxNm;
+
+  /// No description provided for @shack_bandRadar.
+  ///
+  /// In en, this message translates to:
+  /// **'You may be near the Beale or Cape Cod radar, where 70 cm power is limited. Check Part 97.313.'**
+  String get shack_bandRadar;
+
+  /// No description provided for @shack_gridsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No contacts logged yet'**
+  String get shack_gridsEmpty;
+
+  /// No description provided for @shack_gridsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Grids'**
+  String get shack_gridsCount;
+
+  /// No description provided for @shack_gridsStations.
+  ///
+  /// In en, this message translates to:
+  /// **'Stations'**
+  String get shack_gridsStations;
+
+  /// No description provided for @shack_gridsBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest'**
+  String get shack_gridsBest;
+
+  /// No description provided for @shack_gridsNoPositions.
+  ///
+  /// In en, this message translates to:
+  /// **'Grids show up once stations you exchange messages with share a position.'**
+  String get shack_gridsNoPositions;
+
+  /// No description provided for @shack_gridsLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest contacts'**
+  String get shack_gridsLongest;
+
+  /// No description provided for @shack_aprsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends your own position to APRS-IS over the internet, so it shows on APRS maps. Nothing goes out on the air and no other station\'s position is sent.'**
+  String get shack_aprsIntro;
+
+  /// No description provided for @shack_aprsEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Send my position'**
+  String get shack_aprsEnable;
+
+  /// No description provided for @shack_aprsNeedsCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your call sign on the operator card first'**
+  String get shack_aprsNeedsCall;
+
+  /// No description provided for @shack_aprsSsid.
+  ///
+  /// In en, this message translates to:
+  /// **'SSID'**
+  String get shack_aprsSsid;
+
+  /// No description provided for @shack_aprsNoSsid.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get shack_aprsNoSsid;
+
+  /// No description provided for @shack_aprsInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes between reports'**
+  String get shack_aprsInterval;
+
+  /// No description provided for @shack_aprsIntervalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {minutes}'**
+  String shack_aprsIntervalHint(int minutes);
+
+  /// No description provided for @shack_aprsComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get shack_aprsComment;
+
+  /// No description provided for @shack_aprsPasscode.
+  ///
+  /// In en, this message translates to:
+  /// **'APRS-IS passcode'**
+  String get shack_aprsPasscode;
+
+  /// No description provided for @shack_aprsPasscodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own passcode. The app never works one out for you.'**
+  String get shack_aprsPasscodeHint;
+
+  /// No description provided for @shack_aprsPasscodeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device. Type a new one to replace it.'**
+  String get shack_aprsPasscodeSaved;
+
+  /// No description provided for @shack_aprsPasscodeBad.
+  ///
+  /// In en, this message translates to:
+  /// **'A passcode is a number up to 32767'**
+  String get shack_aprsPasscodeBad;
+
+  /// No description provided for @shack_aprsSendNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Send now'**
+  String get shack_aprsSendNow;
+
+  /// No description provided for @shack_aprsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent at {time}'**
+  String shack_aprsSent(String time);
+
+  /// No description provided for @shack_aprsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent: {reason}'**
+  String shack_aprsFailed(String reason);
+
+  /// No description provided for @shack_aprsRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports go only while the app is running. APRS-IS is for licensed amateurs; keep the interval long.'**
+  String get shack_aprsRules;
 }
 
 class _AppLocalizationsDelegate

@@ -19,6 +19,11 @@ class StationLogEntry {
     this.freqKhz,
     this.sent = 0,
     this.received = 0,
+    this.sig = '',
+    this.sigInfo = '',
+    this.grid = '',
+    this.myGrid = '',
+    this.distanceKm,
   });
 
   /// The other station's call sign, upper-cased.
@@ -35,6 +40,18 @@ class StationLogEntry {
   final int sent;
   final int received;
 
+  /// Activation program (POTA, SOTA) and reference this station was at,
+  /// or empty.
+  final String sig;
+  final String sigInfo;
+
+  /// Maidenhead locators of the other station and this one, or empty.
+  final String grid;
+  final String myGrid;
+
+  /// Distance between the two stations when known.
+  final double? distanceKm;
+
   /// The ADIF band name for [freqKhz]: "70cm", "33cm", or null.
   String? get band => bandFor(freqKhz);
 
@@ -46,6 +63,11 @@ class StationLogEntry {
         freqKhz: freqKhz,
         sent: sent ?? this.sent,
         received: received ?? this.received,
+        sig: sig,
+        sigInfo: sigInfo,
+        grid: grid,
+        myGrid: myGrid,
+        distanceKm: distanceKm,
       );
 
   Map<String, dynamic> toJson() => {
@@ -55,6 +77,11 @@ class StationLogEntry {
     if (freqKhz != null) 'khz': freqKhz,
     'sent': sent,
     'rcvd': received,
+    if (sig.isNotEmpty) 'sig': sig,
+    if (sigInfo.isNotEmpty) 'sigInfo': sigInfo,
+    if (grid.isNotEmpty) 'grid': grid,
+    if (myGrid.isNotEmpty) 'myGrid': myGrid,
+    'km': ?distanceKm,
   };
 
   /// Null for a malformed entry, so one bad row doesn't lose the log.
@@ -73,6 +100,11 @@ class StationLogEntry {
       freqKhz: (j['khz'] as num?)?.toInt(),
       sent: (j['sent'] as num?)?.toInt() ?? 0,
       received: (j['rcvd'] as num?)?.toInt() ?? 0,
+      sig: '${j['sig'] ?? ''}',
+      sigInfo: '${j['sigInfo'] ?? ''}',
+      grid: '${j['grid'] ?? ''}',
+      myGrid: '${j['myGrid'] ?? ''}',
+      distanceKm: (j['km'] as num?)?.toDouble(),
     );
   }
 
@@ -84,10 +116,27 @@ class StationLogEntry {
       other.end == end &&
       other.freqKhz == freqKhz &&
       other.sent == sent &&
-      other.received == received;
+      other.received == received &&
+      other.sig == sig &&
+      other.sigInfo == sigInfo &&
+      other.grid == grid &&
+      other.myGrid == myGrid &&
+      other.distanceKm == distanceKm;
 
   @override
-  int get hashCode => Object.hash(call, start, end, freqKhz, sent, received);
+  int get hashCode => Object.hash(
+    call,
+    start,
+    end,
+    freqKhz,
+    sent,
+    received,
+    sig,
+    sigInfo,
+    grid,
+    myGrid,
+    distanceKm,
+  );
 }
 
 /// The ADIF band for [khz]: the two bands the ham firmware allows.
@@ -100,23 +149,39 @@ String? bandFor(int? khz) {
 
 /// [log] (newest first) with a message to or from [call] at [at] added:
 /// it extends the newest entry for [call] when that ended less than
-/// [stationLogGap] earlier, and starts a new entry otherwise.
+/// [stationLogGap] earlier and was made at the same activation, and starts
+/// a new entry otherwise. Grids and distance fill in once known.
 List<StationLogEntry> logMessage(
   List<StationLogEntry> log, {
   required String call,
   required DateTime at,
   required bool outgoing,
   int? freqKhz,
+  String sig = '',
+  String sigInfo = '',
+  String grid = '',
+  String myGrid = '',
+  double? distanceKm,
 }) {
   final when = at.toUtc();
   final upper = call.toUpperCase();
   final i = log.indexWhere((e) => e.call == upper);
-  if (i >= 0 && when.difference(log[i].end) < stationLogGap) {
+  if (i >= 0 &&
+      when.difference(log[i].end) < stationLogGap &&
+      log[i].sigInfo == sigInfo) {
     final e = log[i];
-    final updated = e.copyWith(
+    final updated = StationLogEntry(
+      call: e.call,
+      start: e.start,
       end: when.isAfter(e.end) ? when : e.end,
+      freqKhz: e.freqKhz,
       sent: e.sent + (outgoing ? 1 : 0),
       received: e.received + (outgoing ? 0 : 1),
+      sig: e.sig,
+      sigInfo: e.sigInfo,
+      grid: e.grid.isEmpty ? grid : e.grid,
+      myGrid: e.myGrid.isEmpty ? myGrid : e.myGrid,
+      distanceKm: e.distanceKm ?? distanceKm,
     );
     return [updated, ...log.sublist(0, i), ...log.sublist(i + 1)];
   }
@@ -127,6 +192,11 @@ List<StationLogEntry> logMessage(
     freqKhz: freqKhz,
     sent: outgoing ? 1 : 0,
     received: outgoing ? 0 : 1,
+    sig: sig,
+    sigInfo: sigInfo,
+    grid: grid,
+    myGrid: myGrid,
+    distanceKm: distanceKm,
   );
   final out = [entry, ...log];
   return out.length > stationLogMax ? out.sublist(0, stationLogMax) : out;
@@ -175,6 +245,18 @@ String stationLogAdif(
     if (stationCall.isNotEmpty) {
       b.write(_field('STATION_CALLSIGN', stationCall.toUpperCase()));
     }
+    if (e.grid.isNotEmpty) b.write(_field('GRIDSQUARE', e.grid));
+    if (e.myGrid.isNotEmpty) b.write(_field('MY_GRIDSQUARE', e.myGrid));
+    if (e.distanceKm case final km?) {
+      b.write(_field('DISTANCE', km.round().toString()));
+    }
+    if (e.sig.isNotEmpty && e.sigInfo.isNotEmpty) {
+      b
+        ..write(_field('MY_SIG', e.sig))
+        ..write(_field('MY_SIG_INFO', e.sigInfo));
+      if (e.sig == 'POTA') b.write(_field('MY_POTA_REF', e.sigInfo));
+      if (e.sig == 'SOTA') b.write(_field('MY_SOTA_REF', e.sigInfo));
+    }
     b
       ..write(_field('APP_NOTORYXHAM_MODE', 'LORA'))
       ..write(
@@ -188,10 +270,15 @@ String stationLogAdif(
   return b.toString();
 }
 
+/// Locators and references are letters, digits, / and -; anything else is
+/// dropped so no cell needs quoting.
+String _csvSafe(String v) => v.replaceAll(RegExp('[^A-Za-z0-9/-]'), '');
+
 /// [log] as CSV, newest first.
 String stationLogCsv(List<StationLogEntry> log) {
   final b = StringBuffer(
-    'call,start_utc,end_utc,band,frequency_mhz,sent,received\n',
+    'call,start_utc,end_utc,band,frequency_mhz,sent,received,'
+    'grid,my_grid,distance_km,my_sig,my_sig_info\n',
   );
   for (final e in log) {
     // Call signs are letters and digits only, so no quoting is needed.
@@ -205,6 +292,11 @@ String stationLogCsv(List<StationLogEntry> log) {
         e.freqKhz == null ? '' : (e.freqKhz! / 1000).toStringAsFixed(3),
         e.sent,
         e.received,
+        _csvSafe(e.grid),
+        _csvSafe(e.myGrid),
+        e.distanceKm?.round() ?? '',
+        _csvSafe(e.sig),
+        _csvSafe(e.sigInfo),
       ].join(','),
     );
   }
