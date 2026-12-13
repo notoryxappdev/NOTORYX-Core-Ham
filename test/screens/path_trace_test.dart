@@ -14,6 +14,7 @@ import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/services/path_history_service.dart';
 import 'package:meshcore_open/services/storage_service.dart';
 import 'package:meshcore_open/models/path_history.dart';
+import 'package:meshcore_open/services/hop_labels.dart';
 
 class _FakeStorageService extends StorageService {
   @override
@@ -45,8 +46,10 @@ class _FakeMeshCoreConnector extends MeshCoreConnector {
   @override
   double? get selfLongitude => 2.3522;
 
+  List<Contact> knownNodes = [];
+
   @override
-  List<Contact> get allContactsUnfiltered => [];
+  List<Contact> get allContactsUnfiltered => knownNodes;
 
   @override
   List<Contact> get contacts => [];
@@ -442,5 +445,144 @@ void main() {
     await tester.pump();
     expect(connector.sentFrames, isEmpty);
     expect(find.text('Path trace not available.'), findsOneWidget);
+  });
+
+  group('hop names', () {
+    Contact repeater(int prefix, String name, double lat, double lon) =>
+        Contact(
+          publicKey: Uint8List(32)
+            ..first = prefix
+            ..last = name.length,
+          name: name,
+          type: advTypeRepeater,
+          pathLength: 0,
+          path: Uint8List(0),
+          latitude: lat,
+          longitude: lon,
+          lastSeen: DateTime(2026, 12, 1),
+        );
+
+    Future<void> traceBack(
+      WidgetTester tester,
+      _FakeMeshCoreConnector connector,
+      List<int> hops,
+    ) async {
+      final tag = connector.sentFrames.first.sublist(2, 6);
+      final sent = Uint8List(10)
+        ..[0] = respCodeSent
+        ..setRange(2, 6, tag)
+        ..[6] = 0x88
+        ..[7] = 0x13;
+      connector.emitFrame(sent);
+      await tester.pump();
+      final frame = Uint8List(12 + hops.length + hops.length + 1)
+        ..[0] = pushCodeTraceData
+        ..[2] = hops.length
+        ..setRange(4, 8, tag)
+        ..setRange(12, 12 + hops.length, hops);
+      for (var i = 0; i <= hops.length; i++) {
+        frame[12 + hops.length + i] = 20;
+      }
+      connector.emitFrame(frame);
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    setUp(() {
+      HopLabels.shared.setLabel('34', '');
+    });
+
+    testWidgets('the nearby repeater wins over a far one with the same ID', (
+      tester,
+    ) async {
+      final connector = _FakeMeshCoreConnector()
+        ..knownNodes = [
+          // Listed first, on the other side of the world.
+          repeater(0x12, 'Far Away', 35.68, 139.69),
+          repeater(0x12, 'Ridge', 48.90, 2.40),
+        ];
+      await tester.pumpWidget(
+        _buildTestApp(
+          connector: connector,
+          child: PathTraceMapScreen(
+            title: 'Trace',
+            path: Uint8List.fromList([0x12]),
+            pathHashByteWidth: 1,
+          ),
+        ),
+      );
+      await tester.pump();
+      await traceBack(tester, connector, [0x12]);
+
+      expect(find.textContaining('12: Ridge'), findsWidgets);
+      expect(find.textContaining('Far Away'), findsNothing);
+    });
+
+    testWidgets('an unknown hop can be named and keeps the name', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1200, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final connector = _FakeMeshCoreConnector()
+        ..knownNodes = [repeater(0x12, 'Ridge', 48.90, 2.40)];
+      await tester.pumpWidget(
+        _buildTestApp(
+          connector: connector,
+          child: PathTraceMapScreen(
+            title: 'Trace',
+            path: Uint8List.fromList([0x12, 0x34]),
+            pathHashByteWidth: 1,
+          ),
+        ),
+      );
+      await tester.pump();
+      await traceBack(tester, connector, [0x12, 0x34]);
+
+      expect(find.textContaining('34: Unknown'), findsWidgets);
+      final row = find.byKey(const ValueKey('trace-hop-2'));
+      await tester.ensureVisible(row);
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('hop-label-field')),
+        'Hilltop',
+      );
+      await tester.tap(find.byKey(const ValueKey('hop-label-save')));
+      await tester.pumpAndSettle();
+
+      expect(HopLabels.shared.labelFor('34'), 'Hilltop');
+      expect(find.textContaining('34: Hilltop'), findsWidgets);
+      expect(find.textContaining('34: Unknown'), findsNothing);
+    });
+
+    testWidgets('a matched repeater cannot be renamed from the trace', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1200, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final connector = _FakeMeshCoreConnector()
+        ..knownNodes = [repeater(0x12, 'Ridge', 48.90, 2.40)];
+      await tester.pumpWidget(
+        _buildTestApp(
+          connector: connector,
+          child: PathTraceMapScreen(
+            title: 'Trace',
+            path: Uint8List.fromList([0x12]),
+            pathHashByteWidth: 1,
+          ),
+        ),
+      );
+      await tester.pump();
+      await traceBack(tester, connector, [0x12]);
+
+      final row = find.byKey(const ValueKey('trace-hop-1'));
+      await tester.ensureVisible(row);
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('hop-label-field')), findsNothing);
+    });
   });
 }

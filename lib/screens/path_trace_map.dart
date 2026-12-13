@@ -8,6 +8,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
 import 'package:meshcore_open/helpers/path_helper.dart';
+import 'package:meshcore_open/helpers/path_hop_resolver.dart';
 import 'package:meshcore_open/l10n/l10n.dart';
 import 'package:meshcore_open/models/app_settings.dart';
 import 'package:meshcore_open/models/contact.dart';
@@ -17,6 +18,7 @@ import 'package:meshcore_open/models/path_playback.dart';
 import 'package:meshcore_open/models/trace_card.dart';
 import 'package:meshcore_open/screens/trace_card_screen.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
+import 'package:meshcore_open/services/hop_labels.dart';
 import 'package:meshcore_open/services/map_tile_cache_service.dart';
 import 'package:meshcore_open/services/path_history_service.dart';
 import 'package:meshcore_open/utils/app_logger.dart';
@@ -86,8 +88,6 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
   static const double _labelZoomThreshold = 8.5;
   static const double _mapMinZoom = 2.0;
   static const double _mapMaxZoom = 18.0;
-  //miles to meters conversion for filtering out repeaters that are too far from the last known GPS hop to be a likely match, to avoid false matches that throw off the inferred positions of other hops in the path
-  static const double _maxRepeaterMatchDistanceMeters = 40 * 1609.344;
 
   final MapController _mapController = MapController();
   StreamSubscription<Uint8List>? _frameSubscription;
@@ -574,16 +574,6 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
           .toList();
 
       Map<String, Contact> pathContacts = {};
-      Contact lastContact = Contact(
-        path: Uint8List(0),
-        pathLength: 0,
-        publicKey: connector.selfPublicKey ?? Uint8List(0),
-        name: context.l10n.pathTrace_you,
-        type: advTypeChat,
-        latitude: connector.selfLatitude,
-        longitude: connector.selfLongitude,
-        lastSeen: DateTime.now(),
-      );
       if (widget.pathContacts != null) {
         final hopWidth = width.clamp(1, pubKeySize).toInt();
         pathContacts = {
@@ -592,31 +582,20 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
               _hopKey(Uint8List.fromList(c.publicKey.sublist(0, hopWidth))): c,
         };
       } else {
-        final contacts = connector.allContactsUnfiltered;
-        contacts.where((c) => c.type != advTypeChat).forEach((repeater) {
-          if (lastContact.latitude != null &&
-              lastContact.longitude != null &&
-              repeater.hasLocation &&
-              lastContact.hasLocation &&
-              Distance().distance(
-                    LatLng(lastContact.latitude!, lastContact.longitude!),
-                    LatLng(repeater.latitude!, repeater.longitude!),
-                  ) >
-                  _maxRepeaterMatchDistanceMeters) {
-            return; //skip reapeaters that are far away from the last one with known GPS, to avoid false matches
+        // Same matching as the message route views: hop by hop from this
+        // radio, closest plausible repeater wins, ambiguous IDs stay codes.
+        final resolved = PathHopResolver.resolve(
+          pathBytes: pathBytes,
+          contacts: connector.allContactsUnfiltered,
+          endpoint: _selfPosition(connector),
+          pathHashByteWidth: width,
+        );
+        for (final (i, hop) in pathData.indexed) {
+          final contact = i < resolved.length ? resolved[i] : null;
+          if (contact != null) {
+            pathContacts.putIfAbsent(_hopKey(hop), () => contact);
           }
-          for (final repeaterData in pathData) {
-            final hopWidth = repeaterData.length;
-            if (repeater.publicKey.length < hopWidth) continue;
-            if (listEquals(
-              repeater.publicKey.sublist(0, hopWidth),
-              repeaterData,
-            )) {
-              pathContacts[_hopKey(repeaterData)] = repeater;
-              lastContact = repeater;
-            }
-          }
-        });
+        }
       }
 
       // For hops with no GPS contact, infer position from other contacts
@@ -737,7 +716,9 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
 
         _points = <LatLng>[];
         if (connector.selfLatitude != null && connector.selfLongitude != null) {
-          _points.add(LatLng(connector.selfLatitude!, connector.selfLongitude!));
+          _points.add(
+            LatLng(connector.selfLatitude!, connector.selfLongitude!),
+          );
         }
         String hopLast = '';
         String hopLastLast = '';
@@ -820,7 +801,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
             final guess = known ? null : _inferredHopPositions[key];
             return TraceCardHop(
               id: key,
-              name: contact?.name,
+              name: _hopName(hop, contact),
               snr: i < data.snrData.length ? data.snrData[i] : null,
               lat: known ? contact.latitude : guess?.latitude,
               lon: known ? contact.longitude : guess?.longitude,
@@ -850,14 +831,36 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
   Contact? _contactForHop(Uint8List hop, MeshCoreConnector connector) {
     final traced = _traceData?.pathContacts[_hopKey(hop)];
     if (traced != null) return traced;
-    for (final c in connector.allContactsUnfiltered) {
-      if (c.type != advTypeChat &&
-          c.publicKey.length >= hop.length &&
-          listEquals(c.publicKey.sublist(0, hop.length), hop)) {
-        return c;
-      }
-    }
-    return null;
+    final resolved = PathHopResolver.resolve(
+      pathBytes: hop,
+      contacts: connector.allContactsUnfiltered,
+      endpoint: _selfPosition(connector),
+      pathHashByteWidth: hop.length,
+    );
+    return resolved.isEmpty ? null : resolved.first;
+  }
+
+  static LatLng? _selfPosition(MeshCoreConnector connector) {
+    final lat = connector.selfLatitude, lon = connector.selfLongitude;
+    if (lat == null || lon == null || (lat == 0 && lon == 0)) return null;
+    return LatLng(lat, lon);
+  }
+
+  /// What to call [hop]: the matched node's name, else the user's own label
+  /// for that ID, else null.
+  String? _hopName(Uint8List hop, Contact? contact) =>
+      contact?.name ?? HopLabels.shared.labelFor(_hopKey(hop));
+
+  Future<void> _editHopLabel(Uint8List hop) async {
+    final hex = _hopKey(hop);
+    final result = await showDialog<String>(
+      context: context,
+      builder: (_) =>
+          _HopLabelDialog(hex: hex, current: HopLabels.shared.labelFor(hex)),
+    );
+    if (result == null || !mounted) return;
+    HopLabels.shared.setLabel(hex, result);
+    setState(() {});
   }
 
   LatLng? _inferredPositionForHop(Uint8List hop, MeshCoreConnector connector) {
@@ -982,7 +985,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
         continue;
       }
       points.add(pos);
-      labels.add(contact?.name ?? '~$hex');
+      labels.add(_hopName(hop, contact) ?? '~$hex');
       confirmed.add(isGps);
       hopOrdinals.add(i);
       gapBefore.add(pendingGap);
@@ -1221,9 +1224,10 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
           : inferred!;
       final label = PathHelper.formatHopHex(hop);
       final shortLabel = label.length > 2 ? label.substring(0, 2) : label;
+      final name = _hopName(hop, contact);
       final fullLabel = label.length > 2
-          ? (contact?.name != null ? '$label: ${contact!.name}' : label)
-          : (contact?.name ?? label);
+          ? (name != null ? '$label: $name' : label)
+          : (name ?? label);
       resolved.add((point, hasGps, shortLabel, fullLabel));
     }
 
@@ -1593,7 +1597,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
           markers.add(
             _buildNodeLabelMarker(
               point: point,
-              label: contact?.name ?? '~$label',
+              label: _hopName(hop, contact) ?? '~$label',
             ),
           );
         }
@@ -1631,7 +1635,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
     showSharedNodeSheet(
       context,
       title:
-          '$hex: ${contact?.name ?? context.l10n.channelPath_unknownRepeater}',
+          '$hex: ${_hopName(hop, contact) ?? context.l10n.channelPath_unknownRepeater}',
       paths: paths,
       onSelect: _selectPath,
     );
@@ -1686,7 +1690,10 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
         return context.l10n.pathTrace_you;
       } else {
         final hop = pathTraceData.pathData.last;
-        final contactName = pathTraceData.pathContacts[_hopKey(hop)]?.name;
+        final contactName = _hopName(
+          hop,
+          pathTraceData.pathContacts[_hopKey(hop)],
+        );
         final hex = PathHelper.formatHopHex(hop);
         return contactName != null
             ? "$hex: $contactName"
@@ -1694,7 +1701,10 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
       }
     } else {
       final hop = pathTraceData.pathData[index - 1];
-      final contactName = pathTraceData.pathContacts[_hopKey(hop)]?.name;
+      final contactName = _hopName(
+        hop,
+        pathTraceData.pathContacts[_hopKey(hop)],
+      );
       final hex = PathHelper.formatHopHex(hop);
       return contactName != null
           ? "$hex: $contactName"
@@ -1713,7 +1723,10 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
     if (index == 0 || index == pathTraceData.pathData.length) {
       if (index == 0) {
         final hop = pathTraceData.pathData.first;
-        final contactName = pathTraceData.pathContacts[_hopKey(hop)]?.name;
+        final contactName = _hopName(
+          hop,
+          pathTraceData.pathContacts[_hopKey(hop)],
+        );
         final hex = PathHelper.formatHopHex(hop);
         return contactName != null
             ? "$hex: $contactName"
@@ -1723,7 +1736,10 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
       }
     } else {
       final hop = pathTraceData.pathData[index];
-      final contactName = pathTraceData.pathContacts[_hopKey(hop)]?.name;
+      final contactName = _hopName(
+        hop,
+        pathTraceData.pathContacts[_hopKey(hop)],
+      );
       final hex = PathHelper.formatHopHex(hop);
       return contactName != null
           ? "$hex: $contactName"
@@ -2005,44 +2021,55 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
       return Center(child: Text(l10n.channelPath_noHopDetailsAvailable));
     }
     return Scrollbar(
-      child: ListView.separated(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        itemCount: pathTraceData.pathData.length + 1,
-        separatorBuilder: (_, _) => const Divider(height: 1),
-        itemBuilder: (context, index) {
-          final snrUi = snrUiFromSNR(
-            index < pathTraceData.snrData.length
-                ? pathTraceData.snrData[index]
-                : null,
-            context.read<MeshCoreConnector>().currentSf,
-          );
-          return ListTile(
-            tileColor: index == highlightRow
-                ? kPrimaryPathColor.withValues(alpha: 0.14)
-                : null,
-            leading: index >= pathTraceData.snrData.length / 2
-                ? Icon(Icons.call_received)
-                : Icon(Icons.call_made),
-            title: Text(
-              formatDirectionText(pathTraceData, index),
-              style: MeshTheme.mono(fontSize: 13, color: MeshPalette.ink),
-            ),
-            subtitle: Text(
-              formatDirectionSubText(pathTraceData, index),
-              style: MeshTheme.mono(fontSize: 12, color: MeshPalette.ink3),
-            ),
-            trailing: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(snrUi.icon, color: snrUi.color, size: 18.0),
-                Text(
-                  snrUi.text,
-                  style: MeshTheme.mono(fontSize: 10, color: snrUi.color),
-                ),
-              ],
-            ),
-          );
-        },
+      child: Material(
+        type: MaterialType.transparency,
+        child: ListView.separated(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          itemCount: pathTraceData.pathData.length + 1,
+          separatorBuilder: (_, _) => const Divider(height: 1),
+          itemBuilder: (context, index) {
+            final snrUi = snrUiFromSNR(
+              index < pathTraceData.snrData.length
+                  ? pathTraceData.snrData[index]
+                  : null,
+              context.read<MeshCoreConnector>().currentSf,
+            );
+            final titleHop = index > 0
+                ? pathTraceData.pathData[index - 1]
+                : null;
+            final canName =
+                titleHop != null &&
+                pathTraceData.pathContacts[_hopKey(titleHop)] == null;
+            return ListTile(
+              key: titleHop == null ? null : ValueKey('trace-hop-$index'),
+              onTap: canName ? () => _editHopLabel(titleHop) : null,
+              tileColor: index == highlightRow
+                  ? kPrimaryPathColor.withValues(alpha: 0.14)
+                  : null,
+              leading: index >= pathTraceData.snrData.length / 2
+                  ? Icon(Icons.call_received)
+                  : Icon(Icons.call_made),
+              title: Text(
+                formatDirectionText(pathTraceData, index),
+                style: MeshTheme.mono(fontSize: 13, color: MeshPalette.ink),
+              ),
+              subtitle: Text(
+                formatDirectionSubText(pathTraceData, index),
+                style: MeshTheme.mono(fontSize: 12, color: MeshPalette.ink3),
+              ),
+              trailing: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(snrUi.icon, color: snrUi.color, size: 18.0),
+                  Text(
+                    snrUi.text,
+                    style: MeshTheme.mono(fontSize: 10, color: snrUi.color),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -2065,89 +2092,166 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
     }
 
     return Scrollbar(
-      child: ListView.separated(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        itemCount: path.totalTransmissions,
-        separatorBuilder: (_, _) => const Divider(height: 1),
-        itemBuilder: (context, index) {
-          String title;
-          String subtitle;
-          Widget? trailing;
-          if (index < path.hopBytes.length) {
-            final hop = path.hopBytes[index];
-            final hex = PathHelper.formatHopHex(hop);
-            final contact = _contactForHop(hop, connector);
-            title = contact != null
-                ? '$hex: ${contact.name}'
-                : '$hex: ${l10n.channelPath_unknownRepeater}';
-            final hasGps = contact != null && contact.hasLocation;
-            final inferred =
-                !hasGps && _inferredPositionForHop(hop, connector) != null;
-            final status = hasGps
-                ? l10n.pathTrace_legendGpsConfirmed
-                : inferred
-                ? l10n.pathTrace_legendInferred
-                : l10n.pathMap_noLocation;
-            final sharedCount = hopUseCount[_hopKey(hop)] ?? 0;
-            subtitle = sharedCount > 1
-                ? '$status · ${l10n.pathMap_sharedNodeCount(sharedCount)}'
-                : status;
-            if (path.isPrimary && index < pathTraceData.snrData.length) {
-              final snrUi = snrUiFromSNR(
-                pathTraceData.snrData[index],
-                connector.currentSf,
-              );
-              trailing = Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(snrUi.icon, color: snrUi.color, size: 18.0),
-                  Text(
-                    snrUi.text,
-                    style: MeshTheme.mono(fontSize: 10, color: snrUi.color),
-                  ),
-                ],
-              );
+      child: Material(
+        type: MaterialType.transparency,
+        child: ListView.separated(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          itemCount: path.totalTransmissions,
+          separatorBuilder: (_, _) => const Divider(height: 1),
+          itemBuilder: (context, index) {
+            String title;
+            String subtitle;
+            Widget? trailing;
+            VoidCallback? onTap;
+            if (index < path.hopBytes.length) {
+              final hop = path.hopBytes[index];
+              final hex = PathHelper.formatHopHex(hop);
+              final contact = _contactForHop(hop, connector);
+              final name = _hopName(hop, contact);
+              title = '$hex: ${name ?? l10n.channelPath_unknownRepeater}';
+              if (contact == null) onTap = () => _editHopLabel(hop);
+              final hasGps = contact != null && contact.hasLocation;
+              final inferred =
+                  !hasGps && _inferredPositionForHop(hop, connector) != null;
+              final status = hasGps
+                  ? l10n.pathTrace_legendGpsConfirmed
+                  : inferred
+                  ? l10n.pathTrace_legendInferred
+                  : l10n.pathMap_noLocation;
+              final sharedCount = hopUseCount[_hopKey(hop)] ?? 0;
+              subtitle = sharedCount > 1
+                  ? '$status · ${l10n.pathMap_sharedNodeCount(sharedCount)}'
+                  : status;
+              if (contact == null) {
+                subtitle = '$subtitle · ${l10n.pathTrace_tapToName}';
+              }
+              if (path.isPrimary && index < pathTraceData.snrData.length) {
+                final snrUi = snrUiFromSNR(
+                  pathTraceData.snrData[index],
+                  connector.currentSf,
+                );
+                trailing = Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(snrUi.icon, color: snrUi.color, size: 18.0),
+                    Text(
+                      snrUi.text,
+                      style: MeshTheme.mono(fontSize: 10, color: snrUi.color),
+                    ),
+                  ],
+                );
+              }
+            } else {
+              title = widget.targetContact?.name ?? '';
+              subtitle = _targetContactIsGuessed
+                  ? l10n.pathTrace_legendInferred
+                  : l10n.pathTrace_legendGpsConfirmed;
             }
-          } else {
-            title = widget.targetContact?.name ?? '';
-            subtitle = _targetContactIsGuessed
-                ? l10n.pathTrace_legendInferred
-                : l10n.pathTrace_legendGpsConfirmed;
-          }
-          return ListTile(
-            dense: true,
-            tileColor: index == highlightRow
-                ? path.color.withValues(alpha: 0.14)
-                : null,
-            leading: Container(
-              width: 26,
-              height: 26,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: path.color, width: 1.5),
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                '${index + 1}',
-                style: MeshTheme.mono(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: path.color,
+            return ListTile(
+              dense: true,
+              onTap: onTap,
+              tileColor: index == highlightRow
+                  ? path.color.withValues(alpha: 0.14)
+                  : null,
+              leading: Container(
+                width: 26,
+                height: 26,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: path.color, width: 1.5),
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  '${index + 1}',
+                  style: MeshTheme.mono(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: path.color,
+                  ),
                 ),
               ),
-            ),
-            title: Text(
-              title,
-              style: MeshTheme.mono(fontSize: 13, color: MeshPalette.ink),
-            ),
-            subtitle: Text(
-              subtitle,
-              style: MeshTheme.mono(fontSize: 11, color: MeshPalette.ink3),
-            ),
-            trailing: trailing,
-          );
-        },
+              title: Text(
+                title,
+                style: MeshTheme.mono(fontSize: 13, color: MeshPalette.ink),
+              ),
+              subtitle: Text(
+                subtitle,
+                style: MeshTheme.mono(fontSize: 11, color: MeshPalette.ink3),
+              ),
+              trailing: trailing,
+            );
+          },
+        ),
       ),
+    );
+  }
+}
+
+/// Asks for a name for repeater ID [hex]. Pops the typed name, '' to remove
+/// it, or null when cancelled.
+class _HopLabelDialog extends StatefulWidget {
+  const _HopLabelDialog({required this.hex, required this.current});
+
+  final String hex;
+  final String? current;
+
+  @override
+  State<_HopLabelDialog> createState() => _HopLabelDialogState();
+}
+
+class _HopLabelDialogState extends State<_HopLabelDialog> {
+  late final TextEditingController _name = TextEditingController(
+    text: widget.current ?? '',
+  );
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.pathTrace_nameHopTitle(widget.hex)),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.pathTrace_nameHopHint),
+            const SizedBox(height: 12),
+            TextField(
+              key: const ValueKey('hop-label-field'),
+              controller: _name,
+              autofocus: true,
+              maxLength: HopLabels.maxLength,
+              decoration: InputDecoration(
+                labelText: l10n.pathTrace_nameHopLabel,
+              ),
+              onSubmitted: (v) => Navigator.of(context).pop(v),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.common_cancel),
+        ),
+        if (widget.current != null)
+          TextButton(
+            key: const ValueKey('hop-label-clear'),
+            onPressed: () => Navigator.of(context).pop(''),
+            child: Text(l10n.pathTrace_nameHopClear),
+          ),
+        FilledButton(
+          key: const ValueKey('hop-label-save'),
+          onPressed: () => Navigator.of(context).pop(_name.text),
+          child: Text(l10n.common_save),
+        ),
+      ],
     );
   }
 }
