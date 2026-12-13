@@ -23126,6 +23126,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reports go only while the app is running. APRS-IS is for licensed amateurs; keep the interval long.'**
   String get shack_aprsRules;
+
+  /// No description provided for @pathTrace_nameHopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name repeater {id}'**
+  String pathTrace_nameHopTitle(String id);
+
+  /// No description provided for @pathTrace_nameHopHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.'**
+  String get pathTrace_nameHopHint;
+
+  /// No description provided for @pathTrace_nameHopLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get pathTrace_nameHopLabel;
+
+  /// No description provided for @pathTrace_nameHopClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove name'**
+  String get pathTrace_nameHopClear;
+
+  /// No description provided for @pathTrace_tapToName.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to name'**
+  String get pathTrace_tapToName;
 }
 
 class _AppLocalizationsDelegate

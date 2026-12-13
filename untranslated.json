@@ -279,7 +279,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "de": [
@@ -562,7 +567,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "es": [
@@ -845,7 +855,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "fr": [
@@ -1128,7 +1143,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "hu": [
@@ -1411,7 +1431,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "it": [
@@ -1694,7 +1719,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "ja": [
@@ -1977,7 +2007,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "ko": [
@@ -2260,7 +2295,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "nl": [
@@ -2543,7 +2583,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "pl": [
@@ -2826,7 +2871,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "pt": [
@@ -3109,7 +3159,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "ru": [
@@ -3392,7 +3447,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "sk": [
@@ -3675,7 +3735,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "sl": [
@@ -3958,7 +4023,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "sv": [
@@ -4241,7 +4311,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "uk": [
@@ -4524,7 +4599,12 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ],
 
   "zh": [
@@ -4807,6 +4887,11 @@
     "shack_aprsSendNow",
     "shack_aprsSent",
     "shack_aprsFailed",
-    "shack_aprsRules"
+    "shack_aprsRules",
+    "pathTrace_nameHopTitle",
+    "pathTrace_nameHopHint",
+    "pathTrace_nameHopLabel",
+    "pathTrace_nameHopClear",
+    "pathTrace_tapToName"
   ]
 }
