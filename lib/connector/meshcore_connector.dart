@@ -843,8 +843,8 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Whether the radio is on the EU 863–870 MHz band, where duty-cycle
   /// limits make every extra packet count.
   bool get isOnEuDutyCycleBand {
-    final hz = _currentFreqHz;
-    return hz != null && hz >= 863000000 && hz <= 870000000;
+    final mhz = radioFrequencyMHz(_currentFreqHz);
+    return mhz != null && mhz >= 863 && mhz <= 870;
   }
 
   /// Whether a reaction is sent over the radio, or only shown on this

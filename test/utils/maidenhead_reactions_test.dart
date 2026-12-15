@@ -83,6 +83,22 @@ void main() {
       expect(service.settings.reactionsOverRadio, 'on');
     });
 
+    test('EU band check reads the kHz value radios report', () {
+      final radio = _Radio();
+      radio.debugSetFrequencyHz(869525);
+      expect(radio.isOnEuDutyCycleBand, isTrue);
+      radio.debugSetFrequencyHz(863000);
+      expect(radio.isOnEuDutyCycleBand, isTrue);
+      radio.debugSetFrequencyHz(870000);
+      expect(radio.isOnEuDutyCycleBand, isTrue);
+      radio.debugSetFrequencyHz(910525);
+      expect(radio.isOnEuDutyCycleBand, isFalse);
+      radio.debugSetFrequencyHz(433875);
+      expect(radio.isOnEuDutyCycleBand, isFalse);
+      radio.debugSetFrequencyHz(0);
+      expect(radio.isOnEuDutyCycleBand, isFalse);
+    });
+
     test('automatic keeps reactions local on the EU 868 band only', () async {
       final radio = _Radio();
       final settings = AppSettingsService();
