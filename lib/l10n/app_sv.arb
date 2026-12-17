@@ -4961,5 +4961,14 @@
   "messageFilter_ghostIconTooltip": "Dolt av ditt meddelandefilter",
   "ping_noReplyNote": "Inget svar bevisar inte att repeatern är nere. Förfrågan eller svaret kan försvinna i brus eller en kollision, så försök igen eller testa från en annan plats.",
   "traffic_lastHop": "Sista hopp {name} · {snr} dB",
-  "contacts_fullWarning": "Radions kontaktlista är full, så den kan inte lägga till nya noder. Ta bort några kontakter för att frigöra plats."
+  "contacts_fullWarning": "Radions kontaktlista är full, så den kan inte lägga till nya noder. Ta bort några kontakter för att frigöra plats.",
+  "contacts_reachTwoWay": "Åt båda hållen",
+  "contacts_reachTheyHeardUs": "Har hört dig",
+  "contacts_reachNoAnswer": "Inget svar än",
+  "settings_shareNetworkStats": "Dela nätverksstatistik",
+  "pathTrace_nameHopTitle": "Namnge repeater {id}",
+  "pathTrace_nameHopHint": "Appen har inte hört den här repeaterns annons och känner bara till dess korta ID. Ge den ett namn du känner igen. Namnet stannar på den här enheten och används bara när ID:t inte kan matchas mot en känd nod.",
+  "pathTrace_nameHopLabel": "Namn",
+  "pathTrace_nameHopClear": "Ta bort namn",
+  "pathTrace_tapToName": "Tryck för att namnge"
 }

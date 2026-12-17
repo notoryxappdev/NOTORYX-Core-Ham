@@ -1312,13 +1312,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => '双向';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => '对方已收到你';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => '尚无回应';
 
   @override
   String get contacts_noUnreadContacts => '没有未读内容';
@@ -8832,7 +8832,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '显示消息中链接的标题。默认关闭：获取页面会让该网站得知你的 IP 地址。';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => '共享网络统计';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -13219,19 +13219,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return '为中继器 $id 命名';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      '此应用未收到该中继器的广播，只知道它的短 ID。给它起一个你认得出的名字。名称只保存在此设备上，仅在该 ID 无法匹配已知节点时使用。';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => '名称';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => '移除名称';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => '点按以命名';
 }

@@ -1384,13 +1384,13 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => 'Åt båda hållen';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => 'Har hört dig';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => 'Inget svar än';
 
   @override
   String get contacts_noUnreadContacts => 'Inga oinlästa kontakter';
@@ -9388,7 +9388,7 @@ class AppLocalizationsSv extends AppLocalizations {
       'Visar titeln på en länk i ett meddelande. Av som standard: att hämta sidan visar webbplatsen din IP-adress.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Dela nätverksstatistik';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -13967,19 +13967,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Namnge repeater $id';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Appen har inte hört den här repeaterns annons och känner bara till dess korta ID. Ge den ett namn du känner igen. Namnet stannar på den här enheten och används bara när ID:t inte kan matchas mot en känd nod.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Namn';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Ta bort namn';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Tryck för att namnge';
 }

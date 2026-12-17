@@ -1410,13 +1410,13 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => 'В двете посоки';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => 'Чул ви е';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => 'Още няма отговор';
 
   @override
   String get contacts_noUnreadContacts => 'Няма непрочетени контакти';
@@ -9452,7 +9452,7 @@ class AppLocalizationsBg extends AppLocalizations {
       'Показва заглавието на връзка в съобщение. Изключено по подразбиране: зареждането на страницата разкрива IP адреса ви пред сайта.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Споделяне на мрежова статистика';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -14052,19 +14052,19 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Именуване на повторител $id';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Приложението не е чуло обявата на този повторител и знае само краткия му ID. Дайте му име, което ще разпознаете. Името остава на това устройство и се използва само когато ID не може да се свърже с познат възел.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Име';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Премахване на името';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Докоснете за име';
 }

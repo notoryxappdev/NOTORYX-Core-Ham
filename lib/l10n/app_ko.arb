@@ -5095,5 +5095,14 @@
   "messageFilter_ghostIconTooltip": "메시지 필터로 숨겨짐",
   "ping_noReplyNote": "응답이 없다고 해서 리피터가 꺼졌다는 증거는 아닙니다. 프로브나 응답이 잡음이나 충돌로 사라질 수 있으니 다시 시도하거나 다른 위치에서 테스트하세요.",
   "traffic_lastHop": "마지막 홉 {name} · {snr} dB",
-  "contacts_fullWarning": "이 무전기의 연락처 목록이 가득 차서 새 노드를 추가할 수 없습니다. 연락처를 일부 삭제해 공간을 확보하세요."
+  "contacts_fullWarning": "이 무전기의 연락처 목록이 가득 차서 새 노드를 추가할 수 없습니다. 연락처를 일부 삭제해 공간을 확보하세요.",
+  "contacts_reachTwoWay": "양방향",
+  "contacts_reachTheyHeardUs": "상대가 수신함",
+  "contacts_reachNoAnswer": "아직 응답 없음",
+  "settings_shareNetworkStats": "네트워크 통계 공유",
+  "pathTrace_nameHopTitle": "리피터 {id} 이름 지정",
+  "pathTrace_nameHopHint": "이 앱은 이 리피터의 광고를 듣지 못해 짧은 ID만 알고 있습니다. 알아볼 수 있는 이름을 지정하세요. 이름은 이 기기에만 저장되며 ID를 알려진 노드와 맞출 수 없을 때만 사용됩니다.",
+  "pathTrace_nameHopLabel": "이름",
+  "pathTrace_nameHopClear": "이름 삭제",
+  "pathTrace_tapToName": "탭하여 이름 지정"
 }

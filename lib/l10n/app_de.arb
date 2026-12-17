@@ -5095,5 +5095,14 @@
   "messageFilter_ghostIconTooltip": "Von Ihrem Nachrichtenfilter ausgeblendet",
   "ping_noReplyNote": "Keine Antwort beweist nicht, dass der Repeater ausgefallen ist. Die Anfrage oder ihre Antwort kann durch Rauschen oder eine Kollision verloren gehen. Versuche es erneut oder teste von einem anderen Ort.",
   "traffic_lastHop": "Letzter Hop {name} · {snr} dB",
-  "contacts_fullWarning": "Die Kontaktliste dieses Funkgeräts ist voll, daher kann es keine neuen Knoten hinzufügen. Entferne einige Kontakte, um Platz zu schaffen."
+  "contacts_fullWarning": "Die Kontaktliste dieses Funkgeräts ist voll, daher kann es keine neuen Knoten hinzufügen. Entferne einige Kontakte, um Platz zu schaffen.",
+  "contacts_reachTwoWay": "Beidseitig",
+  "contacts_reachTheyHeardUs": "Hat dich gehört",
+  "contacts_reachNoAnswer": "Noch keine Antwort",
+  "settings_shareNetworkStats": "Netzwerkstatistik teilen",
+  "pathTrace_nameHopTitle": "Repeater {id} benennen",
+  "pathTrace_nameHopHint": "Diese App hat die Ankündigung dieses Repeaters nicht gehört und kennt nur seine kurze ID. Gib ihm einen Namen, den du wiedererkennst. Der Name bleibt auf diesem Gerät und wird nur verwendet, wenn die ID keinem bekannten Knoten zugeordnet werden kann.",
+  "pathTrace_nameHopLabel": "Name",
+  "pathTrace_nameHopClear": "Name entfernen",
+  "pathTrace_tapToName": "Zum Benennen tippen"
 }

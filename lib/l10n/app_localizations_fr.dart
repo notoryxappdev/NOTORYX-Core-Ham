@@ -1411,13 +1411,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => 'Dans les deux sens';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => 'Il vous a entendu';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => 'Pas encore de réponse';
 
   @override
   String get contacts_noUnreadContacts => 'Aucun contact non lu';
@@ -9499,7 +9499,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Affiche le titre d’un lien dans un message. Désactivé par défaut : charger la page révèle votre adresse IP au site.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats =>
+      'Partager les statistiques du réseau';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -14110,19 +14111,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Nommer le répéteur $id';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Cette appli n\'a pas entendu l\'annonce de ce répéteur et ne connaît que son ID court. Donnez-lui un nom que vous reconnaîtrez. Le nom reste sur cet appareil et ne sert que lorsque l\'ID ne correspond à aucun nœud connu.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Nom';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Retirer le nom';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Toucher pour nommer';
 }

@@ -4999,5 +4999,14 @@
   "messageFilter_ghostIconTooltip": "Az üzenetszűrő elrejtette",
   "ping_noReplyNote": "A válasz hiánya nem bizonyítja, hogy az átjátszó nem működik. A próba vagy a válasz elveszhet zaj vagy ütközés miatt; próbálja újra, vagy teszteljen máshonnan.",
   "traffic_lastHop": "Utolsó ugrás {name} · {snr} dB",
-  "contacts_fullWarning": "A rádió névjegylistája megtelt, ezért nem tud új node-okat felvenni. Törölj néhány névjegyet, hogy legyen hely."
+  "contacts_fullWarning": "A rádió névjegylistája megtelt, ezért nem tud új node-okat felvenni. Törölj néhány névjegyet, hogy legyen hely.",
+  "contacts_reachTwoWay": "Mindkét irányban",
+  "contacts_reachTheyHeardUs": "Hallott téged",
+  "contacts_reachNoAnswer": "Még nincs válasz",
+  "settings_shareNetworkStats": "Hálózati statisztika megosztása",
+  "pathTrace_nameHopTitle": "A(z) {id} átjátszó elnevezése",
+  "pathTrace_nameHopHint": "Az app nem hallotta ennek az átjátszónak a hirdetését, ezért csak a rövid azonosítóját ismeri. Adj neki egy nevet, amit felismersz. A név ezen az eszközön marad, és csak akkor használja az app, ha az azonosító nem párosítható ismert csomóponttal.",
+  "pathTrace_nameHopLabel": "Név",
+  "pathTrace_nameHopClear": "Név törlése",
+  "pathTrace_tapToName": "Koppints az elnevezéshez"
 }

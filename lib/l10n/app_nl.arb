@@ -4961,5 +4961,14 @@
   "messageFilter_ghostIconTooltip": "Verborgen door je berichtenfilter",
   "ping_noReplyNote": "Geen antwoord bewijst niet dat de repeater uit is. De test of het antwoord kan verloren gaan door ruis of een botsing; probeer opnieuw of test vanaf een andere plek.",
   "traffic_lastHop": "Laatste hop {name} · {snr} dB",
-  "contacts_fullWarning": "De contactenlijst van deze radio is vol, dus er kunnen geen nieuwe nodes bij. Verwijder enkele contacten om ruimte te maken."
+  "contacts_fullWarning": "De contactenlijst van deze radio is vol, dus er kunnen geen nieuwe nodes bij. Verwijder enkele contacten om ruimte te maken.",
+  "contacts_reachTwoWay": "Beide kanten op",
+  "contacts_reachTheyHeardUs": "Heeft je gehoord",
+  "contacts_reachNoAnswer": "Nog geen antwoord",
+  "settings_shareNetworkStats": "Netwerkstatistieken delen",
+  "pathTrace_nameHopTitle": "Repeater {id} een naam geven",
+  "pathTrace_nameHopHint": "Deze app heeft de aankondiging van deze repeater niet gehoord en kent alleen de korte ID. Geef hem een naam die je herkent. De naam blijft op dit apparaat en wordt alleen gebruikt als de ID niet bij een bekende node past.",
+  "pathTrace_nameHopLabel": "Naam",
+  "pathTrace_nameHopClear": "Naam verwijderen",
+  "pathTrace_tapToName": "Tik om een naam te geven"
 }

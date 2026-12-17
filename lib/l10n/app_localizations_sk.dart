@@ -1389,13 +1389,13 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => 'Obojsmerne';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => 'Počul vás';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => 'Zatiaľ bez odpovede';
 
   @override
   String get contacts_noUnreadContacts => 'Žiadne neprečítané kontakty';
@@ -9439,7 +9439,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Zobrazí názov odkazu v správe. Predvolene vypnuté: načítanie stránky prezradí webu vašu IP adresu.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Zdieľať štatistiky siete';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -14034,19 +14034,19 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Pomenovať opakovač $id';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Aplikácia nepočula ohlásenie tohto opakovača, takže pozná len jeho krátke ID. Dajte mu meno, ktoré spoznáte. Meno zostáva na tomto zariadení a použije sa, len keď sa ID nedá priradiť k známemu uzlu.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Meno';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Odstrániť meno';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Ťuknutím pomenujete';
 }

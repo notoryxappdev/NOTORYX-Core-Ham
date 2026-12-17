@@ -1407,13 +1407,13 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => 'В обе стороны';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => 'Вас услышали';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => 'Ответа пока нет';
 
   @override
   String get contacts_noUnreadContacts => 'Нет непрочитанных контактов';
@@ -9489,7 +9489,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Показывает заголовок ссылки в сообщении. По умолчанию выключено: загрузка страницы раскрывает сайту ваш IP-адрес.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Делиться статистикой сети';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -14110,19 +14110,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Назвать ретранслятор $id';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Приложение не слышало анонс этого ретранслятора и знает только его короткий ID. Дайте ему понятное вам имя. Имя хранится только на этом устройстве и используется, лишь когда ID не удаётся сопоставить с известным узлом.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Имя';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Удалить имя';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Нажмите, чтобы назвать';
 }

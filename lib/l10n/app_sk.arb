@@ -4961,5 +4961,14 @@
   "messageFilter_ghostIconTooltip": "Skryté vaším filtrom správ",
   "ping_noReplyNote": "Žiadna odpoveď nedokazuje, že opakovač nefunguje. Sonda alebo odpoveď sa môžu stratiť pre šum alebo kolíziu; skúste znova alebo z iného miesta.",
   "traffic_lastHop": "Posledný skok {name} · {snr} dB",
-  "contacts_fullWarning": "Zoznam kontaktov tohto rádia je plný, takže nemôže pridávať nové uzly. Odstráňte niekoľko kontaktov, aby ste uvoľnili miesto."
+  "contacts_fullWarning": "Zoznam kontaktov tohto rádia je plný, takže nemôže pridávať nové uzly. Odstráňte niekoľko kontaktov, aby ste uvoľnili miesto.",
+  "contacts_reachTwoWay": "Obojsmerne",
+  "contacts_reachTheyHeardUs": "Počul vás",
+  "contacts_reachNoAnswer": "Zatiaľ bez odpovede",
+  "settings_shareNetworkStats": "Zdieľať štatistiky siete",
+  "pathTrace_nameHopTitle": "Pomenovať opakovač {id}",
+  "pathTrace_nameHopHint": "Aplikácia nepočula ohlásenie tohto opakovača, takže pozná len jeho krátke ID. Dajte mu meno, ktoré spoznáte. Meno zostáva na tomto zariadení a použije sa, len keď sa ID nedá priradiť k známemu uzlu.",
+  "pathTrace_nameHopLabel": "Meno",
+  "pathTrace_nameHopClear": "Odstrániť meno",
+  "pathTrace_tapToName": "Ťuknutím pomenujete"
 }

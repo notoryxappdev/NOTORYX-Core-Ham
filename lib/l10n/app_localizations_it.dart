@@ -1408,13 +1408,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => 'Bidirezionale';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => 'Ti ha sentito';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => 'Ancora nessuna risposta';
 
   @override
   String get contacts_noUnreadContacts => 'Nessun contatto non letto';
@@ -9477,7 +9477,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Mostra il titolo di un link in un messaggio. Disattivato di default: caricare la pagina rivela il tuo IP al sito.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Condividi le statistiche di rete';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -14080,19 +14080,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Dai un nome al ripetitore $id';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Questa app non ha sentito l\'annuncio di questo ripetitore, quindi ne conosce solo l\'ID breve. Dagli un nome che riconosci. Il nome resta su questo dispositivo e si usa solo quando l\'ID non corrisponde a un nodo noto.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Nome';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Rimuovi nome';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Tocca per dare un nome';
 }

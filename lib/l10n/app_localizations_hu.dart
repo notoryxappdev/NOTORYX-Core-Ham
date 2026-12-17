@@ -1398,13 +1398,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => 'Mindkét irányban';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => 'Hallott téged';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => 'Még nincs válasz';
 
   @override
   String get contacts_noUnreadContacts => 'Nincsenek olvasatlan névjegyek';
@@ -9453,7 +9453,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'Megjeleníti az üzenetben lévő hivatkozás címét. Alapból ki: az oldal lekérése elárulja az IP-címét a webhelynek.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Hálózati statisztika megosztása';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -14038,19 +14038,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'A(z) $id átjátszó elnevezése';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Az app nem hallotta ennek az átjátszónak a hirdetését, ezért csak a rövid azonosítóját ismeri. Adj neki egy nevet, amit felismersz. A név ezen az eszközön marad, és csak akkor használja az app, ha az azonosító nem párosítható ismert csomóponttal.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Név';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Név törlése';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Koppints az elnevezéshez';
 }

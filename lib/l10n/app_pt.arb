@@ -4961,5 +4961,14 @@
   "messageFilter_ghostIconTooltip": "Oculta pelo seu filtro de mensagens",
   "ping_noReplyNote": "Sem resposta não prova que o repetidor esteja inativo. A sonda ou a resposta podem perder-se por ruído ou colisão; tente novamente ou teste de outro local.",
   "traffic_lastHop": "Último salto {name} · {snr} dB",
-  "contacts_fullWarning": "A lista de contatos deste rádio está cheia, então ele não pode adicionar novos nós. Remova alguns contatos para liberar espaço."
+  "contacts_fullWarning": "A lista de contatos deste rádio está cheia, então ele não pode adicionar novos nós. Remova alguns contatos para liberar espaço.",
+  "contacts_reachTwoWay": "Nos dois sentidos",
+  "contacts_reachTheyHeardUs": "Ouviu você",
+  "contacts_reachNoAnswer": "Ainda sem resposta",
+  "settings_shareNetworkStats": "Partilhar estatísticas da rede",
+  "pathTrace_nameHopTitle": "Dar nome ao repetidor {id}",
+  "pathTrace_nameHopHint": "Esta app não ouviu o anúncio deste repetidor, por isso só conhece o seu ID curto. Dê-lhe um nome que reconheça. O nome fica neste dispositivo e só é usado quando o ID não corresponde a um nó conhecido.",
+  "pathTrace_nameHopLabel": "Nome",
+  "pathTrace_nameHopClear": "Remover nome",
+  "pathTrace_tapToName": "Toque para dar nome"
 }

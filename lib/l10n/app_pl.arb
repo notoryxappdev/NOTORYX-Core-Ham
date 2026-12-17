@@ -4999,5 +4999,14 @@
   "messageFilter_ghostIconTooltip": "Ukryte przez Twój filtr wiadomości",
   "ping_noReplyNote": "Brak odpowiedzi nie dowodzi, że przekaźnik nie działa. Sonda lub odpowiedź mogą zginąć przez szum lub kolizję; spróbuj ponownie albo z innego miejsca.",
   "traffic_lastHop": "Ostatni skok {name} · {snr} dB",
-  "contacts_fullWarning": "Lista kontaktów tego radia jest pełna, więc nie może dodawać nowych węzłów. Usuń kilka kontaktów, aby zrobić miejsce."
+  "contacts_fullWarning": "Lista kontaktów tego radia jest pełna, więc nie może dodawać nowych węzłów. Usuń kilka kontaktów, aby zrobić miejsce.",
+  "contacts_reachTwoWay": "W obie strony",
+  "contacts_reachTheyHeardUs": "Usłyszał cię",
+  "contacts_reachNoAnswer": "Jeszcze brak odpowiedzi",
+  "settings_shareNetworkStats": "Udostępniaj statystyki sieci",
+  "pathTrace_nameHopTitle": "Nazwij przemiennik {id}",
+  "pathTrace_nameHopHint": "Ta aplikacja nie usłyszała ogłoszenia tego przemiennika, więc zna tylko jego krótki identyfikator. Nadaj mu nazwę, którą rozpoznasz. Nazwa zostaje na tym urządzeniu i jest używana tylko wtedy, gdy identyfikatora nie da się dopasować do znanego węzła.",
+  "pathTrace_nameHopLabel": "Nazwa",
+  "pathTrace_nameHopClear": "Usuń nazwę",
+  "pathTrace_tapToName": "Dotknij, aby nazwać"
 }

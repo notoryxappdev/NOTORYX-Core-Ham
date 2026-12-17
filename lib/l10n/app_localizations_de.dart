@@ -1408,13 +1408,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => 'Beidseitig';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => 'Hat dich gehört';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => 'Noch keine Antwort';
 
   @override
   String get contacts_noUnreadContacts => 'Keine ungelesenen Kontakte';
@@ -9478,7 +9478,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zeigt den Titel eines Links in einer Nachricht. Standardmäßig aus: Das Abrufen der Seite verrät der Website deine IP-Adresse.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Netzwerkstatistik teilen';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -14078,19 +14078,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Repeater $id benennen';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Diese App hat die Ankündigung dieses Repeaters nicht gehört und kennt nur seine kurze ID. Gib ihm einen Namen, den du wiedererkennst. Der Name bleibt auf diesem Gerät und wird nur verwendet, wenn die ID keinem bekannten Knoten zugeordnet werden kann.';
 
   @override
   String get pathTrace_nameHopLabel => 'Name';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Name entfernen';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Zum Benennen tippen';
 }

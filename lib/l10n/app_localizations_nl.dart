@@ -1397,13 +1397,13 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => 'Beide kanten op';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => 'Heeft je gehoord';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => 'Nog geen antwoord';
 
   @override
   String get contacts_noUnreadContacts => 'Geen ongelezen contacten';
@@ -9424,7 +9424,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Toont de titel van een link in een bericht. Standaard uit: de pagina ophalen geeft de site je IP-adres.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Netwerkstatistieken delen';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -14019,19 +14019,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Repeater $id een naam geven';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Deze app heeft de aankondiging van deze repeater niet gehoord en kent alleen de korte ID. Geef hem een naam die je herkent. De naam blijft op dit apparaat en wordt alleen gebruikt als de ID niet bij een bekende node past.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Naam';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Naam verwijderen';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Tik om een naam te geven';
 }

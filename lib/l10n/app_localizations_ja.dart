@@ -1331,13 +1331,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => '双方向';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => '相手に届いています';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => 'まだ応答がありません';
 
   @override
   String get contacts_noUnreadContacts => '未読の連絡先はありません';
@@ -9018,7 +9018,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'メッセージ内のリンクのタイトルを表示します。既定はオフ：ページを取得するとそのサイトに IP アドレスが伝わります。';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'ネットワーク統計を共有';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -13458,19 +13458,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'リピーター$idに名前を付ける';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'このアプリはこのリピーターのアドバートを受信していないため、短いIDしか分かりません。分かりやすい名前を付けてください。名前はこの端末にのみ保存され、IDが既知のノードと一致しない場合にだけ使われます。';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => '名前';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => '名前を削除';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'タップして名前を付ける';
 }

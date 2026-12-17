@@ -5095,5 +5095,14 @@
   "messageFilter_ghostIconTooltip": "Oculto por tu filtro de mensajes",
   "ping_noReplyNote": "Que no haya respuesta no prueba que el repetidor esté caído. La sonda o su respuesta pueden perderse por ruido o una colisión; inténtalo de nuevo o prueba desde otro lugar.",
   "traffic_lastHop": "Último salto {name} · {snr} dB",
-  "contacts_fullWarning": "La lista de contactos de esta radio está llena, así que no puede añadir nodos nuevos. Elimina algunos contactos para hacer espacio."
+  "contacts_fullWarning": "La lista de contactos de esta radio está llena, así que no puede añadir nodos nuevos. Elimina algunos contactos para hacer espacio.",
+  "contacts_reachTwoWay": "En ambos sentidos",
+  "contacts_reachTheyHeardUs": "Te ha oído",
+  "contacts_reachNoAnswer": "Aún sin respuesta",
+  "settings_shareNetworkStats": "Compartir estadísticas de la red",
+  "pathTrace_nameHopTitle": "Nombrar el repetidor {id}",
+  "pathTrace_nameHopHint": "Esta app no ha oído el anuncio de este repetidor, así que solo conoce su ID corto. Ponle un nombre que reconozcas. El nombre se queda en este dispositivo y solo se usa cuando el ID no coincide con un nodo conocido.",
+  "pathTrace_nameHopLabel": "Nombre",
+  "pathTrace_nameHopClear": "Quitar nombre",
+  "pathTrace_tapToName": "Toca para nombrar"
 }

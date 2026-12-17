@@ -5095,5 +5095,14 @@
   "messageFilter_ghostIconTooltip": "Masqué par votre filtre de messages",
   "ping_noReplyNote": "L'absence de réponse ne prouve pas que le relais est hors service. La sonde ou sa réponse peut être perdue à cause du bruit ou d'une collision : réessayez ou testez depuis un autre endroit.",
   "traffic_lastHop": "Dernier saut {name} · {snr} dB",
-  "contacts_fullWarning": "La liste de contacts de cette radio est pleine : elle ne peut plus ajouter de nouveaux nœuds. Supprimez des contacts pour faire de la place."
+  "contacts_fullWarning": "La liste de contacts de cette radio est pleine : elle ne peut plus ajouter de nouveaux nœuds. Supprimez des contacts pour faire de la place.",
+  "contacts_reachTwoWay": "Dans les deux sens",
+  "contacts_reachTheyHeardUs": "Il vous a entendu",
+  "contacts_reachNoAnswer": "Pas encore de réponse",
+  "settings_shareNetworkStats": "Partager les statistiques du réseau",
+  "pathTrace_nameHopTitle": "Nommer le répéteur {id}",
+  "pathTrace_nameHopHint": "Cette appli n'a pas entendu l'annonce de ce répéteur et ne connaît que son ID court. Donnez-lui un nom que vous reconnaîtrez. Le nom reste sur cet appareil et ne sert que lorsque l'ID ne correspond à aucun nœud connu.",
+  "pathTrace_nameHopLabel": "Nom",
+  "pathTrace_nameHopClear": "Retirer le nom",
+  "pathTrace_tapToName": "Toucher pour nommer"
 }

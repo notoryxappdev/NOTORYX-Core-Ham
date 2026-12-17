@@ -5095,5 +5095,14 @@
   "messageFilter_ghostIconTooltip": "Nascosto dal tuo filtro messaggi",
   "ping_noReplyNote": "Nessuna risposta non dimostra che il ripetitore sia spento. La sonda o la sua risposta possono perdersi per rumore o collisione: riprova o prova da un altro punto.",
   "traffic_lastHop": "Ultimo salto {name} · {snr} dB",
-  "contacts_fullWarning": "L'elenco contatti di questa radio è pieno, quindi non può aggiungere nuovi nodi. Rimuovi alcuni contatti per fare spazio."
+  "contacts_fullWarning": "L'elenco contatti di questa radio è pieno, quindi non può aggiungere nuovi nodi. Rimuovi alcuni contatti per fare spazio.",
+  "contacts_reachTwoWay": "Bidirezionale",
+  "contacts_reachTheyHeardUs": "Ti ha sentito",
+  "contacts_reachNoAnswer": "Ancora nessuna risposta",
+  "settings_shareNetworkStats": "Condividi le statistiche di rete",
+  "pathTrace_nameHopTitle": "Dai un nome al ripetitore {id}",
+  "pathTrace_nameHopHint": "Questa app non ha sentito l'annuncio di questo ripetitore, quindi ne conosce solo l'ID breve. Dagli un nome che riconosci. Il nome resta su questo dispositivo e si usa solo quando l'ID non corrisponde a un nodo noto.",
+  "pathTrace_nameHopLabel": "Nome",
+  "pathTrace_nameHopClear": "Rimuovi nome",
+  "pathTrace_tapToName": "Tocca per dare un nome"
 }

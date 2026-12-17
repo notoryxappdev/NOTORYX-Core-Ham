@@ -4966,5 +4966,14 @@
   "messageFilter_ghostIconTooltip": "已被你的消息过滤隐藏",
   "ping_noReplyNote": "没有回复并不能证明中继器已离线。探测或其回复可能因噪声或冲突而丢失，请重试或换个位置测试。",
   "traffic_lastHop": "最后一跳 {name} · {snr} dB",
-  "contacts_fullWarning": "此电台的联系人列表已满，无法添加新节点。请删除一些联系人以腾出空间。"
+  "contacts_fullWarning": "此电台的联系人列表已满，无法添加新节点。请删除一些联系人以腾出空间。",
+  "contacts_reachTwoWay": "双向",
+  "contacts_reachTheyHeardUs": "对方已收到你",
+  "contacts_reachNoAnswer": "尚无回应",
+  "settings_shareNetworkStats": "共享网络统计",
+  "pathTrace_nameHopTitle": "为中继器 {id} 命名",
+  "pathTrace_nameHopHint": "此应用未收到该中继器的广播，只知道它的短 ID。给它起一个你认得出的名字。名称只保存在此设备上，仅在该 ID 无法匹配已知节点时使用。",
+  "pathTrace_nameHopLabel": "名称",
+  "pathTrace_nameHopClear": "移除名称",
+  "pathTrace_tapToName": "点按以命名"
 }

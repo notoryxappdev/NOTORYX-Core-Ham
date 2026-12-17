@@ -1333,13 +1333,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => '양방향';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => '상대가 수신함';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => '아직 응답 없음';
 
   @override
   String get contacts_noUnreadContacts => '읽지 않은 연락처가 없습니다.';
@@ -9030,7 +9030,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '메시지 속 링크의 제목을 보여 줍니다. 기본값은 꺼짐: 페이지를 가져오면 그 사이트에 IP 주소가 알려집니다.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => '네트워크 통계 공유';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -13472,19 +13472,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return '리피터 $id 이름 지정';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      '이 앱은 이 리피터의 광고를 듣지 못해 짧은 ID만 알고 있습니다. 알아볼 수 있는 이름을 지정하세요. 이름은 이 기기에만 저장되며 ID를 알려진 노드와 맞출 수 없을 때만 사용됩니다.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => '이름';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => '이름 삭제';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => '탭하여 이름 지정';
 }

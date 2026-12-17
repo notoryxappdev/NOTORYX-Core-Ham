@@ -1398,13 +1398,13 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => 'В обидва боки';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => 'Вас почули';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => 'Відповіді ще немає';
 
   @override
   String get contacts_noUnreadContacts => 'Немає непрочитаних контактів';
@@ -9490,7 +9490,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Показує заголовок посилання в повідомленні. Типово вимкнено: завантаження сторінки розкриває сайту вашу IP-адресу.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Ділитися статистикою мережі';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -14109,19 +14109,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Назвати ретранслятор $id';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Застосунок не чув анонсу цього ретранслятора й знає лише його короткий ID. Дайте йому назву, яку ви впізнаєте. Назва зберігається лише на цьому пристрої й використовується, тільки коли ID не вдається зіставити з відомим вузлом.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Назва';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Видалити назву';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Торкніться, щоб назвати';
 }

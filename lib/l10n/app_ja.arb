@@ -5095,5 +5095,14 @@
   "messageFilter_ghostIconTooltip": "メッセージフィルターで隠されました",
   "ping_noReplyNote": "応答がなくてもリピーターが停止しているとは限りません。プローブや応答はノイズや衝突で失われることがあります。もう一度試すか、別の場所からテストしてください。",
   "traffic_lastHop": "最終ホップ {name} · {snr} dB",
-  "contacts_fullWarning": "この無線機の連絡先リストがいっぱいのため、新しいノードを追加できません。連絡先をいくつか削除して空きを作ってください。"
+  "contacts_fullWarning": "この無線機の連絡先リストがいっぱいのため、新しいノードを追加できません。連絡先をいくつか削除して空きを作ってください。",
+  "contacts_reachTwoWay": "双方向",
+  "contacts_reachTheyHeardUs": "相手に届いています",
+  "contacts_reachNoAnswer": "まだ応答がありません",
+  "settings_shareNetworkStats": "ネットワーク統計を共有",
+  "pathTrace_nameHopTitle": "リピーター{id}に名前を付ける",
+  "pathTrace_nameHopHint": "このアプリはこのリピーターのアドバートを受信していないため、短いIDしか分かりません。分かりやすい名前を付けてください。名前はこの端末にのみ保存され、IDが既知のノードと一致しない場合にだけ使われます。",
+  "pathTrace_nameHopLabel": "名前",
+  "pathTrace_nameHopClear": "名前を削除",
+  "pathTrace_tapToName": "タップして名前を付ける"
 }

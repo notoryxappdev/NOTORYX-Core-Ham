@@ -1403,13 +1403,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get contacts_reachTwoWay => 'Two-way';
+  String get contacts_reachTwoWay => 'En ambos sentidos';
 
   @override
-  String get contacts_reachTheyHeardUs => 'They\'ve heard you';
+  String get contacts_reachTheyHeardUs => 'Te ha oído';
 
   @override
-  String get contacts_reachNoAnswer => 'No answer yet';
+  String get contacts_reachNoAnswer => 'Aún sin respuesta';
 
   @override
   String get contacts_noUnreadContacts => 'No hay contactos sin leer';
@@ -9467,7 +9467,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Muestra el título de un enlace en un mensaje. Desactivado por defecto: cargar la página revela tu IP al sitio.';
 
   @override
-  String get settings_shareNetworkStats => 'Share network stats';
+  String get settings_shareNetworkStats => 'Compartir estadísticas de la red';
 
   @override
   String get settings_shareNetworkStatsHint =>
@@ -14066,19 +14066,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String pathTrace_nameHopTitle(String id) {
-    return 'Name repeater $id';
+    return 'Nombrar el repetidor $id';
   }
 
   @override
   String get pathTrace_nameHopHint =>
-      'This app hasn\'t heard this repeater\'s advert, so it only knows its short ID. Give it a name you\'ll recognise. The name stays on this device and is only used when the ID can\'t be matched to a known node.';
+      'Esta app no ha oído el anuncio de este repetidor, así que solo conoce su ID corto. Ponle un nombre que reconozcas. El nombre se queda en este dispositivo y solo se usa cuando el ID no coincide con un nodo conocido.';
 
   @override
-  String get pathTrace_nameHopLabel => 'Name';
+  String get pathTrace_nameHopLabel => 'Nombre';
 
   @override
-  String get pathTrace_nameHopClear => 'Remove name';
+  String get pathTrace_nameHopClear => 'Quitar nombre';
 
   @override
-  String get pathTrace_tapToName => 'Tap to name';
+  String get pathTrace_tapToName => 'Toca para nombrar';
 }
