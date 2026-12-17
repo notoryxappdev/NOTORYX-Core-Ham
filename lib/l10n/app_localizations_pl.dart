@@ -14171,4 +14171,73 @@ class AppLocalizationsPl extends AppLocalizations {
     });
     return '$distance, kierunek: $_temp0';
   }
+
+  @override
+  String get manualTrace_menuItem => 'Śledzenie ścieżki po hashach';
+
+  @override
+  String get manualTrace_inputLabel => 'Hasze przekaźników';
+
+  @override
+  String manualTrace_helper(String example) {
+    return 'Przykład: $example. Oddziel przecinkami lub spacjami.';
+  }
+
+  @override
+  String manualTrace_previewTitle(int count) {
+    return 'Skoki ($count)';
+  }
+
+  @override
+  String get manualTrace_unknownNode => 'Nieznany węzeł';
+
+  @override
+  String get manualTrace_run => 'Uruchom śledzenie ścieżki';
+
+  @override
+  String get manualTrace_notConnected =>
+      'Połącz się z radiem, aby uruchomić śledzenie';
+
+  @override
+  String get manualTrace_errorInvalidHex =>
+      'Dozwolone są tylko znaki szesnastkowe (0-9, A-F)';
+
+  @override
+  String get manualTrace_errorOddLength =>
+      'Każdy hasz musi mieć parzystą liczbę znaków szesnastkowych, zgodną z rozmiarem skoku';
+
+  @override
+  String get manualTrace_errorMixedWidths =>
+      'Wszystkie hasze muszą mieć tę samą długość';
+
+  @override
+  String get manualTrace_errorUnsupportedWidth =>
+      'Hasze muszą mieć 1, 2 lub 3 bajty (2, 4 lub 6 znaków szesnastkowych)';
+
+  @override
+  String manualTrace_errorTooManyHops(int max) {
+    return 'Ścieżka jest zbyt długa (maksymalnie $max bajtów)';
+  }
+
+  @override
+  String get manualTrace_errorTraceTooLong =>
+      'Zbyt wiele skoków do prześledzenia w jednym żądaniu. Usuń część skoków lub wybierz „Jak wprowadzono”.';
+
+  @override
+  String get manualTrace_roundTrip => 'Tam i z powrotem';
+
+  @override
+  String get manualTrace_asEntered => 'Jak wprowadzono';
+
+  @override
+  String get manualTrace_roundTripHint =>
+      'Śledzenie idzie przez te skoki i wraca tą samą drogą.';
+
+  @override
+  String get manualTrace_asEnteredHint =>
+      'Śledzenie przechodzi dokładnie przez te skoki. Skoki powrotne do siebie dodaj samodzielnie.';
+
+  @override
+  String get manualTrace_menuHint =>
+      'Wpisz hashe przekaźników i prześledź tę ścieżkę, bez GPS';
 }

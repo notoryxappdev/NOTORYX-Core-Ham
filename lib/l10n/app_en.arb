@@ -8764,5 +8764,44 @@
         "type": "String"
       }
     }
-  }
+  },
+  "manualTrace_menuItem": "Path trace by hashes",
+  "manualTrace_inputLabel": "Repeater hashes",
+  "manualTrace_helper": "Example: {example}. Separate with commas or spaces.",
+  "@manualTrace_helper": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "manualTrace_previewTitle": "Hops ({count})",
+  "@manualTrace_previewTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manualTrace_unknownNode": "Unknown node",
+  "manualTrace_run": "Run path trace",
+  "manualTrace_notConnected": "Connect to a radio to run a trace",
+  "manualTrace_errorInvalidHex": "Only hex characters (0-9, A-F) are allowed",
+  "manualTrace_errorOddLength": "Each hash needs an even number of hex characters, matching the hop size",
+  "manualTrace_errorMixedWidths": "All hashes must be the same length",
+  "manualTrace_errorUnsupportedWidth": "Hashes must be 1, 2 or 3 bytes (2, 4 or 6 hex characters)",
+  "manualTrace_errorTooManyHops": "Path is too long (maximum {max} bytes)",
+  "@manualTrace_errorTooManyHops": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "manualTrace_errorTraceTooLong": "Too many hops to trace in one request. Remove some hops or choose As entered.",
+  "manualTrace_roundTrip": "Round trip",
+  "manualTrace_asEntered": "As entered",
+  "manualTrace_roundTripHint": "The trace goes out through these hops and comes back the same way.",
+  "manualTrace_asEnteredHint": "The trace follows these hops exactly. Add the hops back to you yourself.",
+  "manualTrace_menuHint": "Type repeater hashes and trace that path, no GPS needed"
 }

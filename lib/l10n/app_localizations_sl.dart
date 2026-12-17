@@ -14130,4 +14130,73 @@ class AppLocalizationsSl extends AppLocalizations {
     });
     return '$distance, smer: $_temp0';
   }
+
+  @override
+  String get manualTrace_menuItem => 'Sledenje poti po zgoščenih vrednostih';
+
+  @override
+  String get manualTrace_inputLabel => 'Zgoščene vrednosti repetitorjev';
+
+  @override
+  String manualTrace_helper(String example) {
+    return 'Primer: $example. Ločite z vejicami ali presledki.';
+  }
+
+  @override
+  String manualTrace_previewTitle(int count) {
+    return 'Skoki ($count)';
+  }
+
+  @override
+  String get manualTrace_unknownNode => 'Neznano vozlišče';
+
+  @override
+  String get manualTrace_run => 'Zaženi sledenje poti';
+
+  @override
+  String get manualTrace_notConnected =>
+      'Za izvedbo sledenja se povežite z radiem';
+
+  @override
+  String get manualTrace_errorInvalidHex =>
+      'Dovoljeni so samo šestnajstiški znaki (0-9, A-F)';
+
+  @override
+  String get manualTrace_errorOddLength =>
+      'Vsaka zgoščena vrednost mora imeti sodo število šestnajstiških znakov, skladno z velikostjo skoka';
+
+  @override
+  String get manualTrace_errorMixedWidths =>
+      'Vse zgoščene vrednosti morajo biti enake dolžine';
+
+  @override
+  String get manualTrace_errorUnsupportedWidth =>
+      'Zgoščene vrednosti morajo imeti 1, 2 ali 3 bajte (2, 4 ali 6 šestnajstiških znakov)';
+
+  @override
+  String manualTrace_errorTooManyHops(int max) {
+    return 'Pot je predolga (največ $max bajtov)';
+  }
+
+  @override
+  String get manualTrace_errorTraceTooLong =>
+      'Preveč skokov za sledenje v eni zahtevi. Odstranite nekaj skokov ali izberite »Kot vneseno«.';
+
+  @override
+  String get manualTrace_roundTrip => 'Povratna pot';
+
+  @override
+  String get manualTrace_asEntered => 'Kot vneseno';
+
+  @override
+  String get manualTrace_roundTripHint =>
+      'Sledenje gre skozi te skoke in se vrne po isti poti.';
+
+  @override
+  String get manualTrace_asEnteredHint =>
+      'Sledenje sledi tem skokom natančno. Skoke nazaj k sebi dodajte sami.';
+
+  @override
+  String get manualTrace_menuHint =>
+      'Vnesite zgoščene vrednosti repetitorjev in sledite poti, brez GPS';
 }
