@@ -23162,6 +23162,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore failed, so every setting was put back as it was. Nothing changed.'**
   String get bk_rolledBack;
+
+  /// Estimated radio transmit time for the message being typed, shown beside the byte counter.
+  ///
+  /// In en, this message translates to:
+  /// **'≈{seconds} s on air'**
+  String chat_airtimeEstimate(String seconds);
 }
 
 class _AppLocalizationsDelegate

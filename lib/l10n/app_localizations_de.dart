@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14097,4 +14098,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'Wiederherstellen ist fehlgeschlagen, daher wurden alle Einstellungen zurückgesetzt. Nichts wurde geändert.';
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '≈$seconds s Sendezeit';
+  }
 }

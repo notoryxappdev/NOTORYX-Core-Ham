@@ -5105,5 +5105,6 @@
   "pathTrace_nameHopLabel": "Nome",
   "pathTrace_nameHopClear": "Rimuovi nome",
   "pathTrace_tapToName": "Tocca per dare un nome",
-  "bk_rolledBack": "Il ripristino non è riuscito, quindi tutte le impostazioni sono tornate com'erano. Non è cambiato nulla."
+  "bk_rolledBack": "Il ripristino non è riuscito, quindi tutte le impostazioni sono tornate com'erano. Non è cambiato nulla.",
+  "chat_airtimeEstimate": "≈{seconds} s in onda"
 }

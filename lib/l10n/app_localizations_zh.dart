@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -13237,4 +13238,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bk_rolledBack => '恢复失败，所有设置已还原为原样。没有任何更改。';
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '空中时间约 $seconds 秒';
+  }
 }

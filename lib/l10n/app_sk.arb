@@ -4971,5 +4971,6 @@
   "pathTrace_nameHopLabel": "Meno",
   "pathTrace_nameHopClear": "Odstrániť meno",
   "pathTrace_tapToName": "Ťuknutím pomenujete",
-  "bk_rolledBack": "Obnovenie zlyhalo, preto sa všetky nastavenia vrátili do pôvodného stavu. Nič sa nezmenilo."
+  "bk_rolledBack": "Obnovenie zlyhalo, preto sa všetky nastavenia vrátili do pôvodného stavu. Nič sa nezmenilo.",
+  "chat_airtimeEstimate": "≈{seconds} s vysielania"
 }

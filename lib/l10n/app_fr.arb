@@ -5105,5 +5105,6 @@
   "pathTrace_nameHopLabel": "Nom",
   "pathTrace_nameHopClear": "Retirer le nom",
   "pathTrace_tapToName": "Toucher pour nommer",
-  "bk_rolledBack": "La restauration a échoué, tous les réglages ont donc été remis comme avant. Rien n'a changé."
+  "bk_rolledBack": "La restauration a échoué, tous les réglages ont donc été remis comme avant. Rien n'a changé.",
+  "chat_airtimeEstimate": "≈{seconds} s d'émission"
 }

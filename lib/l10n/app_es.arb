@@ -5105,5 +5105,6 @@
   "pathTrace_nameHopLabel": "Nombre",
   "pathTrace_nameHopClear": "Quitar nombre",
   "pathTrace_tapToName": "Toca para nombrar",
-  "bk_rolledBack": "La restauración falló, así que todos los ajustes volvieron a como estaban. No cambió nada."
+  "bk_rolledBack": "La restauración falló, así que todos los ajustes volvieron a como estaban. No cambió nada.",
+  "chat_airtimeEstimate": "≈{seconds} s en el aire"
 }

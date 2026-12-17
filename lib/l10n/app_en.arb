@@ -8737,5 +8737,14 @@
   "pathTrace_nameHopLabel": "Name",
   "pathTrace_nameHopClear": "Remove name",
   "pathTrace_tapToName": "Tap to name",
-  "bk_rolledBack": "Restore failed, so every setting was put back as it was. Nothing changed."
+  "bk_rolledBack": "Restore failed, so every setting was put back as it was. Nothing changed.",
+  "chat_airtimeEstimate": "≈{seconds} s on air",
+  "@chat_airtimeEstimate": {
+    "description": "Estimated radio transmit time for the message being typed, shown beside the byte counter.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  }
 }
