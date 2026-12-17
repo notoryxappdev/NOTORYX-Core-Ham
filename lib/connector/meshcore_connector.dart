@@ -63,6 +63,7 @@ import '../services/app_settings_service.dart';
 import '../services/background_service.dart';
 import '../services/timeout_prediction_service.dart';
 import '../services/translation_service.dart';
+import '../services/notification_deduper.dart';
 import '../services/notification_service.dart';
 import 'meshcore_connector_usb.dart';
 import 'demo_companion.dart';
@@ -7229,6 +7230,12 @@ class MeshCoreConnector extends ChangeNotifier {
                     c != null && isContactUrlImagesEnabled(c.publicKeyHex),
                 contactId: msg.senderKeyHex,
                 badgeCount: getTotalUnreadCount(),
+                dedupeKey: NotificationDeduper.directKey(
+                  radio: '',
+                  senderKeyHex: msg.senderKeyHex,
+                  sentAt: msg.timestamp,
+                  text: msg.text,
+                ),
               );
             } else if (c?.type == advTypeRoom) {
               final resolvedText =
@@ -7245,6 +7252,12 @@ class MeshCoreConnector extends ChangeNotifier {
                     c != null && isContactUrlImagesEnabled(c.publicKeyHex),
                 contactId: msg.senderKeyHex,
                 badgeCount: getTotalUnreadCount(),
+                dedupeKey: NotificationDeduper.directKey(
+                  radio: '',
+                  senderKeyHex: msg.senderKeyHex,
+                  sentAt: msg.timestamp,
+                  text: msg.text,
+                ),
               );
             }
           }());
@@ -7647,6 +7660,13 @@ class MeshCoreConnector extends ChangeNotifier {
         urlImagesEnabled: isChannelUrlImagesEnabled(channelIndex),
         channelIndex: message.channelIndex,
         badgeCount: getTotalUnreadCount(),
+        dedupeKey: NotificationDeduper.channelKey(
+          radio: '',
+          channelIndex: channelIndex,
+          senderName: message.senderName,
+          sentAt: message.timestamp,
+          text: message.text,
+        ),
       );
     }());
   }
