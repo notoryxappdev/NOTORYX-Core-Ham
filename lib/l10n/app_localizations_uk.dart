@@ -14139,4 +14139,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'флуд';
+
+  @override
+  String get chat_retryByFlood => 'пробую розсилку';
 }

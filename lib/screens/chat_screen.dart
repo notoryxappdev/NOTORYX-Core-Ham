@@ -2030,17 +2030,25 @@ class _MessageBubble extends StatelessWidget {
                                   ? const EdgeInsets.symmetric(horizontal: 8)
                                   : EdgeInsets.zero,
                               child: Text(
-                                context.l10n.chat_retryCount(
-                                  message.retryCount,
-                                  context
-                                          .read<AppSettingsService>()
-                                          .settings
-                                          .maxMessageRetries +
-                                      context
-                                          .read<AppSettingsService>()
-                                          .settings
-                                          .messageFloodAttempts,
-                                ),
+                                [
+                                  context.l10n.chat_retryCount(
+                                    message.retryCount,
+                                    context
+                                            .read<AppSettingsService>()
+                                            .settings
+                                            .maxMessageRetries +
+                                        context
+                                            .read<AppSettingsService>()
+                                            .settings
+                                            .messageFloodAttempts,
+                                  ),
+                                  if ((message.status ==
+                                              MessageStatus.pending ||
+                                          message.status ==
+                                              MessageStatus.sent) &&
+                                      (message.pathLength ?? 0) < 0)
+                                    context.l10n.chat_retryByFlood,
+                                ].join(' · '),
                                 style: MeshTheme.mono(
                                   fontSize: 9.5 * textScale,
                                   color: metaColor,

@@ -13487,4 +13487,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'フラッド';
+
+  @override
+  String get chat_retryByFlood => 'フラッドで再試行中';
 }

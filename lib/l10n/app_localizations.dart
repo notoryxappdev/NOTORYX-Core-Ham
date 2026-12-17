@@ -23180,6 +23180,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'flood'**
   String get chat_deliveredFlood;
+
+  /// No description provided for @chat_retryByFlood.
+  ///
+  /// In en, this message translates to:
+  /// **'trying flood'**
+  String get chat_retryByFlood;
 }
 
 class _AppLocalizationsDelegate

@@ -14075,4 +14075,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'inundação';
+
+  @override
+  String get chat_retryByFlood => 'tentando inundação';
 }

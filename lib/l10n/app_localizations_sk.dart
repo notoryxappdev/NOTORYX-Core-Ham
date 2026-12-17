@@ -14064,4 +14064,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'záplava';
+
+  @override
+  String get chat_retryByFlood => 'skúša záplavu';
 }

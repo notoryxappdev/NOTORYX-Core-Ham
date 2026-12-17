@@ -5108,5 +5108,6 @@
   "bk_rolledBack": "Il ripristino non è riuscito, quindi tutte le impostazioni sono tornate com'erano. Non è cambiato nulla.",
   "chat_airtimeEstimate": "≈{seconds} s in onda",
   "chat_deliveredRouted": "instradato",
-  "chat_deliveredFlood": "flood"
+  "chat_deliveredFlood": "flood",
+  "chat_retryByFlood": "provo il flood"
 }

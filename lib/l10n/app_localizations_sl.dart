@@ -14095,4 +14095,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'poplava';
+
+  @override
+  String get chat_retryByFlood => 'poskus s poplavo';
 }

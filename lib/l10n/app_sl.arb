@@ -4974,5 +4974,6 @@
   "bk_rolledBack": "Obnovitev ni uspela, zato so bile vse nastavitve vrnjene, kot so bile. Nič se ni spremenilo.",
   "chat_airtimeEstimate": "≈{seconds} s oddajanja",
   "chat_deliveredRouted": "usmerjeno",
-  "chat_deliveredFlood": "poplava"
+  "chat_deliveredFlood": "poplava",
+  "chat_retryByFlood": "poskus s poplavo"
 }

@@ -5012,5 +5012,6 @@
   "bk_rolledBack": "A visszaállítás nem sikerült, ezért minden beállítás visszakerült az eredeti állapotába. Semmi sem változott.",
   "chat_airtimeEstimate": "≈{seconds} mp adásidő",
   "chat_deliveredRouted": "útvonalon",
-  "chat_deliveredFlood": "elárasztás"
+  "chat_deliveredFlood": "elárasztás",
+  "chat_retryByFlood": "elárasztással próbálja"
 }

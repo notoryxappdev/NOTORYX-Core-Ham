@@ -4277,5 +4277,6 @@
   "bk_rolledBack": "Восстановление не удалось, поэтому все настройки возвращены как были. Ничего не изменилось.",
   "chat_airtimeEstimate": "≈{seconds} с в эфире",
   "chat_deliveredRouted": "по маршруту",
-  "chat_deliveredFlood": "рассылка"
+  "chat_deliveredFlood": "рассылка",
+  "chat_retryByFlood": "пробую рассылку"
 }

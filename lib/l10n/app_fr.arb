@@ -5108,5 +5108,6 @@
   "bk_rolledBack": "La restauration a échoué, tous les réglages ont donc été remis comme avant. Rien n'a changé.",
   "chat_airtimeEstimate": "≈{seconds} s d'émission",
   "chat_deliveredRouted": "routé",
-  "chat_deliveredFlood": "inondation"
+  "chat_deliveredFlood": "inondation",
+  "chat_retryByFlood": "essai par inondation"
 }

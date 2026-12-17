@@ -4974,5 +4974,6 @@
   "bk_rolledBack": "Възстановяването не успя, затова всички настройки бяха върнати както бяха. Нищо не е променено.",
   "chat_airtimeEstimate": "≈{seconds} с ефирно време",
   "chat_deliveredRouted": "по маршрут",
-  "chat_deliveredFlood": "наводняване"
+  "chat_deliveredFlood": "наводняване",
+  "chat_retryByFlood": "опит с наводняване"
 }

@@ -4974,5 +4974,6 @@
   "bk_rolledBack": "A restauração falhou, por isso todas as definições voltaram ao que eram. Nada mudou.",
   "chat_airtimeEstimate": "≈{seconds} s no ar",
   "chat_deliveredRouted": "roteado",
-  "chat_deliveredFlood": "inundação"
+  "chat_deliveredFlood": "inundação",
+  "chat_retryByFlood": "tentando inundação"
 }

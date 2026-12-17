@@ -14068,4 +14068,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'elárasztás';
+
+  @override
+  String get chat_retryByFlood => 'elárasztással próbálja';
 }

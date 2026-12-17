@@ -14140,4 +14140,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'рассылка';
+
+  @override
+  String get chat_retryByFlood => 'пробую рассылку';
 }

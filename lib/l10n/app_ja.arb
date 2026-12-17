@@ -5108,5 +5108,6 @@
   "bk_rolledBack": "復元に失敗したため、すべての設定を元に戻しました。何も変更されていません。",
   "chat_airtimeEstimate": "送信時間 約{seconds}秒",
   "chat_deliveredRouted": "経路",
-  "chat_deliveredFlood": "フラッド"
+  "chat_deliveredFlood": "フラッド",
+  "chat_retryByFlood": "フラッドで再試行中"
 }

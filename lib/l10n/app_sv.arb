@@ -4974,5 +4974,6 @@
   "bk_rolledBack": "Återställningen misslyckades, så alla inställningar sattes tillbaka som de var. Inget ändrades.",
   "chat_airtimeEstimate": "≈{seconds} s sändtid",
   "chat_deliveredRouted": "dirigerat",
-  "chat_deliveredFlood": "flood"
+  "chat_deliveredFlood": "flood",
+  "chat_retryByFlood": "försöker med flood"
 }

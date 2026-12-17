@@ -13501,4 +13501,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => '플러드';
+
+  @override
+  String get chat_retryByFlood => '플러드로 시도 중';
 }

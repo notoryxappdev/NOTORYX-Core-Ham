@@ -14082,4 +14082,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'наводняване';
+
+  @override
+  String get chat_retryByFlood => 'опит с наводняване';
 }

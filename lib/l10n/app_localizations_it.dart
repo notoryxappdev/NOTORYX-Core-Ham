@@ -14110,4 +14110,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get chat_deliveredFlood => 'flood';
+
+  @override
+  String get chat_retryByFlood => 'provo il flood';
 }
