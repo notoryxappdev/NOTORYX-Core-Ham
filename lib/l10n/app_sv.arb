@@ -4975,5 +4975,9 @@
   "chat_airtimeEstimate": "≈{seconds} s sändtid",
   "chat_deliveredRouted": "dirigerat",
   "chat_deliveredFlood": "flood",
-  "chat_retryByFlood": "försöker med flood"
+  "chat_retryByFlood": "försöker med flood",
+  "channels_scopeWholeMesh": "Hela meshen",
+  "channels_scopeExplainer": "Bara repeatrar inställda på kanalens region skickar vidare dess meddelanden. Med Hela meshen gör varje repeater som hör dem det.",
+  "channels_noRegionsYet": "Inga regioner än. Lägg till en i regioninställningarna och välj den här.",
+  "channels_regionSaveFailed": "Kanalens region kunde inte sparas. Försök igen."
 }

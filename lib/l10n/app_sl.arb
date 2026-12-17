@@ -4975,5 +4975,9 @@
   "chat_airtimeEstimate": "≈{seconds} s oddajanja",
   "chat_deliveredRouted": "usmerjeno",
   "chat_deliveredFlood": "poplava",
-  "chat_retryByFlood": "poskus s poplavo"
+  "chat_retryByFlood": "poskus s poplavo",
+  "channels_scopeWholeMesh": "Celotno omrežje",
+  "channels_scopeExplainer": "Sporočila kanala posredujejo le repetitorji, nastavljeni na njegovo regijo. Pri možnosti Celotno omrežje to stori vsak repetitor, ki jih sliši.",
+  "channels_noRegionsYet": "Regij še ni. Dodajte regijo v nastavitvah regij in jo izberite tukaj.",
+  "channels_regionSaveFailed": "Regije kanala ni bilo mogoče shraniti. Poskusite znova."
 }

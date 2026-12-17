@@ -4975,5 +4975,9 @@
   "chat_airtimeEstimate": "≈{seconds} s no ar",
   "chat_deliveredRouted": "roteado",
   "chat_deliveredFlood": "inundação",
-  "chat_retryByFlood": "tentando inundação"
+  "chat_retryByFlood": "tentando inundação",
+  "channels_scopeWholeMesh": "Toda a malha",
+  "channels_scopeExplainer": "Só os repetidores definidos para a região do canal reencaminham as mensagens. Com Toda a malha, qualquer repetidor que as ouça o faz.",
+  "channels_noRegionsYet": "Ainda sem regiões. Adicione uma nas definições de região e escolha-a aqui.",
+  "channels_regionSaveFailed": "Não foi possível guardar a região do canal. Tente novamente."
 }

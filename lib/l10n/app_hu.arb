@@ -5013,5 +5013,9 @@
   "chat_airtimeEstimate": "≈{seconds} mp adásidő",
   "chat_deliveredRouted": "útvonalon",
   "chat_deliveredFlood": "elárasztás",
-  "chat_retryByFlood": "elárasztással próbálja"
+  "chat_retryByFlood": "elárasztással próbálja",
+  "channels_scopeWholeMesh": "Teljes háló",
+  "channels_scopeExplainer": "Csak a csatorna régiójára állított átjátszók továbbítják az üzeneteit. A Teljes háló beállítással minden átjátszó, amely hallja őket.",
+  "channels_noRegionsYet": "Még nincs régió. Adjon hozzá egyet a régióbeállításokban, majd válassza ki itt.",
+  "channels_regionSaveFailed": "Nem sikerült menteni a csatorna régióját. Próbálja újra."
 }

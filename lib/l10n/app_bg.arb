@@ -4975,5 +4975,9 @@
   "chat_airtimeEstimate": "≈{seconds} с ефирно време",
   "chat_deliveredRouted": "по маршрут",
   "chat_deliveredFlood": "наводняване",
-  "chat_retryByFlood": "опит с наводняване"
+  "chat_retryByFlood": "опит с наводняване",
+  "channels_scopeWholeMesh": "Цялата мрежа",
+  "channels_scopeExplainer": "Само ретранслатори, настроени на региона на канала, препредават съобщенията му. С „Цялата мрежа“ го прави всеки ретранслатор, който ги чуе.",
+  "channels_noRegionsYet": "Все още няма региони. Добавете регион в настройките за региони и го изберете тук.",
+  "channels_regionSaveFailed": "Регионът на канала не можа да се запази. Опитайте отново."
 }

@@ -4955,5 +4955,9 @@
   "chat_airtimeEstimate": "≈{seconds} с в ефірі",
   "chat_deliveredRouted": "за маршрутом",
   "chat_deliveredFlood": "флуд",
-  "chat_retryByFlood": "пробую розсилку"
+  "chat_retryByFlood": "пробую розсилку",
+  "channels_scopeWholeMesh": "Уся мережа",
+  "channels_scopeExplainer": "Повідомлення каналу пересилають лише ретранслятори, налаштовані на його регіон. З варіантом «Уся мережа» це робить будь-який ретранслятор, що їх чує.",
+  "channels_noRegionsYet": "Регіонів поки немає. Додайте регіон у налаштуваннях регіонів і виберіть його тут.",
+  "channels_regionSaveFailed": "Не вдалося зберегти регіон каналу. Спробуйте ще раз."
 }

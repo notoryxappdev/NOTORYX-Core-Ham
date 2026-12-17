@@ -4975,5 +4975,9 @@
   "chat_airtimeEstimate": "≈{seconds} s vysielania",
   "chat_deliveredRouted": "smerované",
   "chat_deliveredFlood": "záplava",
-  "chat_retryByFlood": "skúša záplavu"
+  "chat_retryByFlood": "skúša záplavu",
+  "channels_scopeWholeMesh": "Celá sieť",
+  "channels_scopeExplainer": "Správy kanála preposielajú iba opakovače nastavené na jeho región. Pri voľbe Celá sieť to robí každý opakovač, ktorý ich počuje.",
+  "channels_noRegionsYet": "Zatiaľ žiadne regióny. Pridajte región v nastaveniach regiónov a vyberte ho tu.",
+  "channels_regionSaveFailed": "Región kanála sa nepodarilo uložiť. Skúste to znova."
 }

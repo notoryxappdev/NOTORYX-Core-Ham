@@ -5109,5 +5109,9 @@
   "chat_airtimeEstimate": "≈{seconds} s Sendezeit",
   "chat_deliveredRouted": "geroutet",
   "chat_deliveredFlood": "geflutet",
-  "chat_retryByFlood": "versuche Flood"
+  "chat_retryByFlood": "versuche Flood",
+  "channels_scopeWholeMesh": "Ganzes Mesh",
+  "channels_scopeExplainer": "Nur Repeater, die auf die Region eines Kanals eingestellt sind, leiten seine Nachrichten weiter. Bei „Ganzes Mesh“ tut das jeder Repeater, der sie hört.",
+  "channels_noRegionsYet": "Noch keine Regionen. Füge in den Regionseinstellungen eine hinzu und wähle sie dann hier.",
+  "channels_regionSaveFailed": "Die Region des Kanals konnte nicht gespeichert werden. Versuche es erneut."
 }

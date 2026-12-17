@@ -5109,5 +5109,9 @@
   "chat_airtimeEstimate": "≈{seconds} s en el aire",
   "chat_deliveredRouted": "enrutado",
   "chat_deliveredFlood": "inundación",
-  "chat_retryByFlood": "probando inundación"
+  "chat_retryByFlood": "probando inundación",
+  "channels_scopeWholeMesh": "Toda la malla",
+  "channels_scopeExplainer": "Solo los repetidores configurados con la región del canal reenvían sus mensajes. Con Toda la malla, lo hace cualquier repetidor que los oiga.",
+  "channels_noRegionsYet": "Aún no hay regiones. Añade una en Ajustes de región y elígela aquí.",
+  "channels_regionSaveFailed": "No se pudo guardar la región del canal. Inténtalo de nuevo."
 }
