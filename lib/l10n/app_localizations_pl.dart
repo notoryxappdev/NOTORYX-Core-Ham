@@ -14240,4 +14240,14 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get manualTrace_menuHint =>
       'Wpisz hashe przekaźników i prześledź tę ścieżkę, bez GPS';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return 'Usunięto $count uszkodzonych plików kafelków (niepełne lub nie są obrazami). Pobierz obszar ponownie, aby je zastąpić.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Brakujące według poziomu powiększenia: $list';
+  }
 }

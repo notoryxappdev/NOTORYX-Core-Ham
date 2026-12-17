@@ -5133,5 +5133,7 @@
   "manualTrace_asEntered": "Come inserito",
   "manualTrace_roundTripHint": "La traccia passa per questi salti e torna indietro nello stesso modo.",
   "manualTrace_asEnteredHint": "La traccia segue esattamente questi salti. Aggiungi tu i salti del ritorno.",
-  "manualTrace_menuHint": "Digita gli hash dei ripetitori e traccia quel percorso, senza GPS"
+  "manualTrace_menuHint": "Digita gli hash dei ripetitori e traccia quel percorso, senza GPS",
+  "fieldOps_regionDamaged": "Sono stati rimossi {count} file di tasselli danneggiati (incompleti o non immagini). Scarica di nuovo l'area per sostituirli.",
+  "fieldOps_regionMissingByZoom": "Mancanti per livello di zoom: {list}"
 }

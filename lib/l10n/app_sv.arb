@@ -4999,5 +4999,7 @@
   "manualTrace_asEntered": "Som inmatat",
   "manualTrace_roundTripHint": "Spårningen går ut via dessa hopp och kommer tillbaka samma väg.",
   "manualTrace_asEnteredHint": "Spårningen följer exakt dessa hopp. Lägg själv till hoppen tillbaka till dig.",
-  "manualTrace_menuHint": "Skriv repeaterhashar och spåra den vägen, utan GPS"
+  "manualTrace_menuHint": "Skriv repeaterhashar och spåra den vägen, utan GPS",
+  "fieldOps_regionDamaged": "{count} skadade kartrutefiler togs bort (avbrutna eller inte bilder). Ladda ner området igen för att ersätta dem.",
+  "fieldOps_regionMissingByZoom": "Saknas per zoomnivå: {list}"
 }

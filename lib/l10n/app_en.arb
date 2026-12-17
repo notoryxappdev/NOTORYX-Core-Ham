@@ -131,7 +131,9 @@
   "companionCli_destructiveBody": "\"{command}\" can permanently change your radio's identity or wipe all settings. This cannot be undone. Run it anyway?",
   "@companionCli_destructiveBody": {
     "placeholders": {
-      "command": { "type": "String" }
+      "command": {
+        "type": "String"
+      }
     }
   },
   "companionCli_destructiveRun": "Run command",
@@ -926,7 +928,9 @@
   "chat_arrivedVia": "via {path}",
   "@chat_arrivedVia": {
     "placeholders": {
-      "path": { "type": "String" }
+      "path": {
+        "type": "String"
+      }
     }
   },
   "chat_retryCount": "Retry {current}/{max}",
@@ -1640,7 +1644,19 @@
   "login_failRadioOffline": "Your radio isn't connected, so the login wasn't sent. Connect your radio and try again.",
   "login_failSend": "Your radio didn't accept the login request. Reconnect it and try again.",
   "login_failNoAnswerPath": "No answer over the saved path ({hops} hops). The path may be out of date: turn on “{option}” under {section} and try again. A wrong password also gets no answer.",
-  "@login_failNoAnswerPath": {"placeholders": {"hops": {"type": "int"}, "option": {"type": "String"}, "section": {"type": "String"}}},
+  "@login_failNoAnswerPath": {
+    "placeholders": {
+      "hops": {
+        "type": "int"
+      },
+      "option": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
   "login_failRejected": "The repeater answered and refused the password.",
   "login_failNoAnswerFlood": "No answer by flood. The repeater may be out of range, off or busy, or the password may be wrong (repeaters don't answer a wrong one). Try again from closer.",
   "common_reload": "Reload",
@@ -1887,9 +1903,24 @@
   "repeater_settingsSaved": "Settings saved successfully",
   "repeater_settingsConfirmed": "Settings saved and confirmed by the repeater",
   "repeater_settingsUnconfirmed": "Settings saved, but {count} could not be read back to confirm",
-  "@repeater_settingsUnconfirmed": {"placeholders": {"count": {"type": "int"}}},
+  "@repeater_settingsUnconfirmed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "repeater_readBackMismatch": "{key} reads back as {value}",
-  "@repeater_readBackMismatch": {"placeholders": {"key": {"type": "String"}, "value": {"type": "String"}}},
+  "@repeater_readBackMismatch": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "repeater_rxGain": "Boosted RX gain",
   "repeater_rxGainHelper": "Higher sensitivity, more current draw (SX1262/SX1268 only)",
   "repeater_refreshRxGain": "Refresh boosted RX gain",
@@ -4606,7 +4637,16 @@
   },
   "shortcuts_checkIn": "Check in",
   "qsTile_unread": "{status} · {count} unread",
-  "@qsTile_unread": {"placeholders": {"status": {"type": "String"}, "count": {"type": "int"}}},
+  "@qsTile_unread": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shortcuts_trip": "Trip",
   "shortcuts_chats": "Chats",
   "shortcuts_map": "Map",
@@ -7872,15 +7912,60 @@
   "reportCard_neighbours": "Neighbours",
   "reportCard_exportCsv": "Export CSV",
   "reportCard_checksValue": "{count} over {days} days",
-  "@reportCard_checksValue": {"placeholders": {"count": {"type": "int"}, "days": {"type": "int"}}},
+  "@reportCard_checksValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "reportCard_batteryValue": "{now} now · lowest {low}",
-  "@reportCard_batteryValue": {"placeholders": {"now": {"type": "String"}, "low": {"type": "String"}}},
+  "@reportCard_batteryValue": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
   "reportCard_batteryTrend": "{change} per week",
-  "@reportCard_batteryTrend": {"placeholders": {"change": {"type": "String"}}},
+  "@reportCard_batteryTrend": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "reportCard_noiseValue": "average {avg} dBm · worst {worst} dBm",
-  "@reportCard_noiseValue": {"placeholders": {"avg": {"type": "String"}, "worst": {"type": "String"}}},
+  "@reportCard_noiseValue": {
+    "placeholders": {
+      "avg": {
+        "type": "String"
+      },
+      "worst": {
+        "type": "String"
+      }
+    }
+  },
   "reportCard_neighboursValue": "{total} heard · {fresh} new this week · {gone} not heard this week",
-  "@reportCard_neighboursValue": {"placeholders": {"total": {"type": "int"}, "fresh": {"type": "int"}, "gone": {"type": "int"}}},
+  "@reportCard_neighboursValue": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "fresh": {
+        "type": "int"
+      },
+      "gone": {
+        "type": "int"
+      }
+    }
+  },
   "statusHistory_battery": "Battery",
   "statusHistory_rssi": "RSSI",
   "statusHistory_snr": "SNR",
@@ -8544,11 +8629,26 @@
   "shack_netControl": "Net control",
   "shack_netControlHint": "Run a directed net with a live roster and an ICS-309 log",
   "shack_netOpenSummary": "{name} is open, {count} checked in",
-  "@shack_netOpenSummary": { "placeholders": { "name": { "type": "String" }, "count": { "type": "int" } } },
+  "@shack_netOpenSummary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shack_forms": "ICS-213 and radiograms",
   "shack_formsHint": "Formal messages with receipts",
   "shack_formsAwaiting": "{count} received, no receipt sent yet",
-  "@shack_formsAwaiting": { "placeholders": { "count": { "type": "int" } } },
+  "@shack_formsAwaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shack_lookup": "Call sign lookup",
   "shack_lookupHint": "Check a licence in the FCC database",
   "shack_activation": "Parks and summits",
@@ -8562,10 +8662,25 @@
   "shack_aprs": "APRS-IS position",
   "shack_aprsHint": "Send your own position to APRS-IS over the internet",
   "shack_aprsOn": "On, every {minutes} minutes",
-  "@shack_aprsOn": { "placeholders": { "minutes": { "type": "int" } } },
+  "@shack_aprsOn": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "shack_send": "Send",
   "shack_sendBytes": "{used} of {max} bytes",
-  "@shack_sendBytes": { "placeholders": { "used": { "type": "int" }, "max": { "type": "int" } } },
+  "@shack_sendBytes": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "shack_plainTextOnAir": "Plain text: anyone listening can read this. Your call sign goes out with it.",
   "shack_callSign": "Call sign",
   "shack_export": "Export",
@@ -8579,9 +8694,27 @@
   "shack_netOpen": "Open the net",
   "shack_netHistory": "Earlier nets",
   "shack_netStations": "{count} stations",
-  "@shack_netStations": { "placeholders": { "count": { "type": "int" } } },
+  "@shack_netStations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shack_netRunningOn": "On {channel}, net control {ncs}, opened {time}",
-  "@shack_netRunningOn": { "placeholders": { "channel": { "type": "String" }, "ncs": { "type": "String" }, "time": { "type": "String" } } },
+  "@shack_netRunningOn": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      },
+      "ncs": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "shack_netCheckIns": "Checked in",
   "shack_netInNet": "In the net",
   "shack_netTraffic": "Traffic",
@@ -8601,7 +8734,13 @@
   "shack_netBackIn": "Back in",
   "shack_netLog": "Log",
   "shack_netChannelGone": "The radio no longer has the channel {channel}.",
-  "@shack_netChannelGone": { "placeholders": { "channel": { "type": "String" } } },
+  "@shack_netChannelGone": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
   "shack_ics213": "ICS-213 general message",
   "shack_ics213Hint": "The standard incident message form",
   "shack_radiogram": "Radiogram",
@@ -8612,17 +8751,41 @@
   "shack_formNumber": "Form number",
   "shack_formSendTo": "Send to",
   "shack_formChannel": "Channel {name}",
-  "@shack_formChannel": { "placeholders": { "name": { "type": "String" } } },
+  "@shack_formChannel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "shack_formParts": "Goes out as {count, plural, =1{1 message} other{{count} messages}}",
-  "@shack_formParts": { "placeholders": { "count": { "type": "int" } } },
+  "@shack_formParts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shack_formTooLong": "Too long: shorten the message to fit in 9 parts.",
   "shack_formReceipt": "Receipt from {call}",
-  "@shack_formReceipt": { "placeholders": { "call": { "type": "String" } } },
+  "@shack_formReceipt": {
+    "placeholders": {
+      "call": {
+        "type": "String"
+      }
+    }
+  },
   "shack_formNoReceipt": "No receipt sent",
   "shack_formSendReceipt": "Send receipt",
   "shack_formWaitingReceipt": "Waiting for a receipt",
   "shack_formCantReply": "Can't reach {peer} to send the receipt.",
-  "@shack_formCantReply": { "placeholders": { "peer": { "type": "String" } } },
+  "@shack_formCantReply": {
+    "placeholders": {
+      "peer": {
+        "type": "String"
+      }
+    }
+  },
   "shack_fieldTo": "To",
   "shack_fieldFrom": "From",
   "shack_fieldSubject": "Subject",
@@ -8639,7 +8802,13 @@
   "shack_fieldText": "Text",
   "shack_fieldSignature": "Signature",
   "shack_radiogramCheck": "Check: {count} words",
-  "@shack_radiogramCheck": { "placeholders": { "count": { "type": "int" } } },
+  "@shack_radiogramCheck": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "shack_lookupEnable": "Look up call signs",
   "shack_lookupPrivacy": "Each lookup sends the call sign to callook.info over the internet. Nothing goes out on the air. Answers are kept on this phone for a week.",
   "shack_lookupGo": "Look up",
@@ -8666,7 +8835,16 @@
   "shack_activationNoneNearby": "No parks found nearby.",
   "shack_activationHistory": "Earlier activations",
   "shack_activationProgress": "{done} of {needed} contacts",
-  "@shack_activationProgress": { "placeholders": { "done": { "type": "int" }, "needed": { "type": "int" } } },
+  "@shack_activationProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "int"
+      }
+    }
+  },
   "shack_activationValid": "Enough contacts for a valid activation.",
   "shack_activationLogNote": "Contacts count when you exchange direct messages with a station whose node name starts with a call sign.",
   "shack_activationEnd": "End activation",
@@ -8684,12 +8862,24 @@
   "shack_idNotConnected": "No radio connected",
   "shack_idMatchesProfile": "Matches your operator card",
   "shack_idMatches": "The radio sends {call}.",
-  "@shack_idMatches": { "placeholders": { "call": { "type": "String" } } },
+  "@shack_idMatches": {
+    "placeholders": {
+      "call": {
+        "type": "String"
+      }
+    }
+  },
   "shack_idMismatch": "The node name doesn't start with the call sign on your operator card.",
   "shack_idLastTx": "Last sent from this app",
   "shack_idNoTxYet": "Nothing sent yet this session",
   "shack_idMinutesAgo": "{minutes, plural, =0{Less than a minute ago} =1{1 minute ago} other{{minutes} minutes ago}}",
-  "@shack_idMinutesAgo": { "placeholders": { "minutes": { "type": "int" } } },
+  "@shack_idMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "shack_idRule": "Part 97.119 asks for your call sign at least every 10 minutes and at the end of a contact. Because every frame carries it, each message identifies your station.",
   "shack_idKissNote": "KISS modem builds of the firmware don't add a station ID. Use a companion or repeater build.",
   "shack_band70": "70 cm, 420 to 450 MHz",
@@ -8719,7 +8909,13 @@
   "shack_aprsNoSsid": "None",
   "shack_aprsInterval": "Minutes between reports",
   "shack_aprsIntervalHint": "At least {minutes}",
-  "@shack_aprsIntervalHint": { "placeholders": { "minutes": { "type": "int" } } },
+  "@shack_aprsIntervalHint": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "shack_aprsComment": "Comment",
   "shack_aprsPasscode": "APRS-IS passcode",
   "shack_aprsPasscodeHint": "Your own passcode. The app never works one out for you.",
@@ -8727,12 +8923,30 @@
   "shack_aprsPasscodeBad": "A passcode is a number up to 32767",
   "shack_aprsSendNow": "Send now",
   "shack_aprsSent": "Sent at {time}",
-  "@shack_aprsSent": { "placeholders": { "time": { "type": "String" } } },
+  "@shack_aprsSent": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "shack_aprsFailed": "Not sent: {reason}",
-  "@shack_aprsFailed": { "placeholders": { "reason": { "type": "String" } } },
+  "@shack_aprsFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "shack_aprsRules": "Reports go only while the app is running. APRS-IS is for licensed amateurs; keep the interval long.",
   "pathTrace_nameHopTitle": "Name repeater {id}",
-  "@pathTrace_nameHopTitle": {"placeholders": {"id": {"type": "String"}}},
+  "@pathTrace_nameHopTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pathTrace_nameHopHint": "This app hasn't heard this repeater's advert, so it only knows its short ID. Give it a name you'll recognise. The name stays on this device and is only used when the ID can't be matched to a known node.",
   "pathTrace_nameHopLabel": "Name",
   "pathTrace_nameHopClear": "Remove name",
@@ -8803,5 +9017,21 @@
   "manualTrace_asEntered": "As entered",
   "manualTrace_roundTripHint": "The trace goes out through these hops and comes back the same way.",
   "manualTrace_asEnteredHint": "The trace follows these hops exactly. Add the hops back to you yourself.",
-  "manualTrace_menuHint": "Type repeater hashes and trace that path, no GPS needed"
+  "manualTrace_menuHint": "Type repeater hashes and trace that path, no GPS needed",
+  "fieldOps_regionDamaged": "{count} damaged tile files were removed (cut short or not images). Download the area again to replace them.",
+  "@fieldOps_regionDamaged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldOps_regionMissingByZoom": "Missing by zoom level: {list}",
+  "@fieldOps_regionMissingByZoom": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  }
 }

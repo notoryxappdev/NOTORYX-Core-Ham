@@ -5004,5 +5004,7 @@
   "manualTrace_asEntered": "按输入顺序",
   "manualTrace_roundTripHint": "追踪经由这些跳发出，并沿原路返回。",
   "manualTrace_asEnteredHint": "追踪严格按这些跳进行。请自行添加返回你的跳。",
-  "manualTrace_menuHint": "输入中继器哈希并追踪该路径，无需 GPS"
+  "manualTrace_menuHint": "输入中继器哈希并追踪该路径，无需 GPS",
+  "fieldOps_regionDamaged": "已删除 {count} 个损坏的瓦片文件(不完整或不是图像)。请重新下载该区域以替换。",
+  "fieldOps_regionMissingByZoom": "按缩放级别缺失:{list}"
 }

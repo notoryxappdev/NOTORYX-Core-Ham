@@ -14213,4 +14213,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get manualTrace_menuHint =>
       'Repeater-Hashes eingeben und diesen Pfad verfolgen, ohne GPS';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return '$count beschädigte Kacheldateien wurden entfernt (abgebrochen oder keine Bilder). Lade das Gebiet erneut herunter, um sie zu ersetzen.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Fehlend je Zoomstufe: $list';
+  }
 }

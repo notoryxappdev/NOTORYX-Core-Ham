@@ -4999,5 +4999,7 @@
   "manualTrace_asEntered": "Zoals ingevoerd",
   "manualTrace_roundTripHint": "De trace gaat via deze hops heen en komt op dezelfde weg terug.",
   "manualTrace_asEnteredHint": "De trace volgt precies deze hops. Voeg zelf de hops terug naar jou toe.",
-  "manualTrace_menuHint": "Typ repeater-hashes en volg dat pad, zonder gps"
+  "manualTrace_menuHint": "Typ repeater-hashes en volg dat pad, zonder gps",
+  "fieldOps_regionDamaged": "{count} beschadigde tegelbestanden zijn verwijderd (afgebroken of geen afbeelding). Download het gebied opnieuw om ze te vervangen.",
+  "fieldOps_regionMissingByZoom": "Ontbrekend per zoomniveau: {list}"
 }

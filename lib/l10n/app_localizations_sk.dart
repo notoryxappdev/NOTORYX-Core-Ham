@@ -14168,4 +14168,14 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get manualTrace_menuHint =>
       'Zadajte hashe opakovačov a sledujte túto cestu, bez GPS';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return 'Odstránených $count poškodených súborov dlaždíc (neúplné alebo nie sú obrázky). Stiahnite oblasť znova, aby ste ich nahradili.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Chýbajúce podľa úrovne priblíženia: $list';
+  }
 }

@@ -14201,4 +14201,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get manualTrace_menuHint =>
       'Escribe los hashes de los repetidores y traza esa ruta, sin GPS';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return 'Se eliminaron $count archivos de teselas dañados (incompletos o que no son imágenes). Descarga la zona de nuevo para reemplazarlos.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Faltan por nivel de zoom: $list';
+  }
 }

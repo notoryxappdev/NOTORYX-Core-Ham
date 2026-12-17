@@ -5133,5 +5133,7 @@
   "manualTrace_asEntered": "Wie eingegeben",
   "manualTrace_roundTripHint": "Die Verfolgung geht über diese Hops hinaus und kommt auf demselben Weg zurück.",
   "manualTrace_asEnteredHint": "Die Verfolgung folgt genau diesen Hops. Fügen Sie die Hops zurück zu Ihnen selbst hinzu.",
-  "manualTrace_menuHint": "Repeater-Hashes eingeben und diesen Pfad verfolgen, ohne GPS"
+  "manualTrace_menuHint": "Repeater-Hashes eingeben und diesen Pfad verfolgen, ohne GPS",
+  "fieldOps_regionDamaged": "{count} beschädigte Kacheldateien wurden entfernt (abgebrochen oder keine Bilder). Lade das Gebiet erneut herunter, um sie zu ersetzen.",
+  "fieldOps_regionMissingByZoom": "Fehlend je Zoomstufe: {list}"
 }

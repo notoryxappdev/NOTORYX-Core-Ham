@@ -14215,4 +14215,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get manualTrace_menuHint =>
       'Digita gli hash dei ripetitori e traccia quel percorso, senza GPS';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return 'Sono stati rimossi $count file di tasselli danneggiati (incompleti o non immagini). Scarica di nuovo l\'area per sostituirli.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Mancanti per livello di zoom: $list';
+  }
 }

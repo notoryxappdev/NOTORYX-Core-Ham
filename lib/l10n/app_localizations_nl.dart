@@ -14154,4 +14154,14 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get manualTrace_menuHint =>
       'Typ repeater-hashes en volg dat pad, zonder gps';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return '$count beschadigde tegelbestanden zijn verwijderd (afgebroken of geen afbeelding). Download het gebied opnieuw om ze te vervangen.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Ontbrekend per zoomniveau: $list';
+  }
 }

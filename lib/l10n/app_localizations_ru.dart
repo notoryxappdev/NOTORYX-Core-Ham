@@ -14244,4 +14244,14 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get manualTrace_menuHint =>
       'Введите хеши ретрансляторов и отследите путь без GPS';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return 'Удалено повреждённых файлов плиток: $count (обрезаны или не изображения). Загрузите область заново, чтобы заменить их.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Нет по уровням масштаба: $list';
+  }
 }

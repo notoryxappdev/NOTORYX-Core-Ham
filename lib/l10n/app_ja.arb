@@ -5133,5 +5133,7 @@
   "manualTrace_asEntered": "入力どおり",
   "manualTrace_roundTripHint": "トレースはこれらのホップを経由して送信され、同じ経路で戻ってきます。",
   "manualTrace_asEnteredHint": "トレースはこれらのホップをそのとおりにたどります。自分へ戻るホップは自分で追加してください。",
-  "manualTrace_menuHint": "リピーターのハッシュを入力して経路をトレース（GPS不要）"
+  "manualTrace_menuHint": "リピーターのハッシュを入力して経路をトレース（GPS不要）",
+  "fieldOps_regionDamaged": "破損したタイルファイル{count}件を削除しました(途中で切れているか画像ではありません)。置き換えるにはエリアを再ダウンロードしてください。",
+  "fieldOps_regionMissingByZoom": "ズームレベル別の欠落: {list}"
 }

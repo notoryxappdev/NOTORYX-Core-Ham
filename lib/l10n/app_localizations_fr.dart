@@ -14246,4 +14246,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get manualTrace_menuHint =>
       'Saisissez les hachages des relais et tracez ce chemin, sans GPS';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return '$count fichiers de tuiles endommagés ont été supprimés (incomplets ou pas des images). Téléchargez à nouveau la zone pour les remplacer.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Manquantes par niveau de zoom : $list';
+  }
 }

@@ -14199,4 +14199,14 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get manualTrace_menuHint =>
       'Vnesite zgoščene vrednosti repetitorjev in sledite poti, brez GPS';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return 'Odstranjenih je bilo $count poškodovanih datotek ploščic (nepopolne ali niso slike). Znova prenesite območje, da jih nadomestite.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Manjkajoče po ravni povečave: $list';
+  }
 }

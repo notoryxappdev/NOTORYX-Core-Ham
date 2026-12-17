@@ -5133,5 +5133,7 @@
   "manualTrace_asEntered": "입력한 대로",
   "manualTrace_roundTripHint": "추적이 이 홉들을 거쳐 나갔다가 같은 경로로 돌아옵니다.",
   "manualTrace_asEnteredHint": "추적이 이 홉들을 그대로 따라갑니다. 나에게 돌아오는 홉은 직접 추가하세요.",
-  "manualTrace_menuHint": "리피터 해시를 입력해 경로를 추적합니다. GPS가 필요 없습니다"
+  "manualTrace_menuHint": "리피터 해시를 입력해 경로를 추적합니다. GPS가 필요 없습니다",
+  "fieldOps_regionDamaged": "손상된 타일 파일 {count}개를 삭제했습니다(잘렸거나 이미지가 아님). 교체하려면 지역을 다시 다운로드하세요.",
+  "fieldOps_regionMissingByZoom": "확대 수준별 누락: {list}"
 }

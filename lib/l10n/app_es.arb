@@ -5133,5 +5133,7 @@
   "manualTrace_asEntered": "Tal como se introdujo",
   "manualTrace_roundTripHint": "La traza sale por estos saltos y vuelve por el mismo camino.",
   "manualTrace_asEnteredHint": "La traza sigue estos saltos exactamente. Añade tú mismo los saltos de vuelta hacia ti.",
-  "manualTrace_menuHint": "Escribe los hashes de los repetidores y traza esa ruta, sin GPS"
+  "manualTrace_menuHint": "Escribe los hashes de los repetidores y traza esa ruta, sin GPS",
+  "fieldOps_regionDamaged": "Se eliminaron {count} archivos de teselas dañados (incompletos o que no son imágenes). Descarga la zona de nuevo para reemplazarlos.",
+  "fieldOps_regionMissingByZoom": "Faltan por nivel de zoom: {list}"
 }

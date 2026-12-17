@@ -5133,5 +5133,7 @@
   "manualTrace_asEntered": "Tel que saisi",
   "manualTrace_roundTripHint": "La trace passe par ces sauts et revient par le même chemin.",
   "manualTrace_asEnteredHint": "La trace suit exactement ces sauts. Ajoutez vous-même les sauts du retour.",
-  "manualTrace_menuHint": "Saisissez les hachages des relais et tracez ce chemin, sans GPS"
+  "manualTrace_menuHint": "Saisissez les hachages des relais et tracez ce chemin, sans GPS",
+  "fieldOps_regionDamaged": "{count} fichiers de tuiles endommagés ont été supprimés (incomplets ou pas des images). Téléchargez à nouveau la zone pour les remplacer.",
+  "fieldOps_regionMissingByZoom": "Manquantes par niveau de zoom : {list}"
 }

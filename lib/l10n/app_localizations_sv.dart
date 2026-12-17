@@ -14100,4 +14100,14 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get manualTrace_menuHint =>
       'Skriv repeaterhashar och spåra den vägen, utan GPS';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return '$count skadade kartrutefiler togs bort (avbrutna eller inte bilder). Ladda ner området igen för att ersätta dem.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Saknas per zoomnivå: $list';
+  }
 }

@@ -5037,5 +5037,7 @@
   "manualTrace_asEntered": "Jak wprowadzono",
   "manualTrace_roundTripHint": "Śledzenie idzie przez te skoki i wraca tą samą drogą.",
   "manualTrace_asEnteredHint": "Śledzenie przechodzi dokładnie przez te skoki. Skoki powrotne do siebie dodaj samodzielnie.",
-  "manualTrace_menuHint": "Wpisz hashe przekaźników i prześledź tę ścieżkę, bez GPS"
+  "manualTrace_menuHint": "Wpisz hashe przekaźników i prześledź tę ścieżkę, bez GPS",
+  "fieldOps_regionDamaged": "Usunięto {count} uszkodzonych plików kafelków (niepełne lub nie są obrazami). Pobierz obszar ponownie, aby je zastąpić.",
+  "fieldOps_regionMissingByZoom": "Brakujące według poziomu powiększenia: {list}"
 }

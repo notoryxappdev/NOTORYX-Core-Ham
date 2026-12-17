@@ -4999,5 +4999,7 @@
   "manualTrace_asEntered": "Kot vneseno",
   "manualTrace_roundTripHint": "Sledenje gre skozi te skoke in se vrne po isti poti.",
   "manualTrace_asEnteredHint": "Sledenje sledi tem skokom natančno. Skoke nazaj k sebi dodajte sami.",
-  "manualTrace_menuHint": "Vnesite zgoščene vrednosti repetitorjev in sledite poti, brez GPS"
+  "manualTrace_menuHint": "Vnesite zgoščene vrednosti repetitorjev in sledite poti, brez GPS",
+  "fieldOps_regionDamaged": "Odstranjenih je bilo {count} poškodovanih datotek ploščic (nepopolne ali niso slike). Znova prenesite območje, da jih nadomestite.",
+  "fieldOps_regionMissingByZoom": "Manjkajoče po ravni povečave: {list}"
 }
