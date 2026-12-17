@@ -14092,4 +14092,14 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => 'Megnyitás térképalkalmazásban';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return '$count sérült csempefájl törölve (hiányos vagy nem kép). Töltsd le újra a területet a pótlásukhoz.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Hiányzó zoomszintenként: $list';
+  }
 }

@@ -5115,5 +5115,7 @@
   "channels_noRegionsYet": "Noch keine Regionen. Füge in den Regionseinstellungen eine hinzu und wähle sie dann hier.",
   "channels_regionSaveFailed": "Die Region des Kanals konnte nicht gespeichert werden. Versuche es erneut.",
   "coords_showOnMap": "Auf Karte zeigen",
-  "coords_openInMapsApp": "In Karten-App öffnen"
+  "coords_openInMapsApp": "In Karten-App öffnen",
+  "fieldOps_regionDamaged": "{count} beschädigte Kacheldateien wurden entfernt (abgebrochen oder keine Bilder). Lade das Gebiet erneut herunter, um sie zu ersetzen.",
+  "fieldOps_regionMissingByZoom": "Fehlend je Zoomstufe: {list}"
 }

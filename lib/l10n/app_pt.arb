@@ -4981,5 +4981,7 @@
   "channels_noRegionsYet": "Ainda sem regiões. Adicione uma nas definições de região e escolha-a aqui.",
   "channels_regionSaveFailed": "Não foi possível guardar a região do canal. Tente novamente.",
   "coords_showOnMap": "Mostrar no mapa",
-  "coords_openInMapsApp": "Abrir no app de mapas"
+  "coords_openInMapsApp": "Abrir no app de mapas",
+  "fieldOps_regionDamaged": "Foram removidos {count} ficheiros de mosaicos danificados (incompletos ou que não são imagens). Transfira a área novamente para os substituir.",
+  "fieldOps_regionMissingByZoom": "Em falta por nível de zoom: {list}"
 }

@@ -14099,4 +14099,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => 'Abrir no app de mapas';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return 'Foram removidos $count ficheiros de mosaicos danificados (incompletos ou que não são imagens). Transfira a área novamente para os substituir.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Em falta por nível de zoom: $list';
+  }
 }

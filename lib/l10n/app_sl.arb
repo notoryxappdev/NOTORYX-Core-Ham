@@ -4981,5 +4981,7 @@
   "channels_noRegionsYet": "Regij še ni. Dodajte regijo v nastavitvah regij in jo izberite tukaj.",
   "channels_regionSaveFailed": "Regije kanala ni bilo mogoče shraniti. Poskusite znova.",
   "coords_showOnMap": "Prikaži na zemljevidu",
-  "coords_openInMapsApp": "Odpri v aplikaciji za zemljevide"
+  "coords_openInMapsApp": "Odpri v aplikaciji za zemljevide",
+  "fieldOps_regionDamaged": "Odstranjenih je bilo {count} poškodovanih datotek ploščic (nepopolne ali niso slike). Znova prenesite območje, da jih nadomestite.",
+  "fieldOps_regionMissingByZoom": "Manjkajoče po ravni povečave: {list}"
 }

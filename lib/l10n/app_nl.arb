@@ -4981,5 +4981,7 @@
   "channels_noRegionsYet": "Nog geen regio's. Voeg er een toe in Regio-instellingen en kies hem dan hier.",
   "channels_regionSaveFailed": "De regio van het kanaal kon niet worden opgeslagen. Probeer het opnieuw.",
   "coords_showOnMap": "Op kaart tonen",
-  "coords_openInMapsApp": "Openen in kaarten-app"
+  "coords_openInMapsApp": "Openen in kaarten-app",
+  "fieldOps_regionDamaged": "{count} beschadigde tegelbestanden zijn verwijderd (afgebroken of geen afbeelding). Download het gebied opnieuw om ze te vervangen.",
+  "fieldOps_regionMissingByZoom": "Ontbrekend per zoomniveau: {list}"
 }

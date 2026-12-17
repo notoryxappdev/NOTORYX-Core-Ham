@@ -4981,5 +4981,7 @@
   "channels_noRegionsYet": "Inga regioner än. Lägg till en i regioninställningarna och välj den här.",
   "channels_regionSaveFailed": "Kanalens region kunde inte sparas. Försök igen.",
   "coords_showOnMap": "Visa på kartan",
-  "coords_openInMapsApp": "Öppna i kartappen"
+  "coords_openInMapsApp": "Öppna i kartappen",
+  "fieldOps_regionDamaged": "{count} skadade kartrutefiler togs bort (avbrutna eller inte bilder). Ladda ner området igen för att ersätta dem.",
+  "fieldOps_regionMissingByZoom": "Saknas per zoomnivå: {list}"
 }

@@ -14088,4 +14088,14 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => 'Otvoriť v aplikácii máp';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return 'Odstránených $count poškodených súborov dlaždíc (neúplné alebo nie sú obrázky). Stiahnite oblasť znova, aby ste ich nahradili.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Chýbajúce podľa úrovne priblíženia: $list';
+  }
 }

@@ -5115,5 +5115,7 @@
   "channels_noRegionsYet": "まだリージョンがありません。リージョン設定で追加してから、ここで選んでください。",
   "channels_regionSaveFailed": "チャンネルのリージョンを保存できませんでした。もう一度お試しください。",
   "coords_showOnMap": "地図に表示",
-  "coords_openInMapsApp": "地図アプリで開く"
+  "coords_openInMapsApp": "地図アプリで開く",
+  "fieldOps_regionDamaged": "破損したタイルファイル{count}件を削除しました(途中で切れているか画像ではありません)。置き換えるにはエリアを再ダウンロードしてください。",
+  "fieldOps_regionMissingByZoom": "ズームレベル別の欠落: {list}"
 }

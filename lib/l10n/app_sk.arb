@@ -4981,5 +4981,7 @@
   "channels_noRegionsYet": "Zatiaľ žiadne regióny. Pridajte región v nastaveniach regiónov a vyberte ho tu.",
   "channels_regionSaveFailed": "Región kanála sa nepodarilo uložiť. Skúste to znova.",
   "coords_showOnMap": "Zobraziť na mape",
-  "coords_openInMapsApp": "Otvoriť v aplikácii máp"
+  "coords_openInMapsApp": "Otvoriť v aplikácii máp",
+  "fieldOps_regionDamaged": "Odstránených {count} poškodených súborov dlaždíc (neúplné alebo nie sú obrázky). Stiahnite oblasť znova, aby ste ich nahradili.",
+  "fieldOps_regionMissingByZoom": "Chýbajúce podľa úrovne priblíženia: {list}"
 }

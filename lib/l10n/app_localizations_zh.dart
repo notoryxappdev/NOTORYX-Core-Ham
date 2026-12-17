@@ -13270,4 +13270,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => '在地图应用中打开';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return '已删除 $count 个损坏的瓦片文件(不完整或不是图像)。请重新下载该区域以替换。';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return '按缩放级别缺失:$list';
+  }
 }

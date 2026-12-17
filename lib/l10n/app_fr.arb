@@ -5115,5 +5115,7 @@
   "channels_noRegionsYet": "Pas encore de régions. Ajoutez-en une dans les réglages de région, puis choisissez-la ici.",
   "channels_regionSaveFailed": "Impossible d'enregistrer la région du canal. Réessayez.",
   "coords_showOnMap": "Afficher sur la carte",
-  "coords_openInMapsApp": "Ouvrir dans l'app de cartes"
+  "coords_openInMapsApp": "Ouvrir dans l'app de cartes",
+  "fieldOps_regionDamaged": "{count} fichiers de tuiles endommagés ont été supprimés (incomplets ou pas des images). Téléchargez à nouveau la zone pour les remplacer.",
+  "fieldOps_regionMissingByZoom": "Manquantes par niveau de zoom : {list}"
 }

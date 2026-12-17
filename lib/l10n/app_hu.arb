@@ -5019,5 +5019,7 @@
   "channels_noRegionsYet": "Még nincs régió. Adjon hozzá egyet a régióbeállításokban, majd válassza ki itt.",
   "channels_regionSaveFailed": "Nem sikerült menteni a csatorna régióját. Próbálja újra.",
   "coords_showOnMap": "Megjelenítés a térképen",
-  "coords_openInMapsApp": "Megnyitás térképalkalmazásban"
+  "coords_openInMapsApp": "Megnyitás térképalkalmazásban",
+  "fieldOps_regionDamaged": "{count} sérült csempefájl törölve (hiányos vagy nem kép). Töltsd le újra a területet a pótlásukhoz.",
+  "fieldOps_regionMissingByZoom": "Hiányzó zoomszintenként: {list}"
 }

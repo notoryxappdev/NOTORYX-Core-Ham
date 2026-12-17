@@ -14164,4 +14164,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => 'Открыть в приложении карт';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return 'Удалено повреждённых файлов плиток: $count (обрезаны или не изображения). Загрузите область заново, чтобы заменить их.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Нет по уровням масштаба: $list';
+  }
 }

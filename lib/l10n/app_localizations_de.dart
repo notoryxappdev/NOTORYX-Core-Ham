@@ -14132,4 +14132,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => 'In Karten-App öffnen';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return '$count beschädigte Kacheldateien wurden entfernt (abgebrochen oder keine Bilder). Lade das Gebiet erneut herunter, um sie zu ersetzen.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Fehlend je Zoomstufe: $list';
+  }
 }

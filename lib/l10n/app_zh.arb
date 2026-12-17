@@ -4986,5 +4986,7 @@
   "channels_noRegionsYet": "还没有区域。请在区域设置中添加，然后在这里选择。",
   "channels_regionSaveFailed": "无法保存频道区域。请重试。",
   "coords_showOnMap": "在地图上显示",
-  "coords_openInMapsApp": "在地图应用中打开"
+  "coords_openInMapsApp": "在地图应用中打开",
+  "fieldOps_regionDamaged": "已删除 {count} 个损坏的瓦片文件(不完整或不是图像)。请重新下载该区域以替换。",
+  "fieldOps_regionMissingByZoom": "按缩放级别缺失:{list}"
 }

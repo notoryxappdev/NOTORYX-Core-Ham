@@ -5019,5 +5019,7 @@
   "channels_noRegionsYet": "Brak regionów. Dodaj region w ustawieniach regionów, a potem wybierz go tutaj.",
   "channels_regionSaveFailed": "Nie udało się zapisać regionu kanału. Spróbuj ponownie.",
   "coords_showOnMap": "Pokaż na mapie",
-  "coords_openInMapsApp": "Otwórz w aplikacji map"
+  "coords_openInMapsApp": "Otwórz w aplikacji map",
+  "fieldOps_regionDamaged": "Usunięto {count} uszkodzonych plików kafelków (niepełne lub nie są obrazami). Pobierz obszar ponownie, aby je zastąpić.",
+  "fieldOps_regionMissingByZoom": "Brakujące według poziomu powiększenia: {list}"
 }

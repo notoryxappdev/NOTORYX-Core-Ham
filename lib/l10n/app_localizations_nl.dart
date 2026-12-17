@@ -14073,4 +14073,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => 'Openen in kaarten-app';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return '$count beschadigde tegelbestanden zijn verwijderd (afgebroken of geen afbeelding). Download het gebied opnieuw om ze te vervangen.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Ontbrekend per zoomniveau: $list';
+  }
 }

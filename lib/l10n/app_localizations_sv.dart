@@ -14021,4 +14021,14 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => 'Öppna i kartappen';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return '$count skadade kartrutefiler togs bort (avbrutna eller inte bilder). Ladda ner området igen för att ersätta dem.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Saknas per zoomnivå: $list';
+  }
 }

@@ -5115,5 +5115,7 @@
   "channels_noRegionsYet": "Ancora nessuna regione. Aggiungine una nelle impostazioni delle regioni, poi sceglila qui.",
   "channels_regionSaveFailed": "Impossibile salvare la regione del canale. Riprova.",
   "coords_showOnMap": "Mostra sulla mappa",
-  "coords_openInMapsApp": "Apri nell'app mappe"
+  "coords_openInMapsApp": "Apri nell'app mappe",
+  "fieldOps_regionDamaged": "Sono stati rimossi {count} file di tasselli danneggiati (incompleti o non immagini). Scarica di nuovo l'area per sostituirli.",
+  "fieldOps_regionMissingByZoom": "Mancanti per livello di zoom: {list}"
 }

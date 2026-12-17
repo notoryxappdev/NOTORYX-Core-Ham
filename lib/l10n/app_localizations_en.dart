@@ -13974,4 +13974,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coords_openInMapsApp => 'Open in maps app';
+
+  @override
+  String fieldOps_regionDamaged(int count) {
+    return '$count damaged tile files were removed (cut short or not images). Download the area again to replace them.';
+  }
+
+  @override
+  String fieldOps_regionMissingByZoom(String list) {
+    return 'Missing by zoom level: $list';
+  }
 }
