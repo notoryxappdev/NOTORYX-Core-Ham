@@ -4961,5 +4961,6 @@
   "messageFilter_ghostIconTooltip": "Dolt av ditt meddelandefilter",
   "ping_noReplyNote": "Inget svar bevisar inte att repeatern är nere. Förfrågan eller svaret kan försvinna i brus eller en kollision, så försök igen eller testa från en annan plats.",
   "traffic_lastHop": "Sista hopp {name} · {snr} dB",
-  "contacts_fullWarning": "Radions kontaktlista är full, så den kan inte lägga till nya noder. Ta bort några kontakter för att frigöra plats."
+  "contacts_fullWarning": "Radions kontaktlista är full, så den kan inte lägga till nya noder. Ta bort några kontakter för att frigöra plats.",
+  "bk_rolledBack": "Återställningen misslyckades, så alla inställningar sattes tillbaka som de var. Inget ändrades."
 }

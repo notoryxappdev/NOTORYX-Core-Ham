@@ -14093,4 +14093,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get bk_rolledBack =>
+      'Wiederherstellen ist fehlgeschlagen, daher wurden alle Einstellungen zurückgesetzt. Nichts wurde geändert.';
 }

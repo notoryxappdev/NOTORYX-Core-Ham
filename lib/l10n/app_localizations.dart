@@ -23156,6 +23156,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to name'**
   String get pathTrace_tapToName;
+
+  /// No description provided for @bk_rolledBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore failed, so every setting was put back as it was. Nothing changed.'**
+  String get bk_rolledBack;
 }
 
 class _AppLocalizationsDelegate

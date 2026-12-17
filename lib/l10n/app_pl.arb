@@ -4999,5 +4999,6 @@
   "messageFilter_ghostIconTooltip": "Ukryte przez Twój filtr wiadomości",
   "ping_noReplyNote": "Brak odpowiedzi nie dowodzi, że przekaźnik nie działa. Sonda lub odpowiedź mogą zginąć przez szum lub kolizję; spróbuj ponownie albo z innego miejsca.",
   "traffic_lastHop": "Ostatni skok {name} · {snr} dB",
-  "contacts_fullWarning": "Lista kontaktów tego radia jest pełna, więc nie może dodawać nowych węzłów. Usuń kilka kontaktów, aby zrobić miejsce."
+  "contacts_fullWarning": "Lista kontaktów tego radia jest pełna, więc nie może dodawać nowych węzłów. Usuń kilka kontaktów, aby zrobić miejsce.",
+  "bk_rolledBack": "Przywracanie nie powiodło się, więc wszystkie ustawienia wróciły do poprzedniego stanu. Nic się nie zmieniło."
 }

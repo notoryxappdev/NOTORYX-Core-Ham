@@ -14125,4 +14125,8 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get bk_rolledBack =>
+      'Восстановление не удалось, поэтому все настройки возвращены как были. Ничего не изменилось.';
 }

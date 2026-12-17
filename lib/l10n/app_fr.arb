@@ -5095,5 +5095,6 @@
   "messageFilter_ghostIconTooltip": "Masqué par votre filtre de messages",
   "ping_noReplyNote": "L'absence de réponse ne prouve pas que le relais est hors service. La sonde ou sa réponse peut être perdue à cause du bruit ou d'une collision : réessayez ou testez depuis un autre endroit.",
   "traffic_lastHop": "Dernier saut {name} · {snr} dB",
-  "contacts_fullWarning": "La liste de contacts de cette radio est pleine : elle ne peut plus ajouter de nouveaux nœuds. Supprimez des contacts pour faire de la place."
+  "contacts_fullWarning": "La liste de contacts de cette radio est pleine : elle ne peut plus ajouter de nouveaux nœuds. Supprimez des contacts pour faire de la place.",
+  "bk_rolledBack": "La restauration a échoué, tous les réglages ont donc été remis comme avant. Rien n'a changé."
 }

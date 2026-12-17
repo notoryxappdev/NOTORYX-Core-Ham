@@ -1,4 +1,5 @@
 import 'services/app_lock_service.dart';
+import 'services/encrypted_backup_service.dart';
 import 'widgets/app_lock_gate.dart';
 import 'services/node_telemetry_store.dart';
 import 'services/sensor_history_store.dart';
@@ -105,6 +106,8 @@ void main() async {
   }
   await PrefsManager.initialize();
   await SecurePrefs.initialize();
+  // A settings restore the app didn't finish is undone, not left half-way.
+  await EncryptedBackupService.recoverInterruptedRestore();
   final storage = StorageService();
   final connector = MeshCoreConnector();
   final pathHistoryService = PathHistoryService(storage);

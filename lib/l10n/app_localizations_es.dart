@@ -14081,4 +14081,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tap to name';
+
+  @override
+  String get bk_rolledBack =>
+      'La restauración falló, así que todos los ajustes volvieron a como estaban. No cambió nada.';
 }

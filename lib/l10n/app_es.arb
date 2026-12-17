@@ -5095,5 +5095,6 @@
   "messageFilter_ghostIconTooltip": "Oculto por tu filtro de mensajes",
   "ping_noReplyNote": "Que no haya respuesta no prueba que el repetidor esté caído. La sonda o su respuesta pueden perderse por ruido o una colisión; inténtalo de nuevo o prueba desde otro lugar.",
   "traffic_lastHop": "Último salto {name} · {snr} dB",
-  "contacts_fullWarning": "La lista de contactos de esta radio está llena, así que no puede añadir nodos nuevos. Elimina algunos contactos para hacer espacio."
+  "contacts_fullWarning": "La lista de contactos de esta radio está llena, así que no puede añadir nodos nuevos. Elimina algunos contactos para hacer espacio.",
+  "bk_rolledBack": "La restauración falló, así que todos los ajustes volvieron a como estaban. No cambió nada."
 }

@@ -5095,5 +5095,6 @@
   "messageFilter_ghostIconTooltip": "Nascosto dal tuo filtro messaggi",
   "ping_noReplyNote": "Nessuna risposta non dimostra che il ripetitore sia spento. La sonda o la sua risposta possono perdersi per rumore o collisione: riprova o prova da un altro punto.",
   "traffic_lastHop": "Ultimo salto {name} · {snr} dB",
-  "contacts_fullWarning": "L'elenco contatti di questa radio è pieno, quindi non può aggiungere nuovi nodi. Rimuovi alcuni contatti per fare spazio."
+  "contacts_fullWarning": "L'elenco contatti di questa radio è pieno, quindi non può aggiungere nuovi nodi. Rimuovi alcuni contatti per fare spazio.",
+  "bk_rolledBack": "Il ripristino non è riuscito, quindi tutte le impostazioni sono tornate com'erano. Non è cambiato nulla."
 }

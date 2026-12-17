@@ -4966,5 +4966,6 @@
   "messageFilter_ghostIconTooltip": "已被你的消息过滤隐藏",
   "ping_noReplyNote": "没有回复并不能证明中继器已离线。探测或其回复可能因噪声或冲突而丢失，请重试或换个位置测试。",
   "traffic_lastHop": "最后一跳 {name} · {snr} dB",
-  "contacts_fullWarning": "此电台的联系人列表已满，无法添加新节点。请删除一些联系人以腾出空间。"
+  "contacts_fullWarning": "此电台的联系人列表已满，无法添加新节点。请删除一些联系人以腾出空间。",
+  "bk_rolledBack": "恢复失败，所有设置已还原为原样。没有任何更改。"
 }
