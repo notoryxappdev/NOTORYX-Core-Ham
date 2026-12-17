@@ -1090,19 +1090,23 @@ class AppSettingsScreen extends StatelessWidget {
             settingsService.coordinateFormat,
           ),
         ),
-        trailing: DropdownButton<CoordinateFormat>(
-          value: settingsService.coordinateFormat,
-          underline: const SizedBox.shrink(),
-          onChanged: (v) {
-            if (v != null) settingsService.setCoordinateFormat(v);
-          },
-          items: [
-            for (final f in CoordinateFormat.values)
-              DropdownMenuItem(
-                value: f,
-                child: Text(coordinateFormatLabel(context, f)),
-              ),
-          ],
+        trailing: SizedBox(
+          width: 160,
+          child: DropdownButton<CoordinateFormat>(
+            value: settingsService.coordinateFormat,
+            isExpanded: true,
+            underline: const SizedBox.shrink(),
+            onChanged: (v) {
+              if (v != null) settingsService.setCoordinateFormat(v);
+            },
+            items: [
+              for (final f in CoordinateFormat.values)
+                DropdownMenuItem(
+                  value: f,
+                  child: Text(coordinateFormatLabel(context, f)),
+                ),
+            ],
+          ),
         ),
       ),
       const Divider(height: 1, indent: 16),
