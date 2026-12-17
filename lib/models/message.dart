@@ -125,6 +125,13 @@ class Message {
     );
   }
 
+  /// Whether the acked attempt went by flood (true) or a known path (false);
+  /// null until delivered or when the attempt's route was not recorded.
+  bool? get deliveredByFlood {
+    if (status != MessageStatus.delivered || pathLength == null) return null;
+    return pathLength! < 0;
+  }
+
   static Message? fromFrame(Uint8List frame, Uint8List selfPubKey) {
     if (frame.length < msgTextOffset + 1) return null;
     final reader = BufferReader(frame);

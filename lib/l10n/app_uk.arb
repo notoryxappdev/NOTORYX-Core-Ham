@@ -4952,5 +4952,7 @@
   "pathTrace_nameHopClear": "Видалити назву",
   "pathTrace_tapToName": "Торкніться, щоб назвати",
   "bk_rolledBack": "Відновлення не вдалося, тому всі налаштування повернуто як були. Нічого не змінилося.",
-  "chat_airtimeEstimate": "≈{seconds} с в ефірі"
+  "chat_airtimeEstimate": "≈{seconds} с в ефірі",
+  "chat_deliveredRouted": "за маршрутом",
+  "chat_deliveredFlood": "флуд"
 }

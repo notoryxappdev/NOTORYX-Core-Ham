@@ -8746,5 +8746,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "chat_deliveredRouted": "routed",
+  "chat_deliveredFlood": "flood"
 }

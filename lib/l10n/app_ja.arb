@@ -5106,5 +5106,7 @@
   "pathTrace_nameHopClear": "名前を削除",
   "pathTrace_tapToName": "タップして名前を付ける",
   "bk_rolledBack": "復元に失敗したため、すべての設定を元に戻しました。何も変更されていません。",
-  "chat_airtimeEstimate": "送信時間 約{seconds}秒"
+  "chat_airtimeEstimate": "送信時間 約{seconds}秒",
+  "chat_deliveredRouted": "経路",
+  "chat_deliveredFlood": "フラッド"
 }

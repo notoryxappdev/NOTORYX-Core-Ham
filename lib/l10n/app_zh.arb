@@ -4977,5 +4977,7 @@
   "pathTrace_nameHopClear": "移除名称",
   "pathTrace_tapToName": "点按以命名",
   "bk_rolledBack": "恢复失败，所有设置已还原为原样。没有任何更改。",
-  "chat_airtimeEstimate": "空中时间约 {seconds} 秒"
+  "chat_airtimeEstimate": "空中时间约 {seconds} 秒",
+  "chat_deliveredRouted": "路由",
+  "chat_deliveredFlood": "泛洪"
 }

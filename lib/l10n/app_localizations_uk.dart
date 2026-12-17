@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -14134,4 +14133,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String chat_airtimeEstimate(String seconds) {
     return '≈$seconds с в ефірі';
   }
+
+  @override
+  String get chat_deliveredRouted => 'за маршрутом';
+
+  @override
+  String get chat_deliveredFlood => 'флуд';
 }

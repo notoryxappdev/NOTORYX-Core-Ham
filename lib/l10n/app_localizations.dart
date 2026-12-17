@@ -23168,6 +23168,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'≈{seconds} s on air'**
   String chat_airtimeEstimate(String seconds);
+
+  /// No description provided for @chat_deliveredRouted.
+  ///
+  /// In en, this message translates to:
+  /// **'routed'**
+  String get chat_deliveredRouted;
+
+  /// No description provided for @chat_deliveredFlood.
+  ///
+  /// In en, this message translates to:
+  /// **'flood'**
+  String get chat_deliveredFlood;
 }
 
 class _AppLocalizationsDelegate

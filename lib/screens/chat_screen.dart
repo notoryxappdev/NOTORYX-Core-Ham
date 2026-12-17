@@ -2180,6 +2180,21 @@ class _MessageBubble extends StatelessWidget {
                                     ),
                                   ),
                                 ],
+                                if (enableTracing &&
+                                    message.deliveredByFlood != null) ...[
+                                  const SizedBox(width: 2),
+                                  Text(
+                                    message.deliveredByFlood!
+                                        ? context.l10n.chat_deliveredFlood
+                                        : context.l10n.chat_deliveredRouted,
+                                    style: MeshTheme.mono(
+                                      fontSize: 9 * textScale,
+                                      color: isOutgoing
+                                          ? metaColor
+                                          : scheme.tertiary,
+                                    ),
+                                  ),
+                                ],
                               ],
                             ),
                           ),

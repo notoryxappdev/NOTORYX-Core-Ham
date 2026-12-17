@@ -4972,5 +4972,7 @@
   "pathTrace_nameHopClear": "Naam verwijderen",
   "pathTrace_tapToName": "Tik om een naam te geven",
   "bk_rolledBack": "Herstellen is mislukt, dus alle instellingen zijn teruggezet zoals ze waren. Er is niets veranderd.",
-  "chat_airtimeEstimate": "≈{seconds} s zendtijd"
+  "chat_airtimeEstimate": "≈{seconds} s zendtijd",
+  "chat_deliveredRouted": "gerouteerd",
+  "chat_deliveredFlood": "flood"
 }

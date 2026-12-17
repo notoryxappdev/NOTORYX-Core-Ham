@@ -4972,5 +4972,7 @@
   "pathTrace_nameHopClear": "Ta bort namn",
   "pathTrace_tapToName": "Tryck för att namnge",
   "bk_rolledBack": "Återställningen misslyckades, så alla inställningar sattes tillbaka som de var. Inget ändrades.",
-  "chat_airtimeEstimate": "≈{seconds} s sändtid"
+  "chat_airtimeEstimate": "≈{seconds} s sändtid",
+  "chat_deliveredRouted": "dirigerat",
+  "chat_deliveredFlood": "flood"
 }

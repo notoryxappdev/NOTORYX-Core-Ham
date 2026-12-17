@@ -4972,5 +4972,7 @@
   "pathTrace_nameHopClear": "Remover nome",
   "pathTrace_tapToName": "Toque para dar nome",
   "bk_rolledBack": "A restauração falhou, por isso todas as definições voltaram ao que eram. Nada mudou.",
-  "chat_airtimeEstimate": "≈{seconds} s no ar"
+  "chat_airtimeEstimate": "≈{seconds} s no ar",
+  "chat_deliveredRouted": "roteado",
+  "chat_deliveredFlood": "inundação"
 }

@@ -4275,5 +4275,7 @@
   "pathTrace_nameHopClear": "Удалить имя",
   "pathTrace_tapToName": "Нажмите, чтобы назвать",
   "bk_rolledBack": "Восстановление не удалось, поэтому все настройки возвращены как были. Ничего не изменилось.",
-  "chat_airtimeEstimate": "≈{seconds} с в эфире"
+  "chat_airtimeEstimate": "≈{seconds} с в эфире",
+  "chat_deliveredRouted": "по маршруту",
+  "chat_deliveredFlood": "рассылка"
 }

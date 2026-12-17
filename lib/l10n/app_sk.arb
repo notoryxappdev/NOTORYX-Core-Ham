@@ -4972,5 +4972,7 @@
   "pathTrace_nameHopClear": "Odstrániť meno",
   "pathTrace_tapToName": "Ťuknutím pomenujete",
   "bk_rolledBack": "Obnovenie zlyhalo, preto sa všetky nastavenia vrátili do pôvodného stavu. Nič sa nezmenilo.",
-  "chat_airtimeEstimate": "≈{seconds} s vysielania"
+  "chat_airtimeEstimate": "≈{seconds} s vysielania",
+  "chat_deliveredRouted": "smerované",
+  "chat_deliveredFlood": "záplava"
 }
