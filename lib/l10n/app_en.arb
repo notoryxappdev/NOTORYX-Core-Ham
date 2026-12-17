@@ -8737,5 +8737,7 @@
   "pathTrace_nameHopLabel": "Name",
   "pathTrace_nameHopClear": "Remove name",
   "pathTrace_tapToName": "Tap to name",
-  "bk_rolledBack": "Restore failed, so every setting was put back as it was. Nothing changed."
+  "bk_rolledBack": "Restore failed, so every setting was put back as it was. Nothing changed.",
+  "mapTrust_favoritesOnly": "Favorites only",
+  "mapTrust_favoritesOnlyHint": "Hide every node you haven't starred"
 }

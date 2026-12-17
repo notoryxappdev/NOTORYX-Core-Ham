@@ -14053,4 +14053,10 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'Obnovenie zlyhalo, preto sa všetky nastavenia vrátili do pôvodného stavu. Nič sa nezmenilo.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Iba obľúbené';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Skryť uzly bez hviezdičky';
 }

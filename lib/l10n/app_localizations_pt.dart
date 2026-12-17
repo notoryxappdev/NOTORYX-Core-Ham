@@ -14064,4 +14064,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'A restauração falhou, por isso todas as definições voltaram ao que eram. Nada mudou.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Apenas favoritos';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Ocultar nós sem estrela';
 }

@@ -14071,4 +14071,10 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'Възстановяването не успя, затова всички настройки бяха върнати както бяха. Нищо не е променено.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Само любими';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Скрий всички възли без звезда';
 }

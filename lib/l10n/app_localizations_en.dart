@@ -13939,4 +13939,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'Restore failed, so every setting was put back as it was. Nothing changed.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Favorites only';
+
+  @override
+  String get mapTrust_favoritesOnlyHint =>
+      'Hide every node you haven\'t starred';
 }

@@ -13986,4 +13986,10 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'Återställningen misslyckades, så alla inställningar sattes tillbaka som de var. Inget ändrades.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Endast favoriter';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Dölj noder utan stjärna';
 }

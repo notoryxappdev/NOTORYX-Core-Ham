@@ -14084,4 +14084,10 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'Obnovitev ni uspela, zato so bile vse nastavitve vrnjene, kot so bile. Nič se ni spremenilo.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Samo priljubljeni';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Skrij vozlišča brez zvezdice';
 }

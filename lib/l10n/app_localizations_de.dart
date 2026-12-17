@@ -14097,4 +14097,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'Wiederherstellen ist fehlgeschlagen, daher wurden alle Einstellungen zurückgesetzt. Nichts wurde geändert.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Nur Favoriten';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Alle Knoten ohne Stern ausblenden';
 }

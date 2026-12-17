@@ -5105,5 +5105,7 @@
   "pathTrace_nameHopLabel": "Name",
   "pathTrace_nameHopClear": "Name entfernen",
   "pathTrace_tapToName": "Zum Benennen tippen",
-  "bk_rolledBack": "Wiederherstellen ist fehlgeschlagen, daher wurden alle Einstellungen zurückgesetzt. Nichts wurde geändert."
+  "bk_rolledBack": "Wiederherstellen ist fehlgeschlagen, daher wurden alle Einstellungen zurückgesetzt. Nichts wurde geändert.",
+  "mapTrust_favoritesOnly": "Nur Favoriten",
+  "mapTrust_favoritesOnlyHint": "Alle Knoten ohne Stern ausblenden"
 }

@@ -4951,5 +4951,7 @@
   "pathTrace_nameHopLabel": "Назва",
   "pathTrace_nameHopClear": "Видалити назву",
   "pathTrace_tapToName": "Торкніться, щоб назвати",
-  "bk_rolledBack": "Відновлення не вдалося, тому всі налаштування повернуто як були. Нічого не змінилося."
+  "bk_rolledBack": "Відновлення не вдалося, тому всі налаштування повернуто як були. Нічого не змінилося.",
+  "mapTrust_favoritesOnly": "Лише обрані",
+  "mapTrust_favoritesOnlyHint": "Приховати вузли без зірочки"
 }

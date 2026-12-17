@@ -14099,4 +14099,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'Il ripristino non è riuscito, quindi tutte le impostazioni sono tornate com\'erano. Non è cambiato nulla.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Solo preferiti';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Nascondi i nodi senza stella';
 }

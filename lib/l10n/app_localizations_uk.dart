@@ -14128,4 +14128,10 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'Відновлення не вдалося, тому всі налаштування повернуто як були. Нічого не змінилося.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Лише обрані';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Приховати вузли без зірочки';
 }

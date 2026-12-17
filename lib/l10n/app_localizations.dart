@@ -23162,6 +23162,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore failed, so every setting was put back as it was. Nothing changed.'**
   String get bk_rolledBack;
+
+  /// No description provided for @mapTrust_favoritesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites only'**
+  String get mapTrust_favoritesOnly;
+
+  /// No description provided for @mapTrust_favoritesOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide every node you haven\'t starred'**
+  String get mapTrust_favoritesOnlyHint;
 }
 
 class _AppLocalizationsDelegate

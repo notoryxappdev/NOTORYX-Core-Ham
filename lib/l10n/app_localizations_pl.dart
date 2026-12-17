@@ -14124,4 +14124,10 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'Przywracanie nie powiodło się, więc wszystkie ustawienia wróciły do poprzedniego stanu. Nic się nie zmieniło.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Tylko ulubione';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Ukryj węzły bez gwiazdki';
 }

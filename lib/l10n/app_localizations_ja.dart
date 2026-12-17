@@ -13476,4 +13476,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get bk_rolledBack => '復元に失敗したため、すべての設定を元に戻しました。何も変更されていません。';
+
+  @override
+  String get mapTrust_favoritesOnly => 'お気に入りのみ';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => '星を付けていないノードを隠す';
 }

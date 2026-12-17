@@ -14038,4 +14038,10 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'Herstellen is mislukt, dus alle instellingen zijn teruggezet zoals ze waren. Er is niets veranderd.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Alleen favorieten';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Verberg nodes zonder ster';
 }

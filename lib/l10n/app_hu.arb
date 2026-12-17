@@ -5009,5 +5009,7 @@
   "pathTrace_nameHopLabel": "Név",
   "pathTrace_nameHopClear": "Név törlése",
   "pathTrace_tapToName": "Koppints az elnevezéshez",
-  "bk_rolledBack": "A visszaállítás nem sikerült, ezért minden beállítás visszakerült az eredeti állapotába. Semmi sem változott."
+  "bk_rolledBack": "A visszaállítás nem sikerült, ezért minden beállítás visszakerült az eredeti állapotába. Semmi sem változott.",
+  "mapTrust_favoritesOnly": "Csak kedvencek",
+  "mapTrust_favoritesOnlyHint": "Csillag nélküli csomópontok elrejtése"
 }

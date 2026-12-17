@@ -14085,4 +14085,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'La restauración falló, así que todos los ajustes volvieron a como estaban. No cambió nada.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Solo favoritos';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Oculta los nodos sin estrella';
 }

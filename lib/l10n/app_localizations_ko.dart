@@ -13490,4 +13490,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get bk_rolledBack => '복원에 실패하여 모든 설정을 원래대로 되돌렸습니다. 변경된 것은 없습니다.';
+
+  @override
+  String get mapTrust_favoritesOnly => '즐겨찾기만';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => '별표하지 않은 노드 숨기기';
 }

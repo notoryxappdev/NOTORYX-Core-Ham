@@ -14130,4 +14130,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'La restauration a échoué, tous les réglages ont donc été remis comme avant. Rien n\'a changé.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Favoris uniquement';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Masquer les nœuds sans étoile';
 }

@@ -37,6 +37,7 @@ const _bastionPrefixes = [
   'chat_readAloud',
   'rptTest_',
   'traceCard_',
+  'mapTrust_',
 ];
 
 Map<String, dynamic> _arb(String locale) =>

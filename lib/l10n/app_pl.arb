@@ -5009,5 +5009,7 @@
   "pathTrace_nameHopLabel": "Nazwa",
   "pathTrace_nameHopClear": "Usuń nazwę",
   "pathTrace_tapToName": "Dotknij, aby nazwać",
-  "bk_rolledBack": "Przywracanie nie powiodło się, więc wszystkie ustawienia wróciły do poprzedniego stanu. Nic się nie zmieniło."
+  "bk_rolledBack": "Przywracanie nie powiodło się, więc wszystkie ustawienia wróciły do poprzedniego stanu. Nic się nie zmieniło.",
+  "mapTrust_favoritesOnly": "Tylko ulubione",
+  "mapTrust_favoritesOnlyHint": "Ukryj węzły bez gwiazdki"
 }

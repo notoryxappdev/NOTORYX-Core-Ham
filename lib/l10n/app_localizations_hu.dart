@@ -14057,4 +14057,11 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get bk_rolledBack =>
       'A visszaállítás nem sikerült, ezért minden beállítás visszakerült az eredeti állapotába. Semmi sem változott.';
+
+  @override
+  String get mapTrust_favoritesOnly => 'Csak kedvencek';
+
+  @override
+  String get mapTrust_favoritesOnlyHint =>
+      'Csillag nélküli csomópontok elrejtése';
 }
