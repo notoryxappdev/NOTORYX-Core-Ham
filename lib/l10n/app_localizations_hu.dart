@@ -14086,4 +14086,10 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get channels_regionSaveFailed =>
       'Nem sikerült menteni a csatorna régióját. Próbálja újra.';
+
+  @override
+  String get coords_showOnMap => 'Megjelenítés a térképen';
+
+  @override
+  String get coords_openInMapsApp => 'Megnyitás térképalkalmazásban';
 }

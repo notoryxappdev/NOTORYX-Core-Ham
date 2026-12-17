@@ -23210,6 +23210,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t save the channel\'s region. Try again.'**
   String get channels_regionSaveFailed;
+
+  /// No description provided for @coords_showOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on map'**
+  String get coords_showOnMap;
+
+  /// No description provided for @coords_openInMapsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in maps app'**
+  String get coords_openInMapsApp;
 }
 
 class _AppLocalizationsDelegate

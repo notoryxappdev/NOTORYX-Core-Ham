@@ -14126,4 +14126,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get channels_regionSaveFailed =>
       'Die Region des Kanals konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
+  String get coords_showOnMap => 'Auf Karte zeigen';
+
+  @override
+  String get coords_openInMapsApp => 'In Karten-App öffnen';
 }

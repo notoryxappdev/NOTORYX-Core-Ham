@@ -14113,4 +14113,10 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get channels_regionSaveFailed =>
       'Regije kanala ni bilo mogoče shraniti. Poskusite znova.';
+
+  @override
+  String get coords_showOnMap => 'Prikaži na zemljevidu';
+
+  @override
+  String get coords_openInMapsApp => 'Odpri v aplikaciji za zemljevide';
 }

@@ -13504,4 +13504,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get channels_regionSaveFailed => 'チャンネルのリージョンを保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get coords_showOnMap => '地図に表示';
+
+  @override
+  String get coords_openInMapsApp => '地図アプリで開く';
 }

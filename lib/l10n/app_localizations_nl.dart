@@ -14067,4 +14067,10 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get channels_regionSaveFailed =>
       'De regio van het kanaal kon niet worden opgeslagen. Probeer het opnieuw.';
+
+  @override
+  String get coords_showOnMap => 'Op kaart tonen';
+
+  @override
+  String get coords_openInMapsApp => 'Openen in kaarten-app';
 }

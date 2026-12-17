@@ -13264,4 +13264,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get channels_regionSaveFailed => '无法保存频道区域。请重试。';
+
+  @override
+  String get coords_showOnMap => '在地图上显示';
+
+  @override
+  String get coords_openInMapsApp => '在地图应用中打开';
 }

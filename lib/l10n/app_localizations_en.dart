@@ -13968,4 +13968,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get channels_regionSaveFailed =>
       'Couldn\'t save the channel\'s region. Try again.';
+
+  @override
+  String get coords_showOnMap => 'Show on map';
+
+  @override
+  String get coords_openInMapsApp => 'Open in maps app';
 }

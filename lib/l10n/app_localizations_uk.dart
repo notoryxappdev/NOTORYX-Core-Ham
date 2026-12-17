@@ -14157,4 +14157,10 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get channels_regionSaveFailed =>
       'Не вдалося зберегти регіон каналу. Спробуйте ще раз.';
+
+  @override
+  String get coords_showOnMap => 'Показати на мапі';
+
+  @override
+  String get coords_openInMapsApp => 'Відкрити в застосунку мап';
 }

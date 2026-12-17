@@ -14015,4 +14015,10 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get channels_regionSaveFailed =>
       'Kanalens region kunde inte sparas. Försök igen.';
+
+  @override
+  String get coords_showOnMap => 'Visa på kartan';
+
+  @override
+  String get coords_openInMapsApp => 'Öppna i kartappen';
 }

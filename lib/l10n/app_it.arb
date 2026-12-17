@@ -5113,5 +5113,7 @@
   "channels_scopeWholeMesh": "Tutta la mesh",
   "channels_scopeExplainer": "Solo i ripetitori impostati sulla regione del canale inoltrano i suoi messaggi. Con Tutta la mesh lo fa ogni ripetitore che li sente.",
   "channels_noRegionsYet": "Ancora nessuna regione. Aggiungine una nelle impostazioni delle regioni, poi sceglila qui.",
-  "channels_regionSaveFailed": "Impossibile salvare la regione del canale. Riprova."
+  "channels_regionSaveFailed": "Impossibile salvare la regione del canale. Riprova.",
+  "coords_showOnMap": "Mostra sulla mappa",
+  "coords_openInMapsApp": "Apri nell'app mappe"
 }

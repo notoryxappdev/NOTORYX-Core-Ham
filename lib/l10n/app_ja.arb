@@ -5113,5 +5113,7 @@
   "channels_scopeWholeMesh": "メッシュ全体",
   "channels_scopeExplainer": "チャンネルのメッセージは、そのリージョンに設定されたリピーターだけが中継します。「メッシュ全体」では、受信したすべてのリピーターが中継します。",
   "channels_noRegionsYet": "まだリージョンがありません。リージョン設定で追加してから、ここで選んでください。",
-  "channels_regionSaveFailed": "チャンネルのリージョンを保存できませんでした。もう一度お試しください。"
+  "channels_regionSaveFailed": "チャンネルのリージョンを保存できませんでした。もう一度お試しください。",
+  "coords_showOnMap": "地図に表示",
+  "coords_openInMapsApp": "地図アプリで開く"
 }

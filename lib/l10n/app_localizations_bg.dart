@@ -14100,4 +14100,10 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get channels_regionSaveFailed =>
       'Регионът на канала не можа да се запази. Опитайте отново.';
+
+  @override
+  String get coords_showOnMap => 'Покажи на картата';
+
+  @override
+  String get coords_openInMapsApp => 'Отвори в приложение за карти';
 }

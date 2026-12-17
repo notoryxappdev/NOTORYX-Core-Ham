@@ -5017,5 +5017,7 @@
   "channels_scopeWholeMesh": "Cała sieć",
   "channels_scopeExplainer": "Tylko przekaźniki ustawione na region kanału przekazują jego wiadomości. Przy opcji Cała sieć robi to każdy przekaźnik, który je usłyszy.",
   "channels_noRegionsYet": "Brak regionów. Dodaj region w ustawieniach regionów, a potem wybierz go tutaj.",
-  "channels_regionSaveFailed": "Nie udało się zapisać regionu kanału. Spróbuj ponownie."
+  "channels_regionSaveFailed": "Nie udało się zapisać regionu kanału. Spróbuj ponownie.",
+  "coords_showOnMap": "Pokaż na mapie",
+  "coords_openInMapsApp": "Otwórz w aplikacji map"
 }

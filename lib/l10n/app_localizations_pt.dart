@@ -14093,4 +14093,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get channels_regionSaveFailed =>
       'Não foi possível guardar a região do canal. Tente novamente.';
+
+  @override
+  String get coords_showOnMap => 'Mostrar no mapa';
+
+  @override
+  String get coords_openInMapsApp => 'Abrir no app de mapas';
 }

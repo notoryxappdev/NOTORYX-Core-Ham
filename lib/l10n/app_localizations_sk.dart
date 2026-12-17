@@ -14082,4 +14082,10 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get channels_regionSaveFailed =>
       'Región kanála sa nepodarilo uložiť. Skúste to znova.';
+
+  @override
+  String get coords_showOnMap => 'Zobraziť na mape';
+
+  @override
+  String get coords_openInMapsApp => 'Otvoriť v aplikácii máp';
 }

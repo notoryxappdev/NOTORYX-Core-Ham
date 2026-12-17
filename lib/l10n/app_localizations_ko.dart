@@ -13517,4 +13517,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get channels_regionSaveFailed => '채널 지역을 저장하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get coords_showOnMap => '지도에 표시';
+
+  @override
+  String get coords_openInMapsApp => '지도 앱에서 열기';
 }
