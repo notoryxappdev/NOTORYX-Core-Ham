@@ -1322,7 +1322,7 @@ class MeshCoreConnector extends ChangeNotifier {
         if (message.isFiltered) result.add((channel, message));
       }
     }
-    result.sort((a, b) => b.$2.timestamp.compareTo(a.$2.timestamp));
+    result.sort((a, b) => b.$2.shownAt.compareTo(a.$2.shownAt));
     return result.length > limit ? result.sublist(0, limit) : result;
   }
 
@@ -1735,6 +1735,14 @@ class MeshCoreConnector extends ChangeNotifier {
         await _channelMessageStore.saveChannelMessages(channelIndex, kept);
         allMessages = kept;
       }
+    }
+    final repaired = ChannelMessage.repairFutureClocks(
+      allMessages,
+      DateTime.now(),
+    );
+    if (!identical(repaired, allMessages)) {
+      await _channelMessageStore.saveChannelMessages(channelIndex, repaired);
+      allMessages = repaired;
     }
     if (allMessages.isNotEmpty) {
       // Keep only the most recent N messages in memory to bound memory usage
@@ -7029,6 +7037,12 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
+  /// A sender's clock can run ahead; never record a time later than now.
+  DateTime _notInFuture(DateTime time) {
+    final now = DateTime.now();
+    return time.isAfter(now) ? now : time;
+  }
+
   void _updateContactLastMessageAtByName(
     String senderName,
     DateTime timestamp, {
@@ -7704,7 +7718,7 @@ class MeshCoreConnector extends ChangeNotifier {
       final message = parsed.copyWith(packetHash: contentHash);
       _updateContactLastMessageAtByName(
         message.senderName,
-        message.timestamp,
+        _notInFuture(message.timestamp),
         pathBytes: message.pathBytes,
         pathHashWidth: message.pathHashWidth,
       );
@@ -8089,7 +8103,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
           _updateContactLastMessageAtByName(
             parsed.senderName,
-            message.timestamp,
+            _notInFuture(message.timestamp),
             pathBytes: message.pathBytes,
             pathHashWidth: message.pathHashWidth,
           );
@@ -9015,7 +9029,21 @@ class MeshCoreConnector extends ChangeNotifier {
         _pendingChannelSentQueue.remove(existing.messageId);
       }
     } else {
-      final filtered = _applyMessageFilter(channelIndex, processedMessage);
+      // A sender with a wrong clock would land hours away from where it
+      // was heard, so show it at the time this phone received it.
+      final corrected = processedMessage.isOutgoing
+          ? null
+          : ChannelMessage.clockCorrection(
+              sent: processedMessage.timestamp,
+              now: DateTime.now(),
+              newestShown: messages.isEmpty ? null : messages.last.shownAt,
+            );
+      final filtered = _applyMessageFilter(
+        channelIndex,
+        corrected == null
+            ? processedMessage
+            : processedMessage.copyWith(correctedAt: corrected),
+      );
       messages.add(filtered);
       _recordCleanChannelMessage(channelIndex, filtered);
     }

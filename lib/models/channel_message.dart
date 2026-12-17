@@ -84,6 +84,71 @@ class ChannelMessage {
   /// Whether the message filter hid this message.
   bool get isFiltered => filterReason != null;
 
+  /// When this phone received the message, set only when the sender's clock
+  /// was clearly wrong. [timestamp] stays the sender's own time, which
+  /// reactions and repeat matching depend on.
+  final DateTime? correctedAt;
+
+  /// The time to show and order this message by.
+  DateTime get shownAt => correctedAt ?? timestamp;
+
+  /// A sender's clock this far ahead of the phone is treated as wrong.
+  static const clockAheadLimit = Duration(minutes: 2);
+
+  /// A new message this much older than the newest one already shown is
+  /// treated as coming from a slow clock. Messages the radio held while the
+  /// app was away arrive oldest first, so they stay under this limit.
+  static const clockBehindLimit = Duration(minutes: 15);
+
+  /// The time to use in place of [sent] when the sender's clock is clearly
+  /// wrong, or null when [sent] can be trusted. It sits just after the newest
+  /// message already shown when that one is recent, so the next message, whose
+  /// own time is a few seconds old, still lands below it.
+  static DateTime? clockCorrection({
+    required DateTime sent,
+    required DateTime now,
+    DateTime? newestShown,
+  }) {
+    final ahead = sent.isAfter(now.add(clockAheadLimit));
+    final behind =
+        newestShown != null &&
+        sent.isBefore(newestShown.subtract(clockBehindLimit));
+    if (!ahead && !behind) return null;
+    if (newestShown != null &&
+        !newestShown.isAfter(now) &&
+        now.difference(newestShown) < clockBehindLimit) {
+      return newestShown.add(const Duration(milliseconds: 1));
+    }
+    return now;
+  }
+
+  /// Fixes messages saved before the correction existed: one stamped in the
+  /// future is shown at the time of the message saved just before it, since
+  /// messages are saved in the order they arrived.
+  static List<ChannelMessage> repairFutureClocks(
+    List<ChannelMessage> saved,
+    DateTime now,
+  ) {
+    final limit = now.add(clockAheadLimit);
+    if (!saved.any(
+      (m) => m.correctedAt == null && m.timestamp.isAfter(limit),
+    )) {
+      return saved;
+    }
+    final repaired = <ChannelMessage>[];
+    for (final message in saved) {
+      if (message.correctedAt == null && message.timestamp.isAfter(limit)) {
+        final previous = repaired.isEmpty ? now : repaired.last.shownAt;
+        repaired.add(
+          message.copyWith(correctedAt: previous.isAfter(now) ? now : previous),
+        );
+      } else {
+        repaired.add(message);
+      }
+    }
+    return repaired;
+  }
+
   ChannelMessage({
     this.senderKey,
     required this.senderName,
@@ -115,6 +180,7 @@ class ChannelMessage {
     this.region,
     this.filterReason,
     this.filterDetail,
+    this.correctedAt,
   }) : messageId =
            messageId ??
            '${timestamp.millisecondsSinceEpoch}_${senderName.hashCode}_${text.hashCode}',
@@ -153,6 +219,7 @@ class ChannelMessage {
     String? filterReason,
     String? filterDetail,
     bool clearFilter = false,
+    DateTime? correctedAt,
   }) {
     return ChannelMessage(
       senderKey: senderKey,
@@ -193,6 +260,7 @@ class ChannelMessage {
       region: region ?? this.region,
       filterReason: clearFilter ? null : (filterReason ?? this.filterReason),
       filterDetail: clearFilter ? null : (filterDetail ?? this.filterDetail),
+      correctedAt: correctedAt ?? this.correctedAt,
     );
   }
 
