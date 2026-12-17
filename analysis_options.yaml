@@ -16,6 +16,11 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+  errors:
+    # flutter_map 8.x deprecates Material-based attribution widgets and
+    # scrollWheelVelocity in favour of the new layer-based API; suppress
+    # these known hints until the migration is done (same as Core).
+    deprecated_member_use: ignore
 include: package:flutter_lints/flutter.yaml
 
 linter:
