@@ -133,10 +133,14 @@ class NodeLookPalette {
     Color(0xFFFB8C00), // orange
     Color(0xFFFDD835), // yellow
     Color(0xFF7CB342), // green
+    Color(0xFFC0CA33), // lime
     Color(0xFF00897B), // teal
+    Color(0xFF00ACC1), // cyan
     Color(0xFF29B6F6), // sky
     Color(0xFF1E88E5), // blue
+    Color(0xFF3949AB), // indigo
     Color(0xFF5E35B1), // violet
+    Color(0xFF8E24AA), // purple
     Color(0xFFD81B60), // pink
     Color(0xFF8D6E63), // brown
     Color(0xFF90A4AE), // grey
