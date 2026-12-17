@@ -5008,5 +5008,6 @@
   "pathTrace_nameHopHint": "Az app nem hallotta ennek az átjátszónak a hirdetését, ezért csak a rövid azonosítóját ismeri. Adj neki egy nevet, amit felismersz. A név ezen az eszközön marad, és csak akkor használja az app, ha az azonosító nem párosítható ismert csomóponttal.",
   "pathTrace_nameHopLabel": "Név",
   "pathTrace_nameHopClear": "Név törlése",
-  "pathTrace_tapToName": "Koppints az elnevezéshez"
+  "pathTrace_tapToName": "Koppints az elnevezéshez",
+  "bk_rolledBack": "A visszaállítás nem sikerült, ezért minden beállítás visszakerült az eredeti állapotába. Semmi sem változott."
 }

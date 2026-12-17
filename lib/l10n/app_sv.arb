@@ -4970,5 +4970,6 @@
   "pathTrace_nameHopHint": "Appen har inte hört den här repeaterns annons och känner bara till dess korta ID. Ge den ett namn du känner igen. Namnet stannar på den här enheten och används bara när ID:t inte kan matchas mot en känd nod.",
   "pathTrace_nameHopLabel": "Namn",
   "pathTrace_nameHopClear": "Ta bort namn",
-  "pathTrace_tapToName": "Tryck för att namnge"
+  "pathTrace_tapToName": "Tryck för att namnge",
+  "bk_rolledBack": "Återställningen misslyckades, så alla inställningar sattes tillbaka som de var. Inget ändrades."
 }

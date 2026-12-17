@@ -5104,5 +5104,6 @@
   "pathTrace_nameHopHint": "Questa app non ha sentito l'annuncio di questo ripetitore, quindi ne conosce solo l'ID breve. Dagli un nome che riconosci. Il nome resta su questo dispositivo e si usa solo quando l'ID non corrisponde a un nodo noto.",
   "pathTrace_nameHopLabel": "Nome",
   "pathTrace_nameHopClear": "Rimuovi nome",
-  "pathTrace_tapToName": "Tocca per dare un nome"
+  "pathTrace_tapToName": "Tocca per dare un nome",
+  "bk_rolledBack": "Il ripristino non è riuscito, quindi tutte le impostazioni sono tornate com'erano. Non è cambiato nulla."
 }

@@ -5104,5 +5104,6 @@
   "pathTrace_nameHopHint": "Cette appli n'a pas entendu l'annonce de ce répéteur et ne connaît que son ID court. Donnez-lui un nom que vous reconnaîtrez. Le nom reste sur cet appareil et ne sert que lorsque l'ID ne correspond à aucun nœud connu.",
   "pathTrace_nameHopLabel": "Nom",
   "pathTrace_nameHopClear": "Retirer le nom",
-  "pathTrace_tapToName": "Toucher pour nommer"
+  "pathTrace_tapToName": "Toucher pour nommer",
+  "bk_rolledBack": "La restauration a échoué, tous les réglages ont donc été remis comme avant. Rien n'a changé."
 }

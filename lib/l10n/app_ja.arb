@@ -5104,5 +5104,6 @@
   "pathTrace_nameHopHint": "このアプリはこのリピーターのアドバートを受信していないため、短いIDしか分かりません。分かりやすい名前を付けてください。名前はこの端末にのみ保存され、IDが既知のノードと一致しない場合にだけ使われます。",
   "pathTrace_nameHopLabel": "名前",
   "pathTrace_nameHopClear": "名前を削除",
-  "pathTrace_tapToName": "タップして名前を付ける"
+  "pathTrace_tapToName": "タップして名前を付ける",
+  "bk_rolledBack": "復元に失敗したため、すべての設定を元に戻しました。何も変更されていません。"
 }

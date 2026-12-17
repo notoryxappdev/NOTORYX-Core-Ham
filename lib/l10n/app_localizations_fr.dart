@@ -14126,4 +14126,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Toucher pour nommer';
+
+  @override
+  String get bk_rolledBack =>
+      'La restauration a échoué, tous les réglages ont donc été remis comme avant. Rien n\'a changé.';
 }

@@ -5104,5 +5104,6 @@
   "pathTrace_nameHopHint": "이 앱은 이 리피터의 광고를 듣지 못해 짧은 ID만 알고 있습니다. 알아볼 수 있는 이름을 지정하세요. 이름은 이 기기에만 저장되며 ID를 알려진 노드와 맞출 수 없을 때만 사용됩니다.",
   "pathTrace_nameHopLabel": "이름",
   "pathTrace_nameHopClear": "이름 삭제",
-  "pathTrace_tapToName": "탭하여 이름 지정"
+  "pathTrace_tapToName": "탭하여 이름 지정",
+  "bk_rolledBack": "복원에 실패하여 모든 설정을 원래대로 되돌렸습니다. 변경된 것은 없습니다."
 }

@@ -14034,4 +14034,8 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tik om een naam te geven';
+
+  @override
+  String get bk_rolledBack =>
+      'Herstellen is mislukt, dus alle instellingen zijn teruggezet zoals ze waren. Er is niets veranderd.';
 }

@@ -13982,4 +13982,8 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tryck för att namnge';
+
+  @override
+  String get bk_rolledBack =>
+      'Återställningen misslyckades, så alla inställningar sattes tillbaka som de var. Inget ändrades.';
 }

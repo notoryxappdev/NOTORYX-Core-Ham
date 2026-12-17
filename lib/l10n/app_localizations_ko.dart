@@ -13487,4 +13487,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => '탭하여 이름 지정';
+
+  @override
+  String get bk_rolledBack => '복원에 실패하여 모든 설정을 원래대로 되돌렸습니다. 변경된 것은 없습니다.';
 }

@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../l10n/l10n.dart';
 import '../services/coverage_capture_service.dart';
+import '../services/map_tile_cache_service.dart';
 import '../widgets/ui/mesh_states.dart';
 import '../helpers/snack_bar_builder.dart';
 
@@ -221,7 +222,7 @@ class CoverageSessionMap extends StatelessWidget {
         children: [
           TileLayer(
             urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-            userAgentPackageName: 'com.bastionmesh.ham',
+            userAgentPackageName: MapTileCacheService.userAgentPackageName,
           ),
           MarkerLayer(markers: markers),
           SimpleAttributionWidget(

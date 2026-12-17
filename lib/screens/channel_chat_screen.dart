@@ -1017,7 +1017,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                _formatTime(context, message.timestamp),
+                                _formatTime(context, message.shownAt),
                                 style: MeshTheme.mono(
                                   fontSize: 11.5 * textScale,
                                   color: metaColor,
@@ -3196,7 +3196,7 @@ class _ChannelChatRow {
 
   const _ChannelChatRow({this.message, this.image});
 
-  DateTime get timestamp => message?.timestamp ?? image!.firstSeen;
+  DateTime get timestamp => message?.shownAt ?? image!.firstSeen;
 
   /// Stable identity for the scroll-to-message [GlobalKey] map. The `aeic:`
   /// prefix keeps a stream id from ever colliding with a message id.

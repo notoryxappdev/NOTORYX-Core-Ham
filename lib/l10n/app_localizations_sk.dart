@@ -14049,4 +14049,8 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Ťuknutím pomenujete';
+
+  @override
+  String get bk_rolledBack =>
+      'Obnovenie zlyhalo, preto sa všetky nastavenia vrátili do pôvodného stavu. Nič sa nezmenilo.';
 }

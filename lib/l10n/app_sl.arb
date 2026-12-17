@@ -4970,5 +4970,6 @@
   "pathTrace_nameHopHint": "Aplikacija ni slišala oglasa tega repetitorja, zato pozna le njegov kratki ID. Dajte mu ime, ki ga boste prepoznali. Ime ostane na tej napravi in se uporabi le, ko ID-ja ni mogoče povezati z znanim vozliščem.",
   "pathTrace_nameHopLabel": "Ime",
   "pathTrace_nameHopClear": "Odstrani ime",
-  "pathTrace_tapToName": "Tapnite za poimenovanje"
+  "pathTrace_tapToName": "Tapnite za poimenovanje",
+  "bk_rolledBack": "Obnovitev ni uspela, zato so bile vse nastavitve vrnjene, kot so bile. Nič se ni spremenilo."
 }

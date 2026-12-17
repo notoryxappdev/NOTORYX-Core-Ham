@@ -63,6 +63,7 @@ import '../services/app_settings_service.dart';
 import '../services/background_service.dart';
 import '../services/timeout_prediction_service.dart';
 import '../services/translation_service.dart';
+import '../services/notification_deduper.dart';
 import '../services/notification_service.dart';
 import 'meshcore_connector_usb.dart';
 import 'demo_companion.dart';
@@ -388,12 +389,6 @@ class MeshCoreConnector extends ChangeNotifier {
   int _appliedFilterRulesRevision = 0;
   void Function(ImageChunkOutcome outcome)? _onImageChunk;
   void Function(int senderPrefix)? _onImageSenderPrefix;
-  // Intentionally global (not per-contact): tracks overall network activity.
-  // Frequent RX from any source indicates a busy network with more collisions.
-  DateTime _lastRxTime = DateTime.now();
-  // Snapshot of _lastRxTime taken before the ACK frame updates it, so that
-  // onDeliveryObserved records the pre-ACK elapsed time (matching prediction).
-  DateTime _lastRxBeforeFrame = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _lastRadioRxTime = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _lastContactMsgRxTime = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _lastChannelMsgRxTime = DateTime.fromMillisecondsSinceEpoch(0);
@@ -460,6 +455,19 @@ class MeshCoreConnector extends ChangeNotifier {
   bool _isProcessingDeferredQueuedContactMessages = false;
   bool _queuedMessageSyncInFlight = false;
   final List<Uint8List> _deferredQueuedContactMessageFrames = [];
+
+  /// Contact messages whose sender wasn't in our list yet. The radio has
+  /// already handed them over, so they are held and replayed after the next
+  /// contact sync instead of being dropped.
+  final List<Uint8List> _unresolvedContactMessageFrames = [];
+
+  /// The most messages from not-yet-loaded senders kept at once.
+  static const int maxUnresolvedContactMessages = 200;
+
+  /// How many messages are waiting for their sender to load.
+  @visibleForTesting
+  int get heldUnresolvedContactMessageCount =>
+      _unresolvedContactMessageFrames.length;
   bool _pendingQueueSync = false;
   Timer? _queueSyncTimeout;
   int _queueSyncRetries = 0;
@@ -582,6 +590,10 @@ class MeshCoreConnector extends ChangeNotifier {
   bool get isAutoReconnectScheduled =>
       _shouldAutoReconnect && (_reconnectTimer?.isActive ?? false);
 
+  /// The link dropped and the app is getting it back by itself (waiting to
+  /// retry or retrying). Chats stay open meanwhile.
+  bool get isRecoveringLink => !isConnected && _shouldAutoReconnect;
+
   /// Whether the Bluetooth adapter is known to be off (or turning off).
   /// False while the adapter state is unknown, e.g. on web or before the
   /// first platform report.
@@ -612,6 +624,31 @@ class MeshCoreConnector extends ChangeNotifier {
   SavedRadio? get savedRadio {
     final prefs = _prefsOrNull;
     return prefs == null ? null : SavedRadio.load(prefs);
+  }
+
+  static const _autoConnectPausedKey = 'auto_connect_paused';
+
+  /// Whether the user disconnected this radio themselves. Automatic connects
+  /// (at launch, "Connect to my radio automatically") wait until the user
+  /// connects again, so another app can keep the radio meanwhile.
+  bool get autoConnectPaused =>
+      _prefsOrNull?.getBool(_autoConnectPausedKey) ?? false;
+
+  void _setAutoConnectPaused(bool paused) {
+    final prefs = _prefsOrNull;
+    if (prefs == null || autoConnectPaused == paused) return;
+    unawaited(
+      paused
+          ? prefs.setBool(_autoConnectPausedKey, true)
+          : prefs.remove(_autoConnectPausedKey),
+    );
+  }
+
+  /// Disconnect from a Disconnect button: also pauses automatic connects
+  /// until the user connects again.
+  Future<void> disconnectByUser() {
+    _setAutoConnectPaused(true);
+    return disconnect();
   }
 
   /// Replaces the platform BLE link steps (connect, MTU, discovery, notify)
@@ -974,6 +1011,10 @@ class MeshCoreConnector extends ChangeNotifier {
     unawaited(updateKnownDiscovered());
     notifyListeners();
     if (!stalled) unawaited(_persistContacts());
+    // Messages whose sender we hadn't loaded can be matched now. After a
+    // stalled sync the sender may still be missing, so they wait for the
+    // next one instead of being dropped.
+    if (!stalled) unawaited(_replayUnresolvedContactMessages());
     if (PlatformInfo.isWeb &&
         _activeTransport == MeshCoreTransportType.bluetooth &&
         _isSyncingChannels &&
@@ -1281,7 +1322,7 @@ class MeshCoreConnector extends ChangeNotifier {
         if (message.isFiltered) result.add((channel, message));
       }
     }
-    result.sort((a, b) => b.$2.timestamp.compareTo(a.$2.timestamp));
+    result.sort((a, b) => b.$2.shownAt.compareTo(a.$2.shownAt));
     return result.length > limit ? result.sublist(0, limit) : result;
   }
 
@@ -1695,6 +1736,14 @@ class MeshCoreConnector extends ChangeNotifier {
         allMessages = kept;
       }
     }
+    final repaired = ChannelMessage.repairFutureClocks(
+      allMessages,
+      DateTime.now(),
+    );
+    if (!identical(repaired, allMessages)) {
+      await _channelMessageStore.saveChannelMessages(channelIndex, repaired);
+      allMessages = repaired;
+    }
     if (allMessages.isNotEmpty) {
       // Keep only the most recent N messages in memory to bound memory usage
       final windowedMessages = allMessages.length > _messageWindowSize
@@ -1816,15 +1865,11 @@ class MeshCoreConnector extends ChangeNotifier {
                   recentSelections: recentSelections,
                 ),
         onDeliveryObserved: (contactKey, pathLength, messageBytes, tripTimeMs) {
-          final secSinceRx = DateTime.now()
-              .difference(_lastRxBeforeFrame)
-              .inSeconds;
           _timeoutPredictionService?.recordObservation(
             contactKey: contactKey,
             pathLength: pathLength,
             messageBytes: messageBytes,
             tripTimeMs: tripTimeMs,
-            secondsSinceLastRx: secSinceRx,
           );
         },
       ),
@@ -2500,6 +2545,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _nextCause =
         _connectCauseOverride ??
         (automaticReconnect ? ConnectionCause.reconnect : ConnectionCause.user);
+    if (_nextCause == ConnectionCause.user) _setAutoConnectPaused(false);
     _setState(MeshCoreConnectionState.connecting);
 
     try {
@@ -2626,6 +2672,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _nextCause =
         _connectCauseOverride ??
         (automaticReconnect ? ConnectionCause.reconnect : ConnectionCause.user);
+    if (_nextCause == ConnectionCause.user) _setAutoConnectPaused(false);
     _setState(MeshCoreConnectionState.connecting);
 
     try {
@@ -2803,6 +2850,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _nextCause =
         _connectCauseOverride ??
         (automaticReconnect ? ConnectionCause.reconnect : ConnectionCause.user);
+    if (_nextCause == ConnectionCause.user) _setAutoConnectPaused(false);
     _setState(MeshCoreConnectionState.connecting);
     _device = device;
     _deviceId = targetId;
@@ -5935,8 +5983,6 @@ class MeshCoreConnector extends ChangeNotifier {
 
   void _handleFrame(List<int> data) {
     if (data.isEmpty) return;
-    _lastRxBeforeFrame = _lastRxTime;
-    _lastRxTime = DateTime.now();
 
     final frame = Uint8List.fromList(data);
     _receivedFramesController.add(frame);
@@ -6654,12 +6700,10 @@ class MeshCoreConnector extends ChangeNotifier {
     final physicsMax = _physicsMaxTimeout(pathLength, airtime);
 
     // Try ML-based prediction
-    final secSinceRx = DateTime.now().difference(_lastRxTime).inSeconds;
     final mlTimeout = _timeoutPredictionService?.predictTimeout(
       contactKey: contactKey,
       pathLength: pathLength,
       messageBytes: messageBytes,
-      secondsSinceLastRx: secSinceRx,
     );
     if (mlTimeout != null) {
       // Use device est_timeout as a baseline floor when available —
@@ -6993,6 +7037,12 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
+  /// A sender's clock can run ahead; never record a time later than now.
+  DateTime _notInFuture(DateTime time) {
+    final now = DateTime.now();
+    return time.isAfter(now) ? now : time;
+  }
+
   void _updateContactLastMessageAtByName(
     String senderName,
     DateTime timestamp, {
@@ -7058,7 +7108,14 @@ class MeshCoreConnector extends ChangeNotifier {
     return false;
   }
 
-  Future<void> _handleIncomingMessage(Uint8List frame) async {
+  /// Handles a contact message frame. [isReplay] is true when the frame was
+  /// held back because its sender wasn't loaded yet and is now being tried
+  /// again after a contact sync; such a frame doesn't advance the radio's
+  /// message queue and isn't held back a second time.
+  Future<void> _handleIncomingMessage(
+    Uint8List frame, {
+    bool isReplay = false,
+  }) async {
     if (_selfPublicKey == null) return;
     final fromBacklog =
         _pendingInitialQueuedMessageSync ||
@@ -7068,20 +7125,32 @@ class MeshCoreConnector extends ChangeNotifier {
 
     // If we're syncing the queued messages, advance the queue immediately
     // before any potentially long async work (like translation/notifications).
-    if (_isSyncingQueuedMessages) {
+    if (_isSyncingQueuedMessages && !isReplay) {
       _handleQueuedMessageReceived();
     }
 
     var message = _parseContactMessage(frame);
 
-    // If message parsing failed due to unknown contact, refresh contacts and retry
-    if (message == null && !_isLoadingContacts) {
+    // The radio only passes on messages from contacts it knows, so a sender
+    // we can't match is one our list hasn't caught up with yet (a new
+    // contact, or a sync still running). The radio has already handed the
+    // message over, so it must not be dropped: refresh contacts, and if the
+    // sender still isn't known, hold the frame until the sync finishes.
+    if (message == null) {
       final senderPrefix = _extractSenderPrefix(frame);
-      if (senderPrefix != null) {
-        final hasContact = _contacts.any(
-          (c) => _matchesPrefix(c.publicKey, senderPrefix),
-        );
-        if (!hasContact) {
+      final unknownSender =
+          senderPrefix != null &&
+          !_contacts.any((c) => _matchesPrefix(c.publicKey, senderPrefix));
+      if (unknownSender) {
+        if (isReplay) {
+          appLogger.warn(
+            'Dropping a held message: its sender is still unknown after a '
+            'contact sync',
+            tag: 'Connector',
+          );
+          return;
+        }
+        if (!_isLoadingContacts) {
           debugPrint(
             'Received message from unknown contact, refreshing contacts...',
           );
@@ -7091,6 +7160,10 @@ class MeshCoreConnector extends ChangeNotifier {
           if (message != null) {
             debugPrint('Successfully parsed message after contact refresh');
           }
+        }
+        if (message == null) {
+          _holdUnresolvedContactMessage(frame);
+          return;
         }
       }
     }
@@ -7171,6 +7244,12 @@ class MeshCoreConnector extends ChangeNotifier {
                     c != null && isContactUrlImagesEnabled(c.publicKeyHex),
                 contactId: msg.senderKeyHex,
                 badgeCount: getTotalUnreadCount(),
+                dedupeKey: NotificationDeduper.directKey(
+                  radio: '',
+                  senderKeyHex: msg.senderKeyHex,
+                  sentAt: msg.timestamp,
+                  text: msg.text,
+                ),
               );
             } else if (c?.type == advTypeRoom) {
               final resolvedText =
@@ -7187,6 +7266,12 @@ class MeshCoreConnector extends ChangeNotifier {
                     c != null && isContactUrlImagesEnabled(c.publicKeyHex),
                 contactId: msg.senderKeyHex,
                 badgeCount: getTotalUnreadCount(),
+                dedupeKey: NotificationDeduper.directKey(
+                  radio: '',
+                  senderKeyHex: msg.senderKeyHex,
+                  sentAt: msg.timestamp,
+                  text: msg.text,
+                ),
               );
             }
           }());
@@ -7357,6 +7442,45 @@ class MeshCoreConnector extends ChangeNotifier {
     if (frame.length < prefixOffset + prefixLen) return null;
 
     return frame.sublist(prefixOffset, prefixOffset + prefixLen);
+  }
+
+  /// Keeps a contact message whose sender isn't loaded yet, to be replayed
+  /// by [_replayUnresolvedContactMessages] after the next contact sync.
+  /// Refused remote commands are not kept: the parser already recorded them,
+  /// and a replay would record them twice.
+  void _holdUnresolvedContactMessage(Uint8List frame) {
+    final code = frame[0];
+    final txtTypeOffset = (code == respCodeContactMsgRecvV3 ? 4 : 1) + 6 + 1;
+    if (frame.length > txtTypeOffset) {
+      final txtType = frame[txtTypeOffset];
+      if (txtType == txtTypeCliCommand || txtType >> 2 == txtTypeCliCommand) {
+        return;
+      }
+    }
+    if (_unresolvedContactMessageFrames.length >=
+        MeshCoreConnector.maxUnresolvedContactMessages) {
+      _unresolvedContactMessageFrames.removeAt(0);
+      appLogger.warn(
+        'Too many messages from unknown senders held; dropped the oldest',
+        tag: 'Connector',
+      );
+    }
+    _unresolvedContactMessageFrames.add(Uint8List.fromList(frame));
+    appLogger.info(
+      'Holding a message from a sender not loaded yet '
+      '(${_unresolvedContactMessageFrames.length} held)',
+      tag: 'Connector',
+    );
+  }
+
+  /// Replays held messages, in arrival order, now that contacts have synced.
+  Future<void> _replayUnresolvedContactMessages() async {
+    if (_unresolvedContactMessageFrames.isEmpty) return;
+    final frames = List<Uint8List>.of(_unresolvedContactMessageFrames);
+    _unresolvedContactMessageFrames.clear();
+    for (final frame in frames) {
+      await _handleIncomingMessage(frame, isReplay: true);
+    }
   }
 
   void _ensureContactSmazSettingLoaded(String contactKeyHex) {
@@ -7550,6 +7674,13 @@ class MeshCoreConnector extends ChangeNotifier {
         urlImagesEnabled: isChannelUrlImagesEnabled(channelIndex),
         channelIndex: message.channelIndex,
         badgeCount: getTotalUnreadCount(),
+        dedupeKey: NotificationDeduper.channelKey(
+          radio: '',
+          channelIndex: channelIndex,
+          senderName: message.senderName,
+          sentAt: message.timestamp,
+          text: message.text,
+        ),
       );
     }());
   }
@@ -7587,7 +7718,7 @@ class MeshCoreConnector extends ChangeNotifier {
       final message = parsed.copyWith(packetHash: contentHash);
       _updateContactLastMessageAtByName(
         message.senderName,
-        message.timestamp,
+        _notInFuture(message.timestamp),
         pathBytes: message.pathBytes,
         pathHashWidth: message.pathHashWidth,
       );
@@ -7972,7 +8103,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
           _updateContactLastMessageAtByName(
             parsed.senderName,
-            message.timestamp,
+            _notInFuture(message.timestamp),
             pathBytes: message.pathBytes,
             pathHashWidth: message.pathHashWidth,
           );
@@ -8898,7 +9029,21 @@ class MeshCoreConnector extends ChangeNotifier {
         _pendingChannelSentQueue.remove(existing.messageId);
       }
     } else {
-      final filtered = _applyMessageFilter(channelIndex, processedMessage);
+      // A sender with a wrong clock would land hours away from where it
+      // was heard, so show it at the time this phone received it.
+      final corrected = processedMessage.isOutgoing
+          ? null
+          : ChannelMessage.clockCorrection(
+              sent: processedMessage.timestamp,
+              now: DateTime.now(),
+              newestShown: messages.isEmpty ? null : messages.last.shownAt,
+            );
+      final filtered = _applyMessageFilter(
+        channelIndex,
+        corrected == null
+            ? processedMessage
+            : processedMessage.copyWith(correctedAt: corrected),
+      );
       messages.add(filtered);
       _recordCleanChannelMessage(channelIndex, filtered);
     }
@@ -9310,86 +9455,6 @@ class MeshCoreConnector extends ChangeNotifier {
       appLogger.warn('Malformed RX frame: $e', tag: 'Connector');
       return;
     }
-  }
-
-  void importContact(Uint8List frame) {
-    final packet = BufferReader(frame);
-    int payloadType = 0;
-    Uint8List pathBytes = Uint8List(0);
-    int pathHashWidth = 1;
-    try {
-      packet.skipBytes(1); // Skip frame type byte
-      packet.skipBytes(1); // Skip SNR byte
-      packet.skipBytes(1); // Skip RSSI byte
-      final header = packet.readByte();
-      final routeType = header & 0x03;
-      payloadType = (header >> 2) & 0x0F;
-      if (routeType == _routeTransportFlood ||
-          routeType == _routeTransportDirect) {
-        packet.skipBytes(4); // Skip transport-specific bytes
-      }
-      //final payloadVer = (header >> 6) & 0x03;
-      final pathLenRaw = packet.readByte();
-      final pathByteLen = _decodePathByteLen(pathLenRaw);
-      pathHashWidth = _decodePathHashWidth(pathLenRaw);
-      pathBytes = packet.readBytes(pathByteLen);
-    } catch (e) {
-      appLogger.warn('Malformed RX frame: $e', tag: 'Connector');
-      return;
-    }
-    double? latitude;
-    double? longitude;
-    String name = '';
-    Uint8List publicKey = Uint8List(0);
-    int type = 0;
-    int timestamp = 0;
-    bool hasLocation = false;
-    bool hasName = false;
-    if (payloadType != payloadTypeADVERT) {
-      appLogger.warn('Unexpected payload type: $payloadType', tag: 'Connector');
-      return;
-    }
-    try {
-      publicKey = packet.readBytes(32);
-      timestamp = packet.readInt32LE();
-      //TODO add signature verification
-      packet.skipBytes(64); // Skip signature for now
-      final flags = packet.readByte();
-      type = flags & 0x0F;
-      hasLocation = (flags & 0x10) != 0;
-      // For future use:
-      //final hasFeature1 = (flags & 0x20) != 0;
-      //final hasFeature2 = (flags & 0x40) != 0;
-      hasName = (flags & 0x80) != 0;
-      if (hasLocation && packet.remaining >= 8) {
-        latitude = packet.readInt32LE() / 1e6;
-        longitude = packet.readInt32LE() / 1e6;
-      }
-      if (hasName && packet.remaining > 0) {
-        name = packet.readCString();
-      }
-    } catch (e) {
-      appLogger.warn('Malformed advert frame: $e', tag: 'Connector');
-      return;
-    }
-
-    importDiscoveredContact(
-      Contact(
-        rawPacket: frame,
-        publicKey: publicKey,
-        name: name,
-        type: type,
-        pathLength: pathBytes.isEmpty
-            ? -1
-            : (pathBytes.length ~/ pathHashWidth),
-        // Store hop order reversed for easier outgoing messages; keep bytes
-        // inside each multi-byte hop in their original order.
-        path: _reversePathByHop(pathBytes, pathHashWidth),
-        latitude: latitude,
-        longitude: longitude,
-        lastSeen: DateTime.fromMillisecondsSinceEpoch(timestamp * 1000),
-      ),
-    );
   }
 
   bool hasValidLocation(double? latitude, double? longitude) {

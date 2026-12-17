@@ -4970,5 +4970,6 @@
   "pathTrace_nameHopHint": "Aplikácia nepočula ohlásenie tohto opakovača, takže pozná len jeho krátke ID. Dajte mu meno, ktoré spoznáte. Meno zostáva na tomto zariadení a použije sa, len keď sa ID nedá priradiť k známemu uzlu.",
   "pathTrace_nameHopLabel": "Meno",
   "pathTrace_nameHopClear": "Odstrániť meno",
-  "pathTrace_tapToName": "Ťuknutím pomenujete"
+  "pathTrace_tapToName": "Ťuknutím pomenujete",
+  "bk_rolledBack": "Obnovenie zlyhalo, preto sa všetky nastavenia vrátili do pôvodného stavu. Nič sa nezmenilo."
 }

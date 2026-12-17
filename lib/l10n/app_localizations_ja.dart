@@ -13473,4 +13473,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'タップして名前を付ける';
+
+  @override
+  String get bk_rolledBack => '復元に失敗したため、すべての設定を元に戻しました。何も変更されていません。';
 }

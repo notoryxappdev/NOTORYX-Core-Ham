@@ -5104,5 +5104,6 @@
   "pathTrace_nameHopHint": "Diese App hat die Ankündigung dieses Repeaters nicht gehört und kennt nur seine kurze ID. Gib ihm einen Namen, den du wiedererkennst. Der Name bleibt auf diesem Gerät und wird nur verwendet, wenn die ID keinem bekannten Knoten zugeordnet werden kann.",
   "pathTrace_nameHopLabel": "Name",
   "pathTrace_nameHopClear": "Name entfernen",
-  "pathTrace_tapToName": "Zum Benennen tippen"
+  "pathTrace_tapToName": "Zum Benennen tippen",
+  "bk_rolledBack": "Wiederherstellen ist fehlgeschlagen, daher wurden alle Einstellungen zurückgesetzt. Nichts wurde geändert."
 }

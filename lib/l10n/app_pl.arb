@@ -5008,5 +5008,6 @@
   "pathTrace_nameHopHint": "Ta aplikacja nie usłyszała ogłoszenia tego przemiennika, więc zna tylko jego krótki identyfikator. Nadaj mu nazwę, którą rozpoznasz. Nazwa zostaje na tym urządzeniu i jest używana tylko wtedy, gdy identyfikatora nie da się dopasować do znanego węzła.",
   "pathTrace_nameHopLabel": "Nazwa",
   "pathTrace_nameHopClear": "Usuń nazwę",
-  "pathTrace_tapToName": "Dotknij, aby nazwać"
+  "pathTrace_tapToName": "Dotknij, aby nazwać",
+  "bk_rolledBack": "Przywracanie nie powiodło się, więc wszystkie ustawienia wróciły do poprzedniego stanu. Nic się nie zmieniło."
 }

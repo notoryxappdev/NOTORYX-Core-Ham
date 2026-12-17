@@ -14120,4 +14120,8 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Dotknij, aby nazwać';
+
+  @override
+  String get bk_rolledBack =>
+      'Przywracanie nie powiodło się, więc wszystkie ustawienia wróciły do poprzedniego stanu. Nic się nie zmieniło.';
 }

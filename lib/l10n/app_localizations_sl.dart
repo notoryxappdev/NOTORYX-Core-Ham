@@ -14080,4 +14080,8 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get pathTrace_tapToName => 'Tapnite za poimenovanje';
+
+  @override
+  String get bk_rolledBack =>
+      'Obnovitev ni uspela, zato so bile vse nastavitve vrnjene, kot so bile. Nič se ni spremenilo.';
 }
