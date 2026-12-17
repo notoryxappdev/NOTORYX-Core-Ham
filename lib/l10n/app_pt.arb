@@ -4971,5 +4971,7 @@
   "pathTrace_nameHopLabel": "Nome",
   "pathTrace_nameHopClear": "Remover nome",
   "pathTrace_tapToName": "Toque para dar nome",
-  "bk_rolledBack": "A restauração falhou, por isso todas as definições voltaram ao que eram. Nada mudou."
+  "bk_rolledBack": "A restauração falhou, por isso todas as definições voltaram ao que eram. Nada mudou.",
+  "fieldOps_regionDamaged": "Foram removidos {count} ficheiros de mosaicos danificados (incompletos ou que não são imagens). Transfira a área novamente para os substituir.",
+  "fieldOps_regionMissingByZoom": "Em falta por nível de zoom: {list}"
 }

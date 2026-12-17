@@ -4971,5 +4971,7 @@
   "pathTrace_nameHopLabel": "Namn",
   "pathTrace_nameHopClear": "Ta bort namn",
   "pathTrace_tapToName": "Tryck för att namnge",
-  "bk_rolledBack": "Återställningen misslyckades, så alla inställningar sattes tillbaka som de var. Inget ändrades."
+  "bk_rolledBack": "Återställningen misslyckades, så alla inställningar sattes tillbaka som de var. Inget ändrades.",
+  "fieldOps_regionDamaged": "{count} skadade kartrutefiler togs bort (avbrutna eller inte bilder). Ladda ner området igen för att ersätta dem.",
+  "fieldOps_regionMissingByZoom": "Saknas per zoomnivå: {list}"
 }
