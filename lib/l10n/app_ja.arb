@@ -5105,5 +5105,7 @@
   "pathTrace_nameHopLabel": "名前",
   "pathTrace_nameHopClear": "名前を削除",
   "pathTrace_tapToName": "タップして名前を付ける",
-  "bk_rolledBack": "復元に失敗したため、すべての設定を元に戻しました。何も変更されていません。"
+  "bk_rolledBack": "復元に失敗したため、すべての設定を元に戻しました。何も変更されていません。",
+  "fieldOps_regionDamaged": "破損したタイルファイル{count}件を削除しました(途中で切れているか画像ではありません)。置き換えるにはエリアを再ダウンロードしてください。",
+  "fieldOps_regionMissingByZoom": "ズームレベル別の欠落: {list}"
 }

@@ -4971,5 +4971,7 @@
   "pathTrace_nameHopLabel": "Ime",
   "pathTrace_nameHopClear": "Odstrani ime",
   "pathTrace_tapToName": "Tapnite za poimenovanje",
-  "bk_rolledBack": "Obnovitev ni uspela, zato so bile vse nastavitve vrnjene, kot so bile. Nič se ni spremenilo."
+  "bk_rolledBack": "Obnovitev ni uspela, zato so bile vse nastavitve vrnjene, kot so bile. Nič se ni spremenilo.",
+  "fieldOps_regionDamaged": "Odstranjenih je bilo {count} poškodovanih datotek ploščic (nepopolne ali niso slike). Znova prenesite območje, da jih nadomestite.",
+  "fieldOps_regionMissingByZoom": "Manjkajoče po ravni povečave: {list}"
 }

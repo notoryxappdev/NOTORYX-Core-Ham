@@ -8737,5 +8737,9 @@
   "pathTrace_nameHopLabel": "Name",
   "pathTrace_nameHopClear": "Remove name",
   "pathTrace_tapToName": "Tap to name",
-  "bk_rolledBack": "Restore failed, so every setting was put back as it was. Nothing changed."
+  "bk_rolledBack": "Restore failed, so every setting was put back as it was. Nothing changed.",
+  "fieldOps_regionDamaged": "{count} damaged tile files were removed (cut short or not images). Download the area again to replace them.",
+  "@fieldOps_regionDamaged": {"placeholders": {"count": {"type": "int"}}},
+  "fieldOps_regionMissingByZoom": "Missing by zoom level: {list}",
+  "@fieldOps_regionMissingByZoom": {"placeholders": {"list": {"type": "String"}}}
 }

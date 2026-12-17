@@ -4976,5 +4976,7 @@
   "pathTrace_nameHopLabel": "名称",
   "pathTrace_nameHopClear": "移除名称",
   "pathTrace_tapToName": "点按以命名",
-  "bk_rolledBack": "恢复失败，所有设置已还原为原样。没有任何更改。"
+  "bk_rolledBack": "恢复失败，所有设置已还原为原样。没有任何更改。",
+  "fieldOps_regionDamaged": "已删除 {count} 个损坏的瓦片文件(不完整或不是图像)。请重新下载该区域以替换。",
+  "fieldOps_regionMissingByZoom": "按缩放级别缺失:{list}"
 }

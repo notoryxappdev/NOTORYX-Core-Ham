@@ -4971,5 +4971,7 @@
   "pathTrace_nameHopLabel": "Meno",
   "pathTrace_nameHopClear": "Odstrániť meno",
   "pathTrace_tapToName": "Ťuknutím pomenujete",
-  "bk_rolledBack": "Obnovenie zlyhalo, preto sa všetky nastavenia vrátili do pôvodného stavu. Nič sa nezmenilo."
+  "bk_rolledBack": "Obnovenie zlyhalo, preto sa všetky nastavenia vrátili do pôvodného stavu. Nič sa nezmenilo.",
+  "fieldOps_regionDamaged": "Odstránených {count} poškodených súborov dlaždíc (neúplné alebo nie sú obrázky). Stiahnite oblasť znova, aby ste ich nahradili.",
+  "fieldOps_regionMissingByZoom": "Chýbajúce podľa úrovne priblíženia: {list}"
 }
