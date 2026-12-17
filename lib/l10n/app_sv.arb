@@ -4973,5 +4973,13 @@
   "pathTrace_tapToName": "Tryck för att namnge",
   "bk_rolledBack": "Återställningen misslyckades, så alla inställningar sattes tillbaka som de var. Inget ändrades.",
   "mapTrust_favoritesOnly": "Endast favoriter",
-  "mapTrust_favoritesOnlyHint": "Dölj noder utan stjärna"
+  "mapTrust_favoritesOnlyHint": "Dölj noder utan stjärna",
+  "ml_title": "Karta som lista",
+  "ml_intro": "Allt på kartan i ord, närmast först. Avstånd är fågelvägen från din radio. En rutt är hur meddelanden färdas via radio, inte en stig i terrängen.",
+  "ml_nodes": "Noder",
+  "ml_waypoints": "Vägpunkter",
+  "ml_none": "Inga",
+  "ml_noOwnPosition": "Okänt avstånd: din radio har ingen position",
+  "ml_heard": "hörd {ago}",
+  "ml_distanceDir": "{distance} åt {dir, select, n{norr} ne{nordost} e{öster} se{sydost} s{söder} sw{sydväst} w{väster} nw{nordväst} other{}}"
 }

@@ -4973,5 +4973,13 @@
   "pathTrace_tapToName": "Tik om een naam te geven",
   "bk_rolledBack": "Herstellen is mislukt, dus alle instellingen zijn teruggezet zoals ze waren. Er is niets veranderd.",
   "mapTrust_favoritesOnly": "Alleen favorieten",
-  "mapTrust_favoritesOnlyHint": "Verberg nodes zonder ster"
+  "mapTrust_favoritesOnlyHint": "Verberg nodes zonder ster",
+  "ml_title": "Kaart als lijst",
+  "ml_intro": "Alles op de kaart in woorden, het dichtstbij eerst. Afstanden zijn hemelsbreed vanaf je radio. Een route is hoe berichten via de radio reizen, geen pad in het terrein.",
+  "ml_nodes": "Knooppunten",
+  "ml_waypoints": "Waypoints",
+  "ml_none": "Geen",
+  "ml_noOwnPosition": "Afstand onbekend: je radio heeft geen positie",
+  "ml_heard": "gehoord {ago}",
+  "ml_distanceDir": "{distance} naar het {dir, select, n{noord} ne{noordoost} e{oost} se{zuidoost} s{zuid} sw{zuidwest} w{west} nw{noordwest} other{}}"
 }

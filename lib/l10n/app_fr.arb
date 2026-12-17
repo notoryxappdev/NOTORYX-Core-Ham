@@ -5107,5 +5107,13 @@
   "pathTrace_tapToName": "Toucher pour nommer",
   "bk_rolledBack": "La restauration a échoué, tous les réglages ont donc été remis comme avant. Rien n'a changé.",
   "mapTrust_favoritesOnly": "Favoris uniquement",
-  "mapTrust_favoritesOnlyHint": "Masquer les nœuds sans étoile"
+  "mapTrust_favoritesOnlyHint": "Masquer les nœuds sans étoile",
+  "ml_title": "Carte sous forme de liste",
+  "ml_intro": "Tout ce qui est sur la carte en mots, le plus proche d'abord. Les distances sont à vol d'oiseau depuis votre radio. Une route est le trajet radio des messages, pas un chemin sur le terrain.",
+  "ml_nodes": "Nœuds",
+  "ml_waypoints": "Points de passage",
+  "ml_none": "Aucun",
+  "ml_noOwnPosition": "Distance inconnue : votre radio n'a pas de position",
+  "ml_heard": "entendu {ago}",
+  "ml_distanceDir": "{distance} au {dir, select, n{nord} ne{nord-est} e{est} se{sud-est} s{sud} sw{sud-ouest} w{ouest} nw{nord-ouest} other{}}"
 }

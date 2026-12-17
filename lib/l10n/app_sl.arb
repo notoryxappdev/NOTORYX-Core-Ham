@@ -4973,5 +4973,13 @@
   "pathTrace_tapToName": "Tapnite za poimenovanje",
   "bk_rolledBack": "Obnovitev ni uspela, zato so bile vse nastavitve vrnjene, kot so bile. Nič se ni spremenilo.",
   "mapTrust_favoritesOnly": "Samo priljubljeni",
-  "mapTrust_favoritesOnlyHint": "Skrij vozlišča brez zvezdice"
+  "mapTrust_favoritesOnlyHint": "Skrij vozlišča brez zvezdice",
+  "ml_title": "Zemljevid kot seznam",
+  "ml_intro": "Vse na zemljevidu z besedami, najbližje najprej. Razdalje so zračne od vašega radia. Pot je to, kako sporočila potujejo po radiu, ne steza na terenu.",
+  "ml_nodes": "Vozlišča",
+  "ml_waypoints": "Točke poti",
+  "ml_none": "Nič",
+  "ml_noOwnPosition": "Razdalja neznana: vaš radio nima položaja",
+  "ml_heard": "slišan {ago}",
+  "ml_distanceDir": "{distance}, smer: {dir, select, n{sever} ne{severovzhod} e{vzhod} se{jugovzhod} s{jug} sw{jugozahod} w{zahod} nw{severozahod} other{}}"
 }

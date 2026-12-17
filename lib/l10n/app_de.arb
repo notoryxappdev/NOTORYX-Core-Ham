@@ -5107,5 +5107,13 @@
   "pathTrace_tapToName": "Zum Benennen tippen",
   "bk_rolledBack": "Wiederherstellen ist fehlgeschlagen, daher wurden alle Einstellungen zurückgesetzt. Nichts wurde geändert.",
   "mapTrust_favoritesOnly": "Nur Favoriten",
-  "mapTrust_favoritesOnlyHint": "Alle Knoten ohne Stern ausblenden"
+  "mapTrust_favoritesOnlyHint": "Alle Knoten ohne Stern ausblenden",
+  "ml_title": "Karte als Liste",
+  "ml_intro": "Alles auf der Karte in Worten, das Nächste zuerst. Entfernungen gelten in Luftlinie ab deinem Funkgerät. Eine Route ist der Funkweg der Nachrichten, kein Weg im Gelände.",
+  "ml_nodes": "Knoten",
+  "ml_waypoints": "Wegpunkte",
+  "ml_none": "Keine",
+  "ml_noOwnPosition": "Entfernung unbekannt: dein Funkgerät hat keine Position",
+  "ml_heard": "gehört {ago}",
+  "ml_distanceDir": "{distance} Richtung {dir, select, n{Norden} ne{Nordosten} e{Osten} se{Südosten} s{Süden} sw{Südwesten} w{Westen} nw{Nordwesten} other{}}"
 }

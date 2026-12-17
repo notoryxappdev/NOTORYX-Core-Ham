@@ -4973,5 +4973,13 @@
   "pathTrace_tapToName": "Ťuknutím pomenujete",
   "bk_rolledBack": "Obnovenie zlyhalo, preto sa všetky nastavenia vrátili do pôvodného stavu. Nič sa nezmenilo.",
   "mapTrust_favoritesOnly": "Iba obľúbené",
-  "mapTrust_favoritesOnlyHint": "Skryť uzly bez hviezdičky"
+  "mapTrust_favoritesOnlyHint": "Skryť uzly bez hviezdičky",
+  "ml_title": "Mapa ako zoznam",
+  "ml_intro": "Všetko z mapy slovami, najbližšie najprv. Vzdialenosti sú vzdušnou čiarou od vášho rádia. Trasa je cesta správ cez rádio, nie chodník v teréne.",
+  "ml_nodes": "Uzly",
+  "ml_waypoints": "Body trasy",
+  "ml_none": "Žiadne",
+  "ml_noOwnPosition": "Vzdialenosť neznáma: vaše rádio nemá polohu",
+  "ml_heard": "počutý {ago}",
+  "ml_distanceDir": "{distance}, smer: {dir, select, n{sever} ne{severovýchod} e{východ} se{juhovýchod} s{juh} sw{juhozápad} w{západ} nw{severozápad} other{}}"
 }
