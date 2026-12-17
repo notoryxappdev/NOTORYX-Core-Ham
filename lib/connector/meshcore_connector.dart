@@ -454,6 +454,19 @@ class MeshCoreConnector extends ChangeNotifier {
   bool _isProcessingDeferredQueuedContactMessages = false;
   bool _queuedMessageSyncInFlight = false;
   final List<Uint8List> _deferredQueuedContactMessageFrames = [];
+
+  /// Contact messages whose sender wasn't in our list yet. The radio has
+  /// already handed them over, so they are held and replayed after the next
+  /// contact sync instead of being dropped.
+  final List<Uint8List> _unresolvedContactMessageFrames = [];
+
+  /// The most messages from not-yet-loaded senders kept at once.
+  static const int maxUnresolvedContactMessages = 200;
+
+  /// How many messages are waiting for their sender to load.
+  @visibleForTesting
+  int get heldUnresolvedContactMessageCount =>
+      _unresolvedContactMessageFrames.length;
   bool _pendingQueueSync = false;
   Timer? _queueSyncTimeout;
   int _queueSyncRetries = 0;
@@ -997,6 +1010,10 @@ class MeshCoreConnector extends ChangeNotifier {
     unawaited(updateKnownDiscovered());
     notifyListeners();
     if (!stalled) unawaited(_persistContacts());
+    // Messages whose sender we hadn't loaded can be matched now. After a
+    // stalled sync the sender may still be missing, so they wait for the
+    // next one instead of being dropped.
+    if (!stalled) unawaited(_replayUnresolvedContactMessages());
     if (PlatformInfo.isWeb &&
         _activeTransport == MeshCoreTransportType.bluetooth &&
         _isSyncingChannels &&
@@ -7076,7 +7093,14 @@ class MeshCoreConnector extends ChangeNotifier {
     return false;
   }
 
-  Future<void> _handleIncomingMessage(Uint8List frame) async {
+  /// Handles a contact message frame. [isReplay] is true when the frame was
+  /// held back because its sender wasn't loaded yet and is now being tried
+  /// again after a contact sync; such a frame doesn't advance the radio's
+  /// message queue and isn't held back a second time.
+  Future<void> _handleIncomingMessage(
+    Uint8List frame, {
+    bool isReplay = false,
+  }) async {
     if (_selfPublicKey == null) return;
     final fromBacklog =
         _pendingInitialQueuedMessageSync ||
@@ -7086,20 +7110,32 @@ class MeshCoreConnector extends ChangeNotifier {
 
     // If we're syncing the queued messages, advance the queue immediately
     // before any potentially long async work (like translation/notifications).
-    if (_isSyncingQueuedMessages) {
+    if (_isSyncingQueuedMessages && !isReplay) {
       _handleQueuedMessageReceived();
     }
 
     var message = _parseContactMessage(frame);
 
-    // If message parsing failed due to unknown contact, refresh contacts and retry
-    if (message == null && !_isLoadingContacts) {
+    // The radio only passes on messages from contacts it knows, so a sender
+    // we can't match is one our list hasn't caught up with yet (a new
+    // contact, or a sync still running). The radio has already handed the
+    // message over, so it must not be dropped: refresh contacts, and if the
+    // sender still isn't known, hold the frame until the sync finishes.
+    if (message == null) {
       final senderPrefix = _extractSenderPrefix(frame);
-      if (senderPrefix != null) {
-        final hasContact = _contacts.any(
-          (c) => _matchesPrefix(c.publicKey, senderPrefix),
-        );
-        if (!hasContact) {
+      final unknownSender =
+          senderPrefix != null &&
+          !_contacts.any((c) => _matchesPrefix(c.publicKey, senderPrefix));
+      if (unknownSender) {
+        if (isReplay) {
+          appLogger.warn(
+            'Dropping a held message: its sender is still unknown after a '
+            'contact sync',
+            tag: 'Connector',
+          );
+          return;
+        }
+        if (!_isLoadingContacts) {
           debugPrint(
             'Received message from unknown contact, refreshing contacts...',
           );
@@ -7109,6 +7145,10 @@ class MeshCoreConnector extends ChangeNotifier {
           if (message != null) {
             debugPrint('Successfully parsed message after contact refresh');
           }
+        }
+        if (message == null) {
+          _holdUnresolvedContactMessage(frame);
+          return;
         }
       }
     }
@@ -7375,6 +7415,45 @@ class MeshCoreConnector extends ChangeNotifier {
     if (frame.length < prefixOffset + prefixLen) return null;
 
     return frame.sublist(prefixOffset, prefixOffset + prefixLen);
+  }
+
+  /// Keeps a contact message whose sender isn't loaded yet, to be replayed
+  /// by [_replayUnresolvedContactMessages] after the next contact sync.
+  /// Refused remote commands are not kept: the parser already recorded them,
+  /// and a replay would record them twice.
+  void _holdUnresolvedContactMessage(Uint8List frame) {
+    final code = frame[0];
+    final txtTypeOffset = (code == respCodeContactMsgRecvV3 ? 4 : 1) + 6 + 1;
+    if (frame.length > txtTypeOffset) {
+      final txtType = frame[txtTypeOffset];
+      if (txtType == txtTypeCliCommand || txtType >> 2 == txtTypeCliCommand) {
+        return;
+      }
+    }
+    if (_unresolvedContactMessageFrames.length >=
+        MeshCoreConnector.maxUnresolvedContactMessages) {
+      _unresolvedContactMessageFrames.removeAt(0);
+      appLogger.warn(
+        'Too many messages from unknown senders held; dropped the oldest',
+        tag: 'Connector',
+      );
+    }
+    _unresolvedContactMessageFrames.add(Uint8List.fromList(frame));
+    appLogger.info(
+      'Holding a message from a sender not loaded yet '
+      '(${_unresolvedContactMessageFrames.length} held)',
+      tag: 'Connector',
+    );
+  }
+
+  /// Replays held messages, in arrival order, now that contacts have synced.
+  Future<void> _replayUnresolvedContactMessages() async {
+    if (_unresolvedContactMessageFrames.isEmpty) return;
+    final frames = List<Uint8List>.of(_unresolvedContactMessageFrames);
+    _unresolvedContactMessageFrames.clear();
+    for (final frame in frames) {
+      await _handleIncomingMessage(frame, isReplay: true);
+    }
   }
 
   void _ensureContactSmazSettingLoaded(String contactKeyHex) {
