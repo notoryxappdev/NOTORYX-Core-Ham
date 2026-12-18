@@ -14209,4 +14209,39 @@ class AppLocalizationsSl extends AppLocalizations {
   String fieldOps_regionMissingByZoom(String list) {
     return 'Manjkajoče po ravni povečave: $list';
   }
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '≈$seconds s oddajanja';
+  }
+
+  @override
+  String get chat_deliveredRouted => 'usmerjeno';
+
+  @override
+  String get chat_deliveredFlood => 'poplava';
+
+  @override
+  String get chat_retryByFlood => 'poskus s poplavo';
+
+  @override
+  String get channels_scopeWholeMesh => 'Celotno omrežje';
+
+  @override
+  String get channels_scopeExplainer =>
+      'Sporočila kanala posredujejo le repetitorji, nastavljeni na njegovo regijo. Pri možnosti Celotno omrežje to stori vsak repetitor, ki jih sliši.';
+
+  @override
+  String get channels_noRegionsYet =>
+      'Regij še ni. Dodajte regijo v nastavitvah regij in jo izberite tukaj.';
+
+  @override
+  String get channels_regionSaveFailed =>
+      'Regije kanala ni bilo mogoče shraniti. Poskusite znova.';
+
+  @override
+  String get coords_showOnMap => 'Prikaži na zemljevidu';
+
+  @override
+  String get coords_openInMapsApp => 'Odpri v aplikaciji za zemljevide';
 }

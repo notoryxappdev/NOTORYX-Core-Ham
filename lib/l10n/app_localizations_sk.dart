@@ -14178,4 +14178,39 @@ class AppLocalizationsSk extends AppLocalizations {
   String fieldOps_regionMissingByZoom(String list) {
     return 'Chýbajúce podľa úrovne priblíženia: $list';
   }
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '≈$seconds s vysielania';
+  }
+
+  @override
+  String get chat_deliveredRouted => 'smerované';
+
+  @override
+  String get chat_deliveredFlood => 'záplava';
+
+  @override
+  String get chat_retryByFlood => 'skúša záplavu';
+
+  @override
+  String get channels_scopeWholeMesh => 'Celá sieť';
+
+  @override
+  String get channels_scopeExplainer =>
+      'Správy kanála preposielajú iba opakovače nastavené na jeho región. Pri voľbe Celá sieť to robí každý opakovač, ktorý ich počuje.';
+
+  @override
+  String get channels_noRegionsYet =>
+      'Zatiaľ žiadne regióny. Pridajte región v nastaveniach regiónov a vyberte ho tu.';
+
+  @override
+  String get channels_regionSaveFailed =>
+      'Región kanála sa nepodarilo uložiť. Skúste to znova.';
+
+  @override
+  String get coords_showOnMap => 'Zobraziť na mape';
+
+  @override
+  String get coords_openInMapsApp => 'Otvoriť v aplikácii máp';
 }

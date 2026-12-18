@@ -13596,4 +13596,38 @@ class AppLocalizationsJa extends AppLocalizations {
   String fieldOps_regionMissingByZoom(String list) {
     return 'ズームレベル別の欠落: $list';
   }
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '送信時間 約$seconds秒';
+  }
+
+  @override
+  String get chat_deliveredRouted => '経路';
+
+  @override
+  String get chat_deliveredFlood => 'フラッド';
+
+  @override
+  String get chat_retryByFlood => 'フラッドで再試行中';
+
+  @override
+  String get channels_scopeWholeMesh => 'メッシュ全体';
+
+  @override
+  String get channels_scopeExplainer =>
+      'チャンネルのメッセージは、そのリージョンに設定されたリピーターだけが中継します。「メッシュ全体」では、受信したすべてのリピーターが中継します。';
+
+  @override
+  String get channels_noRegionsYet =>
+      'まだリージョンがありません。リージョン設定で追加してから、ここで選んでください。';
+
+  @override
+  String get channels_regionSaveFailed => 'チャンネルのリージョンを保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get coords_showOnMap => '地図に表示';
+
+  @override
+  String get coords_openInMapsApp => '地図アプリで開く';
 }

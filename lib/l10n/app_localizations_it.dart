@@ -14225,4 +14225,39 @@ class AppLocalizationsIt extends AppLocalizations {
   String fieldOps_regionMissingByZoom(String list) {
     return 'Mancanti per livello di zoom: $list';
   }
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '≈$seconds s in onda';
+  }
+
+  @override
+  String get chat_deliveredRouted => 'instradato';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
+
+  @override
+  String get chat_retryByFlood => 'provo il flood';
+
+  @override
+  String get channels_scopeWholeMesh => 'Tutta la mesh';
+
+  @override
+  String get channels_scopeExplainer =>
+      'Solo i ripetitori impostati sulla regione del canale inoltrano i suoi messaggi. Con Tutta la mesh lo fa ogni ripetitore che li sente.';
+
+  @override
+  String get channels_noRegionsYet =>
+      'Ancora nessuna regione. Aggiungine una nelle impostazioni delle regioni, poi sceglila qui.';
+
+  @override
+  String get channels_regionSaveFailed =>
+      'Impossibile salvare la regione del canale. Riprova.';
+
+  @override
+  String get coords_showOnMap => 'Mostra sulla mappa';
+
+  @override
+  String get coords_openInMapsApp => 'Apri nell\'app mappe';
 }

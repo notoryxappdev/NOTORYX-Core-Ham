@@ -14253,4 +14253,39 @@ class AppLocalizationsUk extends AppLocalizations {
   String fieldOps_regionMissingByZoom(String list) {
     return 'Бракує за рівнем масштабу: $list';
   }
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '≈$seconds с в ефірі';
+  }
+
+  @override
+  String get chat_deliveredRouted => 'за маршрутом';
+
+  @override
+  String get chat_deliveredFlood => 'флуд';
+
+  @override
+  String get chat_retryByFlood => 'пробую розсилку';
+
+  @override
+  String get channels_scopeWholeMesh => 'Уся мережа';
+
+  @override
+  String get channels_scopeExplainer =>
+      'Повідомлення каналу пересилають лише ретранслятори, налаштовані на його регіон. З варіантом «Уся мережа» це робить будь-який ретранслятор, що їх чує.';
+
+  @override
+  String get channels_noRegionsYet =>
+      'Регіонів поки немає. Додайте регіон у налаштуваннях регіонів і виберіть його тут.';
+
+  @override
+  String get channels_regionSaveFailed =>
+      'Не вдалося зберегти регіон каналу. Спробуйте ще раз.';
+
+  @override
+  String get coords_showOnMap => 'Показати на мапі';
+
+  @override
+  String get coords_openInMapsApp => 'Відкрити в застосунку мап';
 }

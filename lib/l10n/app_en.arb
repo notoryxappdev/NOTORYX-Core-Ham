@@ -9033,5 +9033,23 @@
         "type": "String"
       }
     }
-  }
+  },
+  "chat_airtimeEstimate": "≈{seconds} s on air",
+  "@chat_airtimeEstimate": {
+    "description": "Estimated radio transmit time for the message being typed, shown beside the byte counter.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "chat_deliveredRouted": "routed",
+  "chat_deliveredFlood": "flood",
+  "chat_retryByFlood": "trying flood",
+  "channels_scopeWholeMesh": "Whole mesh",
+  "channels_scopeExplainer": "Only repeaters set to a channel's region pass its messages on. With Whole mesh, every repeater that hears them does.",
+  "channels_noRegionsYet": "No regions yet. Add one in Region settings, then pick it here.",
+  "channels_regionSaveFailed": "Couldn't save the channel's region. Try again.",
+  "coords_showOnMap": "Show on map",
+  "coords_openInMapsApp": "Open in maps app"
 }

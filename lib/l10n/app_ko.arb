@@ -5135,5 +5135,15 @@
   "manualTrace_asEnteredHint": "추적이 이 홉들을 그대로 따라갑니다. 나에게 돌아오는 홉은 직접 추가하세요.",
   "manualTrace_menuHint": "리피터 해시를 입력해 경로를 추적합니다. GPS가 필요 없습니다",
   "fieldOps_regionDamaged": "손상된 타일 파일 {count}개를 삭제했습니다(잘렸거나 이미지가 아님). 교체하려면 지역을 다시 다운로드하세요.",
-  "fieldOps_regionMissingByZoom": "확대 수준별 누락: {list}"
+  "fieldOps_regionMissingByZoom": "확대 수준별 누락: {list}",
+  "chat_airtimeEstimate": "송신 시간 약 {seconds}초",
+  "chat_deliveredRouted": "경로",
+  "chat_deliveredFlood": "플러드",
+  "chat_retryByFlood": "플러드로 시도 중",
+  "channels_scopeWholeMesh": "전체 메시",
+  "channels_scopeExplainer": "채널 메시지는 해당 지역으로 설정된 리피터만 전달합니다. 전체 메시를 고르면 메시지를 들은 모든 리피터가 전달합니다.",
+  "channels_noRegionsYet": "아직 지역이 없습니다. 지역 설정에서 추가한 뒤 여기서 고르세요.",
+  "channels_regionSaveFailed": "채널 지역을 저장하지 못했습니다. 다시 시도하세요.",
+  "coords_showOnMap": "지도에 표시",
+  "coords_openInMapsApp": "지도 앱에서 열기"
 }

@@ -5001,5 +5001,15 @@
   "manualTrace_asEnteredHint": "De trace volgt precies deze hops. Voeg zelf de hops terug naar jou toe.",
   "manualTrace_menuHint": "Typ repeater-hashes en volg dat pad, zonder gps",
   "fieldOps_regionDamaged": "{count} beschadigde tegelbestanden zijn verwijderd (afgebroken of geen afbeelding). Download het gebied opnieuw om ze te vervangen.",
-  "fieldOps_regionMissingByZoom": "Ontbrekend per zoomniveau: {list}"
+  "fieldOps_regionMissingByZoom": "Ontbrekend per zoomniveau: {list}",
+  "chat_airtimeEstimate": "≈{seconds} s zendtijd",
+  "chat_deliveredRouted": "gerouteerd",
+  "chat_deliveredFlood": "flood",
+  "chat_retryByFlood": "probeert flood",
+  "channels_scopeWholeMesh": "Hele mesh",
+  "channels_scopeExplainer": "Alleen repeaters die op de regio van een kanaal zijn ingesteld sturen de berichten door. Met Hele mesh doet elke repeater die ze hoort dat.",
+  "channels_noRegionsYet": "Nog geen regio's. Voeg er een toe in Regio-instellingen en kies hem dan hier.",
+  "channels_regionSaveFailed": "De regio van het kanaal kon niet worden opgeslagen. Probeer het opnieuw.",
+  "coords_showOnMap": "Op kaart tonen",
+  "coords_openInMapsApp": "Openen in kaarten-app"
 }

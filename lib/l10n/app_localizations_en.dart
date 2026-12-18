@@ -14064,4 +14064,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String fieldOps_regionMissingByZoom(String list) {
     return 'Missing by zoom level: $list';
   }
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '≈$seconds s on air';
+  }
+
+  @override
+  String get chat_deliveredRouted => 'routed';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
+
+  @override
+  String get chat_retryByFlood => 'trying flood';
+
+  @override
+  String get channels_scopeWholeMesh => 'Whole mesh';
+
+  @override
+  String get channels_scopeExplainer =>
+      'Only repeaters set to a channel\'s region pass its messages on. With Whole mesh, every repeater that hears them does.';
+
+  @override
+  String get channels_noRegionsYet =>
+      'No regions yet. Add one in Region settings, then pick it here.';
+
+  @override
+  String get channels_regionSaveFailed =>
+      'Couldn\'t save the channel\'s region. Try again.';
+
+  @override
+  String get coords_showOnMap => 'Show on map';
+
+  @override
+  String get coords_openInMapsApp => 'Open in maps app';
 }

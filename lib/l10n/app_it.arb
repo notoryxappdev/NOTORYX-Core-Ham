@@ -5135,5 +5135,15 @@
   "manualTrace_asEnteredHint": "La traccia segue esattamente questi salti. Aggiungi tu i salti del ritorno.",
   "manualTrace_menuHint": "Digita gli hash dei ripetitori e traccia quel percorso, senza GPS",
   "fieldOps_regionDamaged": "Sono stati rimossi {count} file di tasselli danneggiati (incompleti o non immagini). Scarica di nuovo l'area per sostituirli.",
-  "fieldOps_regionMissingByZoom": "Mancanti per livello di zoom: {list}"
+  "fieldOps_regionMissingByZoom": "Mancanti per livello di zoom: {list}",
+  "chat_airtimeEstimate": "≈{seconds} s in onda",
+  "chat_deliveredRouted": "instradato",
+  "chat_deliveredFlood": "flood",
+  "chat_retryByFlood": "provo il flood",
+  "channels_scopeWholeMesh": "Tutta la mesh",
+  "channels_scopeExplainer": "Solo i ripetitori impostati sulla regione del canale inoltrano i suoi messaggi. Con Tutta la mesh lo fa ogni ripetitore che li sente.",
+  "channels_noRegionsYet": "Ancora nessuna regione. Aggiungine una nelle impostazioni delle regioni, poi sceglila qui.",
+  "channels_regionSaveFailed": "Impossibile salvare la regione del canale. Riprova.",
+  "coords_showOnMap": "Mostra sulla mappa",
+  "coords_openInMapsApp": "Apri nell'app mappe"
 }

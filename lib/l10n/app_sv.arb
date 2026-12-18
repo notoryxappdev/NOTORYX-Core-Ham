@@ -5001,5 +5001,15 @@
   "manualTrace_asEnteredHint": "Spårningen följer exakt dessa hopp. Lägg själv till hoppen tillbaka till dig.",
   "manualTrace_menuHint": "Skriv repeaterhashar och spåra den vägen, utan GPS",
   "fieldOps_regionDamaged": "{count} skadade kartrutefiler togs bort (avbrutna eller inte bilder). Ladda ner området igen för att ersätta dem.",
-  "fieldOps_regionMissingByZoom": "Saknas per zoomnivå: {list}"
+  "fieldOps_regionMissingByZoom": "Saknas per zoomnivå: {list}",
+  "chat_airtimeEstimate": "≈{seconds} s sändtid",
+  "chat_deliveredRouted": "dirigerat",
+  "chat_deliveredFlood": "flood",
+  "chat_retryByFlood": "försöker med flood",
+  "channels_scopeWholeMesh": "Hela meshen",
+  "channels_scopeExplainer": "Bara repeatrar inställda på kanalens region skickar vidare dess meddelanden. Med Hela meshen gör varje repeater som hör dem det.",
+  "channels_noRegionsYet": "Inga regioner än. Lägg till en i regioninställningarna och välj den här.",
+  "channels_regionSaveFailed": "Kanalens region kunde inte sparas. Försök igen.",
+  "coords_showOnMap": "Visa på kartan",
+  "coords_openInMapsApp": "Öppna i kartappen"
 }

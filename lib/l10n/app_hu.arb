@@ -5039,5 +5039,15 @@
   "manualTrace_asEnteredHint": "A nyomkövetés pontosan ezeket az ugrásokat követi. A hozzád visszavezető ugrásokat magadnak kell hozzáadnod.",
   "manualTrace_menuHint": "Írja be a jelismétlők hash-eit, és kövesse az útvonalat, GPS nélkül",
   "fieldOps_regionDamaged": "{count} sérült csempefájl törölve (hiányos vagy nem kép). Töltsd le újra a területet a pótlásukhoz.",
-  "fieldOps_regionMissingByZoom": "Hiányzó zoomszintenként: {list}"
+  "fieldOps_regionMissingByZoom": "Hiányzó zoomszintenként: {list}",
+  "chat_airtimeEstimate": "≈{seconds} mp adásidő",
+  "chat_deliveredRouted": "útvonalon",
+  "chat_deliveredFlood": "elárasztás",
+  "chat_retryByFlood": "elárasztással próbálja",
+  "channels_scopeWholeMesh": "Teljes háló",
+  "channels_scopeExplainer": "Csak a csatorna régiójára állított átjátszók továbbítják az üzeneteit. A Teljes háló beállítással minden átjátszó, amely hallja őket.",
+  "channels_noRegionsYet": "Még nincs régió. Adjon hozzá egyet a régióbeállításokban, majd válassza ki itt.",
+  "channels_regionSaveFailed": "Nem sikerült menteni a csatorna régióját. Próbálja újra.",
+  "coords_showOnMap": "Megjelenítés a térképen",
+  "coords_openInMapsApp": "Megnyitás térképalkalmazásban"
 }

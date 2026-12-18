@@ -14184,4 +14184,39 @@ class AppLocalizationsHu extends AppLocalizations {
   String fieldOps_regionMissingByZoom(String list) {
     return 'Hiányzó zoomszintenként: $list';
   }
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '≈$seconds mp adásidő';
+  }
+
+  @override
+  String get chat_deliveredRouted => 'útvonalon';
+
+  @override
+  String get chat_deliveredFlood => 'elárasztás';
+
+  @override
+  String get chat_retryByFlood => 'elárasztással próbálja';
+
+  @override
+  String get channels_scopeWholeMesh => 'Teljes háló';
+
+  @override
+  String get channels_scopeExplainer =>
+      'Csak a csatorna régiójára állított átjátszók továbbítják az üzeneteit. A Teljes háló beállítással minden átjátszó, amely hallja őket.';
+
+  @override
+  String get channels_noRegionsYet =>
+      'Még nincs régió. Adjon hozzá egyet a régióbeállításokban, majd válassza ki itt.';
+
+  @override
+  String get channels_regionSaveFailed =>
+      'Nem sikerült menteni a csatorna régióját. Próbálja újra.';
+
+  @override
+  String get coords_showOnMap => 'Megjelenítés a térképen';
+
+  @override
+  String get coords_openInMapsApp => 'Megnyitás térképalkalmazásban';
 }

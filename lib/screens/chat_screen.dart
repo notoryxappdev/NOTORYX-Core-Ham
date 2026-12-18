@@ -56,6 +56,7 @@ import '../widgets/radio_stats_entry.dart';
 import '../widgets/sync_progress_overlay.dart';
 import '../widgets/translated_message_content.dart';
 import '../l10n/l10n.dart';
+import '../helpers/airtime_label.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../widgets/unread_divider.dart';
 import '../theme/mesh_theme.dart';
@@ -787,6 +788,8 @@ class _ChatScreenState extends State<ChatScreen> {
                     }
                     return ByteCountedTextField(
                       maxBytes: maxBytes,
+                      counterSuffix: (bytes) =>
+                          airtimeEstimateLabel(context, connector, bytes),
                       controller: _textController,
                       focusNode: _textFieldFocusNode,
                       hintText: context.l10n.ham_composerPlainText,
@@ -2027,17 +2030,25 @@ class _MessageBubble extends StatelessWidget {
                                   ? const EdgeInsets.symmetric(horizontal: 8)
                                   : EdgeInsets.zero,
                               child: Text(
-                                context.l10n.chat_retryCount(
-                                  message.retryCount,
-                                  context
-                                          .read<AppSettingsService>()
-                                          .settings
-                                          .maxMessageRetries +
-                                      context
-                                          .read<AppSettingsService>()
-                                          .settings
-                                          .messageFloodAttempts,
-                                ),
+                                [
+                                  context.l10n.chat_retryCount(
+                                    message.retryCount,
+                                    context
+                                            .read<AppSettingsService>()
+                                            .settings
+                                            .maxMessageRetries +
+                                        context
+                                            .read<AppSettingsService>()
+                                            .settings
+                                            .messageFloodAttempts,
+                                  ),
+                                  if ((message.status ==
+                                              MessageStatus.pending ||
+                                          message.status ==
+                                              MessageStatus.sent) &&
+                                      (message.pathLength ?? 0) < 0)
+                                    context.l10n.chat_retryByFlood,
+                                ].join(' · '),
                                 style: MeshTheme.mono(
                                   fontSize: 9.5 * textScale,
                                   color: metaColor,
@@ -2169,6 +2180,21 @@ class _MessageBubble extends StatelessWidget {
                                   ),
                                   Text(
                                     '${(message.tripTimeMs! / 1000).toStringAsFixed(1)}s',
+                                    style: MeshTheme.mono(
+                                      fontSize: 9 * textScale,
+                                      color: isOutgoing
+                                          ? metaColor
+                                          : scheme.tertiary,
+                                    ),
+                                  ),
+                                ],
+                                if (enableTracing &&
+                                    message.deliveredByFlood != null) ...[
+                                  const SizedBox(width: 2),
+                                  Text(
+                                    message.deliveredByFlood!
+                                        ? context.l10n.chat_deliveredFlood
+                                        : context.l10n.chat_deliveredRouted,
                                     style: MeshTheme.mono(
                                       fontSize: 9 * textScale,
                                       color: isOutgoing

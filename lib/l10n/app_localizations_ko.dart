@@ -13609,4 +13609,37 @@ class AppLocalizationsKo extends AppLocalizations {
   String fieldOps_regionMissingByZoom(String list) {
     return '확대 수준별 누락: $list';
   }
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '송신 시간 약 $seconds초';
+  }
+
+  @override
+  String get chat_deliveredRouted => '경로';
+
+  @override
+  String get chat_deliveredFlood => '플러드';
+
+  @override
+  String get chat_retryByFlood => '플러드로 시도 중';
+
+  @override
+  String get channels_scopeWholeMesh => '전체 메시';
+
+  @override
+  String get channels_scopeExplainer =>
+      '채널 메시지는 해당 지역으로 설정된 리피터만 전달합니다. 전체 메시를 고르면 메시지를 들은 모든 리피터가 전달합니다.';
+
+  @override
+  String get channels_noRegionsYet => '아직 지역이 없습니다. 지역 설정에서 추가한 뒤 여기서 고르세요.';
+
+  @override
+  String get channels_regionSaveFailed => '채널 지역을 저장하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get coords_showOnMap => '지도에 표시';
+
+  @override
+  String get coords_openInMapsApp => '지도 앱에서 열기';
 }

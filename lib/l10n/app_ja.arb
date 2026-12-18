@@ -5135,5 +5135,15 @@
   "manualTrace_asEnteredHint": "トレースはこれらのホップをそのとおりにたどります。自分へ戻るホップは自分で追加してください。",
   "manualTrace_menuHint": "リピーターのハッシュを入力して経路をトレース（GPS不要）",
   "fieldOps_regionDamaged": "破損したタイルファイル{count}件を削除しました(途中で切れているか画像ではありません)。置き換えるにはエリアを再ダウンロードしてください。",
-  "fieldOps_regionMissingByZoom": "ズームレベル別の欠落: {list}"
+  "fieldOps_regionMissingByZoom": "ズームレベル別の欠落: {list}",
+  "chat_airtimeEstimate": "送信時間 約{seconds}秒",
+  "chat_deliveredRouted": "経路",
+  "chat_deliveredFlood": "フラッド",
+  "chat_retryByFlood": "フラッドで再試行中",
+  "channels_scopeWholeMesh": "メッシュ全体",
+  "channels_scopeExplainer": "チャンネルのメッセージは、そのリージョンに設定されたリピーターだけが中継します。「メッシュ全体」では、受信したすべてのリピーターが中継します。",
+  "channels_noRegionsYet": "まだリージョンがありません。リージョン設定で追加してから、ここで選んでください。",
+  "channels_regionSaveFailed": "チャンネルのリージョンを保存できませんでした。もう一度お試しください。",
+  "coords_showOnMap": "地図に表示",
+  "coords_openInMapsApp": "地図アプリで開く"
 }

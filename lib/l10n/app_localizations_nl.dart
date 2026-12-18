@@ -14164,4 +14164,39 @@ class AppLocalizationsNl extends AppLocalizations {
   String fieldOps_regionMissingByZoom(String list) {
     return 'Ontbrekend per zoomniveau: $list';
   }
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '≈$seconds s zendtijd';
+  }
+
+  @override
+  String get chat_deliveredRouted => 'gerouteerd';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
+
+  @override
+  String get chat_retryByFlood => 'probeert flood';
+
+  @override
+  String get channels_scopeWholeMesh => 'Hele mesh';
+
+  @override
+  String get channels_scopeExplainer =>
+      'Alleen repeaters die op de regio van een kanaal zijn ingesteld sturen de berichten door. Met Hele mesh doet elke repeater die ze hoort dat.';
+
+  @override
+  String get channels_noRegionsYet =>
+      'Nog geen regio\'s. Voeg er een toe in Regio-instellingen en kies hem dan hier.';
+
+  @override
+  String get channels_regionSaveFailed =>
+      'De regio van het kanaal kon niet worden opgeslagen. Probeer het opnieuw.';
+
+  @override
+  String get coords_showOnMap => 'Op kaart tonen';
+
+  @override
+  String get coords_openInMapsApp => 'Openen in kaarten-app';
 }

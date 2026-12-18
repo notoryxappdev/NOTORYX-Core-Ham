@@ -14110,4 +14110,39 @@ class AppLocalizationsSv extends AppLocalizations {
   String fieldOps_regionMissingByZoom(String list) {
     return 'Saknas per zoomnivå: $list';
   }
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '≈$seconds s sändtid';
+  }
+
+  @override
+  String get chat_deliveredRouted => 'dirigerat';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
+
+  @override
+  String get chat_retryByFlood => 'försöker med flood';
+
+  @override
+  String get channels_scopeWholeMesh => 'Hela meshen';
+
+  @override
+  String get channels_scopeExplainer =>
+      'Bara repeatrar inställda på kanalens region skickar vidare dess meddelanden. Med Hela meshen gör varje repeater som hör dem det.';
+
+  @override
+  String get channels_noRegionsYet =>
+      'Inga regioner än. Lägg till en i regioninställningarna och välj den här.';
+
+  @override
+  String get channels_regionSaveFailed =>
+      'Kanalens region kunde inte sparas. Försök igen.';
+
+  @override
+  String get coords_showOnMap => 'Visa på kartan';
+
+  @override
+  String get coords_openInMapsApp => 'Öppna i kartappen';
 }

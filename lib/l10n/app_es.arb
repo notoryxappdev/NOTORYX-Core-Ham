@@ -5135,5 +5135,15 @@
   "manualTrace_asEnteredHint": "La traza sigue estos saltos exactamente. Añade tú mismo los saltos de vuelta hacia ti.",
   "manualTrace_menuHint": "Escribe los hashes de los repetidores y traza esa ruta, sin GPS",
   "fieldOps_regionDamaged": "Se eliminaron {count} archivos de teselas dañados (incompletos o que no son imágenes). Descarga la zona de nuevo para reemplazarlos.",
-  "fieldOps_regionMissingByZoom": "Faltan por nivel de zoom: {list}"
+  "fieldOps_regionMissingByZoom": "Faltan por nivel de zoom: {list}",
+  "chat_airtimeEstimate": "≈{seconds} s en el aire",
+  "chat_deliveredRouted": "enrutado",
+  "chat_deliveredFlood": "inundación",
+  "chat_retryByFlood": "probando inundación",
+  "channels_scopeWholeMesh": "Toda la malla",
+  "channels_scopeExplainer": "Solo los repetidores configurados con la región del canal reenvían sus mensajes. Con Toda la malla, lo hace cualquier repetidor que los oiga.",
+  "channels_noRegionsYet": "Aún no hay regiones. Añade una en Ajustes de región y elígela aquí.",
+  "channels_regionSaveFailed": "No se pudo guardar la región del canal. Inténtalo de nuevo.",
+  "coords_showOnMap": "Mostrar en el mapa",
+  "coords_openInMapsApp": "Abrir en la app de mapas"
 }

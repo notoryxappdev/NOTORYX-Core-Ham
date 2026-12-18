@@ -14250,4 +14250,39 @@ class AppLocalizationsPl extends AppLocalizations {
   String fieldOps_regionMissingByZoom(String list) {
     return 'Brakujące według poziomu powiększenia: $list';
   }
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '≈$seconds s nadawania';
+  }
+
+  @override
+  String get chat_deliveredRouted => 'trasowany';
+
+  @override
+  String get chat_deliveredFlood => 'flood';
+
+  @override
+  String get chat_retryByFlood => 'próba przez flood';
+
+  @override
+  String get channels_scopeWholeMesh => 'Cała sieć';
+
+  @override
+  String get channels_scopeExplainer =>
+      'Tylko przekaźniki ustawione na region kanału przekazują jego wiadomości. Przy opcji Cała sieć robi to każdy przekaźnik, który je usłyszy.';
+
+  @override
+  String get channels_noRegionsYet =>
+      'Brak regionów. Dodaj region w ustawieniach regionów, a potem wybierz go tutaj.';
+
+  @override
+  String get channels_regionSaveFailed =>
+      'Nie udało się zapisać regionu kanału. Spróbuj ponownie.';
+
+  @override
+  String get coords_showOnMap => 'Pokaż na mapie';
+
+  @override
+  String get coords_openInMapsApp => 'Otwórz w aplikacji map';
 }

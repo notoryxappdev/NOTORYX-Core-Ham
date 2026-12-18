@@ -14197,4 +14197,39 @@ class AppLocalizationsBg extends AppLocalizations {
   String fieldOps_regionMissingByZoom(String list) {
     return 'Липсващи по ниво на мащаб: $list';
   }
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '≈$seconds с ефирно време';
+  }
+
+  @override
+  String get chat_deliveredRouted => 'по маршрут';
+
+  @override
+  String get chat_deliveredFlood => 'наводняване';
+
+  @override
+  String get chat_retryByFlood => 'опит с наводняване';
+
+  @override
+  String get channels_scopeWholeMesh => 'Цялата мрежа';
+
+  @override
+  String get channels_scopeExplainer =>
+      'Само ретранслатори, настроени на региона на канала, препредават съобщенията му. С „Цялата мрежа“ го прави всеки ретранслатор, който ги чуе.';
+
+  @override
+  String get channels_noRegionsYet =>
+      'Все още няма региони. Добавете регион в настройките за региони и го изберете тук.';
+
+  @override
+  String get channels_regionSaveFailed =>
+      'Регионът на канала не можа да се запази. Опитайте отново.';
+
+  @override
+  String get coords_showOnMap => 'Покажи на картата';
+
+  @override
+  String get coords_openInMapsApp => 'Отвори в приложение за карти';
 }

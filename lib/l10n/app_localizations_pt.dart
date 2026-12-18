@@ -14190,4 +14190,39 @@ class AppLocalizationsPt extends AppLocalizations {
   String fieldOps_regionMissingByZoom(String list) {
     return 'Em falta por nível de zoom: $list';
   }
+
+  @override
+  String chat_airtimeEstimate(String seconds) {
+    return '≈$seconds s no ar';
+  }
+
+  @override
+  String get chat_deliveredRouted => 'roteado';
+
+  @override
+  String get chat_deliveredFlood => 'inundação';
+
+  @override
+  String get chat_retryByFlood => 'tentando inundação';
+
+  @override
+  String get channels_scopeWholeMesh => 'Toda a malha';
+
+  @override
+  String get channels_scopeExplainer =>
+      'Só os repetidores definidos para a região do canal reencaminham as mensagens. Com Toda a malha, qualquer repetidor que as ouça o faz.';
+
+  @override
+  String get channels_noRegionsYet =>
+      'Ainda sem regiões. Adicione uma nas definições de região e escolha-a aqui.';
+
+  @override
+  String get channels_regionSaveFailed =>
+      'Não foi possível guardar a região do canal. Tente novamente.';
+
+  @override
+  String get coords_showOnMap => 'Mostrar no mapa';
+
+  @override
+  String get coords_openInMapsApp => 'Abrir no app de mapas';
 }

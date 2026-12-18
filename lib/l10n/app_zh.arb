@@ -5006,5 +5006,15 @@
   "manualTrace_asEnteredHint": "追踪严格按这些跳进行。请自行添加返回你的跳。",
   "manualTrace_menuHint": "输入中继器哈希并追踪该路径，无需 GPS",
   "fieldOps_regionDamaged": "已删除 {count} 个损坏的瓦片文件(不完整或不是图像)。请重新下载该区域以替换。",
-  "fieldOps_regionMissingByZoom": "按缩放级别缺失:{list}"
+  "fieldOps_regionMissingByZoom": "按缩放级别缺失:{list}",
+  "chat_airtimeEstimate": "空中时间约 {seconds} 秒",
+  "chat_deliveredRouted": "路由",
+  "chat_deliveredFlood": "泛洪",
+  "chat_retryByFlood": "尝试泛洪",
+  "channels_scopeWholeMesh": "整个网状网",
+  "channels_scopeExplainer": "只有设置为该频道区域的中继器才会转发其消息。选择“整个网状网”时，听到消息的每个中继器都会转发。",
+  "channels_noRegionsYet": "还没有区域。请在区域设置中添加，然后在这里选择。",
+  "channels_regionSaveFailed": "无法保存频道区域。请重试。",
+  "coords_showOnMap": "在地图上显示",
+  "coords_openInMapsApp": "在地图应用中打开"
 }

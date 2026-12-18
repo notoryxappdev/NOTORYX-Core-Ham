@@ -5001,5 +5001,15 @@
   "manualTrace_asEnteredHint": "Sledenje sledi tem skokom natančno. Skoke nazaj k sebi dodajte sami.",
   "manualTrace_menuHint": "Vnesite zgoščene vrednosti repetitorjev in sledite poti, brez GPS",
   "fieldOps_regionDamaged": "Odstranjenih je bilo {count} poškodovanih datotek ploščic (nepopolne ali niso slike). Znova prenesite območje, da jih nadomestite.",
-  "fieldOps_regionMissingByZoom": "Manjkajoče po ravni povečave: {list}"
+  "fieldOps_regionMissingByZoom": "Manjkajoče po ravni povečave: {list}",
+  "chat_airtimeEstimate": "≈{seconds} s oddajanja",
+  "chat_deliveredRouted": "usmerjeno",
+  "chat_deliveredFlood": "poplava",
+  "chat_retryByFlood": "poskus s poplavo",
+  "channels_scopeWholeMesh": "Celotno omrežje",
+  "channels_scopeExplainer": "Sporočila kanala posredujejo le repetitorji, nastavljeni na njegovo regijo. Pri možnosti Celotno omrežje to stori vsak repetitor, ki jih sliši.",
+  "channels_noRegionsYet": "Regij še ni. Dodajte regijo v nastavitvah regij in jo izberite tukaj.",
+  "channels_regionSaveFailed": "Regije kanala ni bilo mogoče shraniti. Poskusite znova.",
+  "coords_showOnMap": "Prikaži na zemljevidu",
+  "coords_openInMapsApp": "Odpri v aplikaciji za zemljevide"
 }

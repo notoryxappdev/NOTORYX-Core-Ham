@@ -5039,5 +5039,15 @@
   "manualTrace_asEnteredHint": "Śledzenie przechodzi dokładnie przez te skoki. Skoki powrotne do siebie dodaj samodzielnie.",
   "manualTrace_menuHint": "Wpisz hashe przekaźników i prześledź tę ścieżkę, bez GPS",
   "fieldOps_regionDamaged": "Usunięto {count} uszkodzonych plików kafelków (niepełne lub nie są obrazami). Pobierz obszar ponownie, aby je zastąpić.",
-  "fieldOps_regionMissingByZoom": "Brakujące według poziomu powiększenia: {list}"
+  "fieldOps_regionMissingByZoom": "Brakujące według poziomu powiększenia: {list}",
+  "chat_airtimeEstimate": "≈{seconds} s nadawania",
+  "chat_deliveredRouted": "trasowany",
+  "chat_deliveredFlood": "flood",
+  "chat_retryByFlood": "próba przez flood",
+  "channels_scopeWholeMesh": "Cała sieć",
+  "channels_scopeExplainer": "Tylko przekaźniki ustawione na region kanału przekazują jego wiadomości. Przy opcji Cała sieć robi to każdy przekaźnik, który je usłyszy.",
+  "channels_noRegionsYet": "Brak regionów. Dodaj region w ustawieniach regionów, a potem wybierz go tutaj.",
+  "channels_regionSaveFailed": "Nie udało się zapisać regionu kanału. Spróbuj ponownie.",
+  "coords_showOnMap": "Pokaż na mapie",
+  "coords_openInMapsApp": "Otwórz w aplikacji map"
 }

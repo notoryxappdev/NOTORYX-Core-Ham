@@ -4981,5 +4981,15 @@
   "manualTrace_asEnteredHint": "Трасування точно йде цими хопами. Додайте хопи назад до себе самостійно.",
   "manualTrace_menuHint": "Введіть хеші ретрансляторів і відстежте шлях без GPS",
   "fieldOps_regionDamaged": "Видалено пошкоджених файлів плиток: {count} (обрізані або не зображення). Завантажте область знову, щоб замінити їх.",
-  "fieldOps_regionMissingByZoom": "Бракує за рівнем масштабу: {list}"
+  "fieldOps_regionMissingByZoom": "Бракує за рівнем масштабу: {list}",
+  "chat_airtimeEstimate": "≈{seconds} с в ефірі",
+  "chat_deliveredRouted": "за маршрутом",
+  "chat_deliveredFlood": "флуд",
+  "chat_retryByFlood": "пробую розсилку",
+  "channels_scopeWholeMesh": "Уся мережа",
+  "channels_scopeExplainer": "Повідомлення каналу пересилають лише ретранслятори, налаштовані на його регіон. З варіантом «Уся мережа» це робить будь-який ретранслятор, що їх чує.",
+  "channels_noRegionsYet": "Регіонів поки немає. Додайте регіон у налаштуваннях регіонів і виберіть його тут.",
+  "channels_regionSaveFailed": "Не вдалося зберегти регіон каналу. Спробуйте ще раз.",
+  "coords_showOnMap": "Показати на мапі",
+  "coords_openInMapsApp": "Відкрити в застосунку мап"
 }
