@@ -101,6 +101,13 @@ List<double> getSNRfromSF(int spreadingFactor) {
   }
 }
 
+/// The weaker of two SNR readings, ignoring missing ones.
+double? weakerSnr(double? a, double? b) {
+  if (a == null) return b;
+  if (b == null) return a;
+  return a < b ? a : b;
+}
+
 SNRUi snrUiFromSNR(double? snr, int? spreadingFactor) {
   if (snr == null ||
       spreadingFactor == null ||

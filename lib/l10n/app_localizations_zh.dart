@@ -13239,6 +13239,114 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bk_rolledBack => '恢复失败，所有设置已还原为原样。没有任何更改。';
 
   @override
+  String get mapTrust_favoritesOnly => '仅收藏';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => '隐藏未加星标的节点';
+
+  @override
+  String get ml_title => '列表形式的地图';
+
+  @override
+  String get ml_intro =>
+      '用文字列出地图上的所有内容，最近的在前。距离为从你的电台出发的直线距离。路由是消息在无线电中的传输方式，而不是地面上的路径。';
+
+  @override
+  String get ml_nodes => '节点';
+
+  @override
+  String get ml_waypoints => '航点';
+
+  @override
+  String get ml_none => '无';
+
+  @override
+  String get ml_noOwnPosition => '距离未知:你的电台没有位置';
+
+  @override
+  String ml_heard(String ago) {
+    return '收到于 $ago';
+  }
+
+  @override
+  String ml_distanceDir(String distance, String dir) {
+    String _temp0 = intl.Intl.selectLogic(dir, {
+      'n': '北',
+      'ne': '东北',
+      'e': '东',
+      'se': '东南',
+      's': '南',
+      'sw': '西南',
+      'w': '西',
+      'nw': '西北',
+      'other': '',
+    });
+    return '$_temp0方向 $distance';
+  }
+
+  @override
+  String get manualTrace_menuItem => '按哈希进行路径追踪';
+
+  @override
+  String get manualTrace_inputLabel => '中继器哈希';
+
+  @override
+  String manualTrace_helper(String example) {
+    return '示例：$example。用逗号或空格分隔。';
+  }
+
+  @override
+  String manualTrace_previewTitle(int count) {
+    return '跳数（$count）';
+  }
+
+  @override
+  String get manualTrace_unknownNode => '未知节点';
+
+  @override
+  String get manualTrace_run => '运行路径追踪';
+
+  @override
+  String get manualTrace_notConnected => '请连接电台以运行追踪';
+
+  @override
+  String get manualTrace_errorInvalidHex => '仅允许十六进制字符（0-9、A-F）';
+
+  @override
+  String get manualTrace_errorOddLength => '每个哈希的十六进制字符数必须为偶数，与跳大小一致';
+
+  @override
+  String get manualTrace_errorMixedWidths => '所有哈希长度必须相同';
+
+  @override
+  String get manualTrace_errorUnsupportedWidth =>
+      '哈希必须为 1、2 或 3 字节（2、4 或 6 个十六进制字符）';
+
+  @override
+  String manualTrace_errorTooManyHops(int max) {
+    return '路径过长（最多 $max 字节）';
+  }
+
+  @override
+  String get manualTrace_errorTraceTooLong =>
+      '跳数过多，无法在一次请求中追踪。请减少一些跳，或选择“按输入顺序”。';
+
+  @override
+  String get manualTrace_roundTrip => '往返';
+
+  @override
+  String get manualTrace_asEntered => '按输入顺序';
+
+  @override
+  String get manualTrace_roundTripHint => '追踪经由这些跳发出，并沿原路返回。';
+
+  @override
+  String get manualTrace_asEnteredHint => '追踪严格按这些跳进行。请自行添加返回你的跳。';
+
+  @override
+  String get manualTrace_menuHint => '输入中继器哈希并追踪该路径，无需 GPS';
+
+  @override
   String fieldOps_regionDamaged(int count) {
     return '已删除 $count 个损坏的瓦片文件(不完整或不是图像)。请重新下载该区域以替换。';
   }

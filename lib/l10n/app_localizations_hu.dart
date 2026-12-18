@@ -14059,6 +14059,123 @@ class AppLocalizationsHu extends AppLocalizations {
       'A visszaállítás nem sikerült, ezért minden beállítás visszakerült az eredeti állapotába. Semmi sem változott.';
 
   @override
+  String get mapTrust_favoritesOnly => 'Csak kedvencek';
+
+  @override
+  String get mapTrust_favoritesOnlyHint =>
+      'Csillag nélküli csomópontok elrejtése';
+
+  @override
+  String get ml_title => 'Térkép listaként';
+
+  @override
+  String get ml_intro =>
+      'Minden a térképről szavakban, a legközelebbi elöl. A távolság légvonalban értendő a rádiódtól. Az útvonal az üzenetek rádiós útja, nem terepi ösvény.';
+
+  @override
+  String get ml_nodes => 'Csomópontok';
+
+  @override
+  String get ml_waypoints => 'Útpontok';
+
+  @override
+  String get ml_none => 'Nincs';
+
+  @override
+  String get ml_noOwnPosition =>
+      'Ismeretlen távolság: a rádiódnak nincs pozíciója';
+
+  @override
+  String ml_heard(String ago) {
+    return 'hallva $ago';
+  }
+
+  @override
+  String ml_distanceDir(String distance, String dir) {
+    String _temp0 = intl.Intl.selectLogic(dir, {
+      'n': 'észak',
+      'ne': 'északkelet',
+      'e': 'kelet',
+      'se': 'délkelet',
+      's': 'dél',
+      'sw': 'délnyugat',
+      'w': 'nyugat',
+      'nw': 'északnyugat',
+      'other': '',
+    });
+    return '$distance, $_temp0';
+  }
+
+  @override
+  String get manualTrace_menuItem => 'Útvonal-nyomkövetés hashek alapján';
+
+  @override
+  String get manualTrace_inputLabel => 'Átjátszó hashek';
+
+  @override
+  String manualTrace_helper(String example) {
+    return 'Példa: $example. Vesszővel vagy szóközzel válaszd el.';
+  }
+
+  @override
+  String manualTrace_previewTitle(int count) {
+    return 'Ugrások ($count)';
+  }
+
+  @override
+  String get manualTrace_unknownNode => 'Ismeretlen csomópont';
+
+  @override
+  String get manualTrace_run => 'Útvonal-nyomkövetés indítása';
+
+  @override
+  String get manualTrace_notConnected =>
+      'Csatlakozz egy rádióhoz a nyomkövetés indításához';
+
+  @override
+  String get manualTrace_errorInvalidHex =>
+      'Csak hexadecimális karakterek (0-9, A-F) engedélyezettek';
+
+  @override
+  String get manualTrace_errorOddLength =>
+      'Minden hashnek páros számú hexadecimális karakterből kell állnia, az ugrásmérettel egyezően';
+
+  @override
+  String get manualTrace_errorMixedWidths =>
+      'Minden hashnek azonos hosszúságúnak kell lennie';
+
+  @override
+  String get manualTrace_errorUnsupportedWidth =>
+      'A hasheknek 1, 2 vagy 3 bájtosnak kell lenniük (2, 4 vagy 6 hexadecimális karakter)';
+
+  @override
+  String manualTrace_errorTooManyHops(int max) {
+    return 'Az útvonal túl hosszú (legfeljebb $max bájt)';
+  }
+
+  @override
+  String get manualTrace_errorTraceTooLong =>
+      'Túl sok ugrás egyetlen nyomkövetési kéréshez. Távolíts el néhány ugrást, vagy válaszd a „Megadott sorrendben” lehetőséget.';
+
+  @override
+  String get manualTrace_roundTrip => 'Oda-vissza';
+
+  @override
+  String get manualTrace_asEntered => 'Megadott sorrendben';
+
+  @override
+  String get manualTrace_roundTripHint =>
+      'A nyomkövetés ezeken az ugrásokon át megy ki, és ugyanazon az úton jön vissza.';
+
+  @override
+  String get manualTrace_asEnteredHint =>
+      'A nyomkövetés pontosan ezeket az ugrásokat követi. A hozzád visszavezető ugrásokat magadnak kell hozzáadnod.';
+
+  @override
+  String get manualTrace_menuHint =>
+      'Írja be a jelismétlők hash-eit, és kövesse az útvonalat, GPS nélkül';
+
+  @override
   String fieldOps_regionDamaged(int count) {
     return '$count sérült csempefájl törölve (hiányos vagy nem kép). Töltsd le újra a területet a pótlásukhoz.';
   }

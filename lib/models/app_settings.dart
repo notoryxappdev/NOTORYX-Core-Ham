@@ -182,6 +182,9 @@ class AppSettings {
   final bool mapShowRangeRings;
   final String mapTelemetryMetric;
 
+  /// Map shows only favourite (trusted) nodes.
+  final bool mapFavoritesOnly;
+
   /// Signs every channel post, not only SOS. Each signature is one extra
   /// packet on air.
   final bool signChannelPosts;
@@ -317,6 +320,7 @@ class AppSettings {
     this.staleAfterHours = 24,
     this.mapShowRangeRings = false,
     this.mapTelemetryMetric = 'battery',
+    this.mapFavoritesOnly = false,
     this.signChannelPosts = false,
     this.reactionsOverRadio = 'auto',
     this.appTheme = 'blackout',
@@ -414,6 +418,7 @@ class AppSettings {
       'stale_after_hours': staleAfterHours,
       'map_show_range_rings': mapShowRangeRings,
       'map_telemetry_metric': mapTelemetryMetric,
+      'map_favorites_only': mapFavoritesOnly,
       'sign_channel_posts': signChannelPosts,
       'reactions_over_radio': reactionsOverRadio,
       'app_theme': appTheme,
@@ -547,6 +552,7 @@ class AppSettings {
       staleAfterHours: json['stale_after_hours'] as int? ?? 24,
       mapShowRangeRings: json['map_show_range_rings'] as bool? ?? false,
       mapTelemetryMetric: json['map_telemetry_metric'] as String? ?? 'battery',
+      mapFavoritesOnly: json['map_favorites_only'] as bool? ?? false,
       signChannelPosts: json['sign_channel_posts'] as bool? ?? false,
       reactionsOverRadio: switch (json['reactions_over_radio']) {
         final String v when const {'auto', 'on', 'off'}.contains(v) => v,
@@ -689,6 +695,7 @@ class AppSettings {
     int? staleAfterHours,
     bool? mapShowRangeRings,
     String? mapTelemetryMetric,
+    bool? mapFavoritesOnly,
     bool? signChannelPosts,
     String? reactionsOverRadio,
     String? appTheme,
@@ -784,6 +791,7 @@ class AppSettings {
       staleAfterHours: staleAfterHours ?? this.staleAfterHours,
       mapShowRangeRings: mapShowRangeRings ?? this.mapShowRangeRings,
       mapTelemetryMetric: mapTelemetryMetric ?? this.mapTelemetryMetric,
+      mapFavoritesOnly: mapFavoritesOnly ?? this.mapFavoritesOnly,
       signChannelPosts: signChannelPosts ?? this.signChannelPosts,
       reactionsOverRadio: reactionsOverRadio ?? this.reactionsOverRadio,
       appTheme: appTheme ?? this.appTheme,

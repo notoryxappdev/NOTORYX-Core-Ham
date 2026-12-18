@@ -14132,6 +14132,122 @@ class AppLocalizationsFr extends AppLocalizations {
       'La restauration a échoué, tous les réglages ont donc été remis comme avant. Rien n\'a changé.';
 
   @override
+  String get mapTrust_favoritesOnly => 'Favoris uniquement';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Masquer les nœuds sans étoile';
+
+  @override
+  String get ml_title => 'Carte sous forme de liste';
+
+  @override
+  String get ml_intro =>
+      'Tout ce qui est sur la carte en mots, le plus proche d\'abord. Les distances sont à vol d\'oiseau depuis votre radio. Une route est le trajet radio des messages, pas un chemin sur le terrain.';
+
+  @override
+  String get ml_nodes => 'Nœuds';
+
+  @override
+  String get ml_waypoints => 'Points de passage';
+
+  @override
+  String get ml_none => 'Aucun';
+
+  @override
+  String get ml_noOwnPosition =>
+      'Distance inconnue : votre radio n\'a pas de position';
+
+  @override
+  String ml_heard(String ago) {
+    return 'entendu $ago';
+  }
+
+  @override
+  String ml_distanceDir(String distance, String dir) {
+    String _temp0 = intl.Intl.selectLogic(dir, {
+      'n': 'nord',
+      'ne': 'nord-est',
+      'e': 'est',
+      'se': 'sud-est',
+      's': 'sud',
+      'sw': 'sud-ouest',
+      'w': 'ouest',
+      'nw': 'nord-ouest',
+      'other': '',
+    });
+    return '$distance au $_temp0';
+  }
+
+  @override
+  String get manualTrace_menuItem => 'Traçage de chemin par hachages';
+
+  @override
+  String get manualTrace_inputLabel => 'Hachages des répéteurs';
+
+  @override
+  String manualTrace_helper(String example) {
+    return 'Exemple : $example. Séparez par des virgules ou des espaces.';
+  }
+
+  @override
+  String manualTrace_previewTitle(int count) {
+    return 'Sauts ($count)';
+  }
+
+  @override
+  String get manualTrace_unknownNode => 'Nœud inconnu';
+
+  @override
+  String get manualTrace_run => 'Lancer le traçage de chemin';
+
+  @override
+  String get manualTrace_notConnected =>
+      'Connectez-vous à une radio pour lancer une trace';
+
+  @override
+  String get manualTrace_errorInvalidHex =>
+      'Seuls les caractères hexadécimaux (0-9, A-F) sont autorisés';
+
+  @override
+  String get manualTrace_errorOddLength =>
+      'Chaque hachage doit avoir un nombre pair de caractères hexadécimaux, correspondant à la taille du saut';
+
+  @override
+  String get manualTrace_errorMixedWidths =>
+      'Tous les hachages doivent avoir la même longueur';
+
+  @override
+  String get manualTrace_errorUnsupportedWidth =>
+      'Les hachages doivent faire 1, 2 ou 3 octets (2, 4 ou 6 caractères hexadécimaux)';
+
+  @override
+  String manualTrace_errorTooManyHops(int max) {
+    return 'Le chemin est trop long (maximum $max octets)';
+  }
+
+  @override
+  String get manualTrace_errorTraceTooLong =>
+      'Trop de sauts à tracer en une seule requête. Retirez des sauts ou choisissez « Tel que saisi ».';
+
+  @override
+  String get manualTrace_roundTrip => 'Aller-retour';
+
+  @override
+  String get manualTrace_asEntered => 'Tel que saisi';
+
+  @override
+  String get manualTrace_roundTripHint =>
+      'La trace passe par ces sauts et revient par le même chemin.';
+
+  @override
+  String get manualTrace_asEnteredHint =>
+      'La trace suit exactement ces sauts. Ajoutez vous-même les sauts du retour.';
+
+  @override
+  String get manualTrace_menuHint =>
+      'Saisissez les hachages des relais et tracez ce chemin, sans GPS';
+
+  @override
   String fieldOps_regionDamaged(int count) {
     return '$count fichiers de tuiles endommagés ont été supprimés (incomplets ou pas des images). Téléchargez à nouveau la zone pour les remplacer.';
   }

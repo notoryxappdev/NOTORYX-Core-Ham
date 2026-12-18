@@ -13941,6 +13941,121 @@ class AppLocalizationsEn extends AppLocalizations {
       'Restore failed, so every setting was put back as it was. Nothing changed.';
 
   @override
+  String get mapTrust_favoritesOnly => 'Favorites only';
+
+  @override
+  String get mapTrust_favoritesOnlyHint =>
+      'Hide every node you haven\'t starred';
+
+  @override
+  String get ml_title => 'Map as a list';
+
+  @override
+  String get ml_intro =>
+      'Everything on the map in words, nearest first. Distances are in a straight line from your radio. A route is how messages travel over the radio, not a path on the ground.';
+
+  @override
+  String get ml_nodes => 'Nodes';
+
+  @override
+  String get ml_waypoints => 'Waypoints';
+
+  @override
+  String get ml_none => 'None';
+
+  @override
+  String get ml_noOwnPosition => 'Distance unknown: your radio has no position';
+
+  @override
+  String ml_heard(String ago) {
+    return 'heard $ago';
+  }
+
+  @override
+  String ml_distanceDir(String distance, String dir) {
+    String _temp0 = intl.Intl.selectLogic(dir, {
+      'n': 'north',
+      'ne': 'north-east',
+      'e': 'east',
+      'se': 'south-east',
+      's': 'south',
+      'sw': 'south-west',
+      'w': 'west',
+      'nw': 'north-west',
+      'other': '',
+    });
+    return '$distance $_temp0';
+  }
+
+  @override
+  String get manualTrace_menuItem => 'Path trace by hashes';
+
+  @override
+  String get manualTrace_inputLabel => 'Repeater hashes';
+
+  @override
+  String manualTrace_helper(String example) {
+    return 'Example: $example. Separate with commas or spaces.';
+  }
+
+  @override
+  String manualTrace_previewTitle(int count) {
+    return 'Hops ($count)';
+  }
+
+  @override
+  String get manualTrace_unknownNode => 'Unknown node';
+
+  @override
+  String get manualTrace_run => 'Run path trace';
+
+  @override
+  String get manualTrace_notConnected => 'Connect to a radio to run a trace';
+
+  @override
+  String get manualTrace_errorInvalidHex =>
+      'Only hex characters (0-9, A-F) are allowed';
+
+  @override
+  String get manualTrace_errorOddLength =>
+      'Each hash needs an even number of hex characters, matching the hop size';
+
+  @override
+  String get manualTrace_errorMixedWidths =>
+      'All hashes must be the same length';
+
+  @override
+  String get manualTrace_errorUnsupportedWidth =>
+      'Hashes must be 1, 2 or 3 bytes (2, 4 or 6 hex characters)';
+
+  @override
+  String manualTrace_errorTooManyHops(int max) {
+    return 'Path is too long (maximum $max bytes)';
+  }
+
+  @override
+  String get manualTrace_errorTraceTooLong =>
+      'Too many hops to trace in one request. Remove some hops or choose As entered.';
+
+  @override
+  String get manualTrace_roundTrip => 'Round trip';
+
+  @override
+  String get manualTrace_asEntered => 'As entered';
+
+  @override
+  String get manualTrace_roundTripHint =>
+      'The trace goes out through these hops and comes back the same way.';
+
+  @override
+  String get manualTrace_asEnteredHint =>
+      'The trace follows these hops exactly. Add the hops back to you yourself.';
+
+  @override
+  String get manualTrace_menuHint =>
+      'Type repeater hashes and trace that path, no GPS needed';
+
+  @override
   String fieldOps_regionDamaged(int count) {
     return '$count damaged tile files were removed (cut short or not images). Download the area again to replace them.';
   }

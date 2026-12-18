@@ -14126,6 +14126,122 @@ class AppLocalizationsPl extends AppLocalizations {
       'Przywracanie nie powiodło się, więc wszystkie ustawienia wróciły do poprzedniego stanu. Nic się nie zmieniło.';
 
   @override
+  String get mapTrust_favoritesOnly => 'Tylko ulubione';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Ukryj węzły bez gwiazdki';
+
+  @override
+  String get ml_title => 'Mapa jako lista';
+
+  @override
+  String get ml_intro =>
+      'Wszystko z mapy słowami, najbliższe najpierw. Odległości w linii prostej od twojego radia. Trasa to droga wiadomości przez radio, a nie ścieżka w terenie.';
+
+  @override
+  String get ml_nodes => 'Węzły';
+
+  @override
+  String get ml_waypoints => 'Punkty trasy';
+
+  @override
+  String get ml_none => 'Brak';
+
+  @override
+  String get ml_noOwnPosition =>
+      'Odległość nieznana: twoje radio nie ma pozycji';
+
+  @override
+  String ml_heard(String ago) {
+    return 'słyszany $ago';
+  }
+
+  @override
+  String ml_distanceDir(String distance, String dir) {
+    String _temp0 = intl.Intl.selectLogic(dir, {
+      'n': 'północ',
+      'ne': 'północny wschód',
+      'e': 'wschód',
+      'se': 'południowy wschód',
+      's': 'południe',
+      'sw': 'południowy zachód',
+      'w': 'zachód',
+      'nw': 'północny zachód',
+      'other': '',
+    });
+    return '$distance, kierunek: $_temp0';
+  }
+
+  @override
+  String get manualTrace_menuItem => 'Śledzenie ścieżki po hashach';
+
+  @override
+  String get manualTrace_inputLabel => 'Hasze przekaźników';
+
+  @override
+  String manualTrace_helper(String example) {
+    return 'Przykład: $example. Oddziel przecinkami lub spacjami.';
+  }
+
+  @override
+  String manualTrace_previewTitle(int count) {
+    return 'Skoki ($count)';
+  }
+
+  @override
+  String get manualTrace_unknownNode => 'Nieznany węzeł';
+
+  @override
+  String get manualTrace_run => 'Uruchom śledzenie ścieżki';
+
+  @override
+  String get manualTrace_notConnected =>
+      'Połącz się z radiem, aby uruchomić śledzenie';
+
+  @override
+  String get manualTrace_errorInvalidHex =>
+      'Dozwolone są tylko znaki szesnastkowe (0-9, A-F)';
+
+  @override
+  String get manualTrace_errorOddLength =>
+      'Każdy hasz musi mieć parzystą liczbę znaków szesnastkowych, zgodną z rozmiarem skoku';
+
+  @override
+  String get manualTrace_errorMixedWidths =>
+      'Wszystkie hasze muszą mieć tę samą długość';
+
+  @override
+  String get manualTrace_errorUnsupportedWidth =>
+      'Hasze muszą mieć 1, 2 lub 3 bajty (2, 4 lub 6 znaków szesnastkowych)';
+
+  @override
+  String manualTrace_errorTooManyHops(int max) {
+    return 'Ścieżka jest zbyt długa (maksymalnie $max bajtów)';
+  }
+
+  @override
+  String get manualTrace_errorTraceTooLong =>
+      'Zbyt wiele skoków do prześledzenia w jednym żądaniu. Usuń część skoków lub wybierz „Jak wprowadzono”.';
+
+  @override
+  String get manualTrace_roundTrip => 'Tam i z powrotem';
+
+  @override
+  String get manualTrace_asEntered => 'Jak wprowadzono';
+
+  @override
+  String get manualTrace_roundTripHint =>
+      'Śledzenie idzie przez te skoki i wraca tą samą drogą.';
+
+  @override
+  String get manualTrace_asEnteredHint =>
+      'Śledzenie przechodzi dokładnie przez te skoki. Skoki powrotne do siebie dodaj samodzielnie.';
+
+  @override
+  String get manualTrace_menuHint =>
+      'Wpisz hashe przekaźników i prześledź tę ścieżkę, bez GPS';
+
+  @override
   String fieldOps_regionDamaged(int count) {
     return 'Usunięto $count uszkodzonych plików kafelków (niepełne lub nie są obrazami). Pobierz obszar ponownie, aby je zastąpić.';
   }

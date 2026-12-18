@@ -14087,6 +14087,122 @@ class AppLocalizationsEs extends AppLocalizations {
       'La restauración falló, así que todos los ajustes volvieron a como estaban. No cambió nada.';
 
   @override
+  String get mapTrust_favoritesOnly => 'Solo favoritos';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Oculta los nodos sin estrella';
+
+  @override
+  String get ml_title => 'Mapa como lista';
+
+  @override
+  String get ml_intro =>
+      'Todo lo del mapa en palabras, lo más cercano primero. Las distancias son en línea recta desde tu radio. Una ruta es cómo viajan los mensajes por radio, no un camino en el terreno.';
+
+  @override
+  String get ml_nodes => 'Nodos';
+
+  @override
+  String get ml_waypoints => 'Puntos de ruta';
+
+  @override
+  String get ml_none => 'Ninguno';
+
+  @override
+  String get ml_noOwnPosition =>
+      'Distancia desconocida: tu radio no tiene posición';
+
+  @override
+  String ml_heard(String ago) {
+    return 'escuchado $ago';
+  }
+
+  @override
+  String ml_distanceDir(String distance, String dir) {
+    String _temp0 = intl.Intl.selectLogic(dir, {
+      'n': 'norte',
+      'ne': 'noreste',
+      'e': 'este',
+      'se': 'sureste',
+      's': 'sur',
+      'sw': 'suroeste',
+      'w': 'oeste',
+      'nw': 'noroeste',
+      'other': '',
+    });
+    return '$distance al $_temp0';
+  }
+
+  @override
+  String get manualTrace_menuItem => 'Traza de ruta por hashes';
+
+  @override
+  String get manualTrace_inputLabel => 'Hashes de repetidores';
+
+  @override
+  String manualTrace_helper(String example) {
+    return 'Ejemplo: $example. Separa con comas o espacios.';
+  }
+
+  @override
+  String manualTrace_previewTitle(int count) {
+    return 'Saltos ($count)';
+  }
+
+  @override
+  String get manualTrace_unknownNode => 'Nodo desconocido';
+
+  @override
+  String get manualTrace_run => 'Ejecutar traza de ruta';
+
+  @override
+  String get manualTrace_notConnected =>
+      'Conéctate a una radio para ejecutar una traza';
+
+  @override
+  String get manualTrace_errorInvalidHex =>
+      'Solo se permiten caracteres hexadecimales (0-9, A-F)';
+
+  @override
+  String get manualTrace_errorOddLength =>
+      'Cada hash necesita un número par de caracteres hexadecimales, acorde al tamaño del salto';
+
+  @override
+  String get manualTrace_errorMixedWidths =>
+      'Todos los hashes deben tener la misma longitud';
+
+  @override
+  String get manualTrace_errorUnsupportedWidth =>
+      'Los hashes deben ser de 1, 2 o 3 bytes (2, 4 o 6 caracteres hexadecimales)';
+
+  @override
+  String manualTrace_errorTooManyHops(int max) {
+    return 'La ruta es demasiado larga (máximo $max bytes)';
+  }
+
+  @override
+  String get manualTrace_errorTraceTooLong =>
+      'Demasiados saltos para trazar en una sola solicitud. Quita algunos saltos o elige «Tal como se introdujo».';
+
+  @override
+  String get manualTrace_roundTrip => 'Ida y vuelta';
+
+  @override
+  String get manualTrace_asEntered => 'Tal como se introdujo';
+
+  @override
+  String get manualTrace_roundTripHint =>
+      'La traza sale por estos saltos y vuelve por el mismo camino.';
+
+  @override
+  String get manualTrace_asEnteredHint =>
+      'La traza sigue estos saltos exactamente. Añade tú mismo los saltos de vuelta hacia ti.';
+
+  @override
+  String get manualTrace_menuHint =>
+      'Escribe los hashes de los repetidores y traza esa ruta, sin GPS';
+
+  @override
   String fieldOps_regionDamaged(int count) {
     return 'Se eliminaron $count archivos de teselas dañados (incompletos o que no son imágenes). Descarga la zona de nuevo para reemplazarlos.';
   }

@@ -19,6 +19,7 @@ import '../widgets/instrument.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/node_sheet.dart';
 import 'discovery_screen.dart';
+import 'manual_path_trace_screen.dart';
 import 'map_screen.dart';
 
 class BastionPathHubScreen extends StatefulWidget {
@@ -186,6 +187,13 @@ class _BastionPathHubScreenState extends State<BastionPathHubScreen> {
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const DiscoveryScreen()),
                   ),
+                ),
+                MeshNavRow(
+                  key: const ValueKey('open-manual-path-trace'),
+                  icon: Icons.tag,
+                  title: l10n.manualTrace_menuItem,
+                  subtitle: l10n.manualTrace_menuHint,
+                  onTap: () => ManualPathTraceScreen.open(context),
                 ),
               ],
             ),

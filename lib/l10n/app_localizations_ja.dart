@@ -13478,6 +13478,116 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bk_rolledBack => '復元に失敗したため、すべての設定を元に戻しました。何も変更されていません。';
 
   @override
+  String get mapTrust_favoritesOnly => 'お気に入りのみ';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => '星を付けていないノードを隠す';
+
+  @override
+  String get ml_title => 'リスト表示の地図';
+
+  @override
+  String get ml_intro =>
+      '地図上のすべてを言葉で、近い順に表示します。距離は無線機からの直線距離です。経路は無線でのメッセージの伝わり方であり、地上の道ではありません。';
+
+  @override
+  String get ml_nodes => 'ノード';
+
+  @override
+  String get ml_waypoints => 'ウェイポイント';
+
+  @override
+  String get ml_none => 'なし';
+
+  @override
+  String get ml_noOwnPosition => '距離不明: 無線機に位置情報がありません';
+
+  @override
+  String ml_heard(String ago) {
+    return '受信 $ago';
+  }
+
+  @override
+  String ml_distanceDir(String distance, String dir) {
+    String _temp0 = intl.Intl.selectLogic(dir, {
+      'n': '北',
+      'ne': '北東',
+      'e': '東',
+      'se': '南東',
+      's': '南',
+      'sw': '南西',
+      'w': '西',
+      'nw': '北西',
+      'other': '',
+    });
+    return '$_temp0へ$distance';
+  }
+
+  @override
+  String get manualTrace_menuItem => 'ハッシュで経路追跡';
+
+  @override
+  String get manualTrace_inputLabel => 'リピーターのハッシュ';
+
+  @override
+  String manualTrace_helper(String example) {
+    return '例: $example。カンマまたはスペースで区切ってください。';
+  }
+
+  @override
+  String manualTrace_previewTitle(int count) {
+    return 'ホップ ($count)';
+  }
+
+  @override
+  String get manualTrace_unknownNode => '不明なノード';
+
+  @override
+  String get manualTrace_run => '経路トレースを実行';
+
+  @override
+  String get manualTrace_notConnected => 'トレースを実行するには無線機に接続してください';
+
+  @override
+  String get manualTrace_errorInvalidHex => '16進数の文字(0-9、A-F)のみ使用できます';
+
+  @override
+  String get manualTrace_errorOddLength =>
+      '各ハッシュはホップのサイズに合わせて、16進数の文字数が偶数である必要があります';
+
+  @override
+  String get manualTrace_errorMixedWidths => 'すべてのハッシュは同じ長さにしてください';
+
+  @override
+  String get manualTrace_errorUnsupportedWidth =>
+      'ハッシュは1、2、3バイト(16進数で2、4、6文字)にしてください';
+
+  @override
+  String manualTrace_errorTooManyHops(int max) {
+    return '経路が長すぎます(最大 $max バイト)';
+  }
+
+  @override
+  String get manualTrace_errorTraceTooLong =>
+      '1回のリクエストでトレースできるホップ数を超えています。ホップを減らすか、「入力どおり」を選んでください。';
+
+  @override
+  String get manualTrace_roundTrip => '往復';
+
+  @override
+  String get manualTrace_asEntered => '入力どおり';
+
+  @override
+  String get manualTrace_roundTripHint => 'トレースはこれらのホップを経由して送信され、同じ経路で戻ってきます。';
+
+  @override
+  String get manualTrace_asEnteredHint =>
+      'トレースはこれらのホップをそのとおりにたどります。自分へ戻るホップは自分で追加してください。';
+
+  @override
+  String get manualTrace_menuHint => 'リピーターのハッシュを入力して経路をトレース（GPS不要）';
+
+  @override
   String fieldOps_regionDamaged(int count) {
     return '破損したタイルファイル$count件を削除しました(途中で切れているか画像ではありません)。置き換えるにはエリアを再ダウンロードしてください。';
   }

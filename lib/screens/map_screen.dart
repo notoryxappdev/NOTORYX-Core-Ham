@@ -48,6 +48,7 @@ import '../helpers/snack_bar_builder.dart';
 import 'repeater_hub_screen.dart';
 import 'settings_screen.dart';
 import 'line_of_sight_map_screen.dart';
+import 'map_list_screen.dart';
 import '../widgets/ui/mesh_states.dart';
 import 'node_compass_screen.dart';
 import '../widgets/node_avatar.dart';
@@ -813,6 +814,24 @@ class _MapScreenState extends State<MapScreen> {
               actions: [
                 PopupMenuButton(
                   itemBuilder: (context) => [
+                    PopupMenuItem(
+                      key: const ValueKey('map-as-list'),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.format_list_bulleted),
+                          const SizedBox(width: 8),
+                          Text(context.l10n.ml_title),
+                        ],
+                      ),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => MapListScreen(
+                            waypoints:
+                                waypointStore?.waypoints.toList() ?? const [],
+                          ),
+                        ),
+                      ),
+                    ),
                     if (!_isBuildingPathTrace &&
                         connector.selfLatitude != null &&
                         connector.selfLongitude != null)
@@ -1550,6 +1569,13 @@ class _MapScreenState extends State<MapScreen> {
       }
 
       if (contact.type == advTypeChat && _isBuildingPathTrace) {
+        addContact = false;
+      }
+
+      // Trusted only: hide every node that isn't a favourite.
+      if (settings.mapFavoritesOnly &&
+          !contact.isFavorite &&
+          !_isBuildingPathTrace) {
         addContact = false;
       }
 
@@ -3763,6 +3789,17 @@ class _MapScreenState extends State<MapScreen> {
                           ),
                         ),
                         SectionHeader(sheetContext.l10n.map_nodeTypes),
+                        SwitchListTile(
+                          secondary: const Icon(Icons.star_outline),
+                          title: Text(sheetContext.l10n.mapTrust_favoritesOnly),
+                          subtitle: Text(
+                            sheetContext.l10n.mapTrust_favoritesOnlyHint,
+                          ),
+                          value: settings.mapFavoritesOnly,
+                          dense: true,
+                          onChanged: (value) =>
+                              service.setMapFavoritesOnly(value),
+                        ),
                         SwitchListTile(
                           title: Text(sheetContext.l10n.map_chatNodes),
                           value: settings.mapShowChatNodes,

@@ -14040,6 +14040,122 @@ class AppLocalizationsNl extends AppLocalizations {
       'Herstellen is mislukt, dus alle instellingen zijn teruggezet zoals ze waren. Er is niets veranderd.';
 
   @override
+  String get mapTrust_favoritesOnly => 'Alleen favorieten';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Verberg nodes zonder ster';
+
+  @override
+  String get ml_title => 'Kaart als lijst';
+
+  @override
+  String get ml_intro =>
+      'Alles op de kaart in woorden, het dichtstbij eerst. Afstanden zijn hemelsbreed vanaf je radio. Een route is hoe berichten via de radio reizen, geen pad in het terrein.';
+
+  @override
+  String get ml_nodes => 'Knooppunten';
+
+  @override
+  String get ml_waypoints => 'Waypoints';
+
+  @override
+  String get ml_none => 'Geen';
+
+  @override
+  String get ml_noOwnPosition =>
+      'Afstand onbekend: je radio heeft geen positie';
+
+  @override
+  String ml_heard(String ago) {
+    return 'gehoord $ago';
+  }
+
+  @override
+  String ml_distanceDir(String distance, String dir) {
+    String _temp0 = intl.Intl.selectLogic(dir, {
+      'n': 'noord',
+      'ne': 'noordoost',
+      'e': 'oost',
+      'se': 'zuidoost',
+      's': 'zuid',
+      'sw': 'zuidwest',
+      'w': 'west',
+      'nw': 'noordwest',
+      'other': '',
+    });
+    return '$distance naar het $_temp0';
+  }
+
+  @override
+  String get manualTrace_menuItem => 'Padtrace via hashes';
+
+  @override
+  String get manualTrace_inputLabel => 'Repeater-hashes';
+
+  @override
+  String manualTrace_helper(String example) {
+    return 'Voorbeeld: $example. Scheid met komma\'s of spaties.';
+  }
+
+  @override
+  String manualTrace_previewTitle(int count) {
+    return 'Hops ($count)';
+  }
+
+  @override
+  String get manualTrace_unknownNode => 'Onbekende node';
+
+  @override
+  String get manualTrace_run => 'Padtrace uitvoeren';
+
+  @override
+  String get manualTrace_notConnected =>
+      'Maak verbinding met een radio om een trace uit te voeren';
+
+  @override
+  String get manualTrace_errorInvalidHex =>
+      'Alleen hex-tekens (0-9, A-F) zijn toegestaan';
+
+  @override
+  String get manualTrace_errorOddLength =>
+      'Elke hash heeft een even aantal hex-tekens nodig, passend bij de hopgrootte';
+
+  @override
+  String get manualTrace_errorMixedWidths =>
+      'Alle hashes moeten even lang zijn';
+
+  @override
+  String get manualTrace_errorUnsupportedWidth =>
+      'Hashes moeten 1, 2 of 3 bytes zijn (2, 4 of 6 hex-tekens)';
+
+  @override
+  String manualTrace_errorTooManyHops(int max) {
+    return 'Pad is te lang (maximaal $max bytes)';
+  }
+
+  @override
+  String get manualTrace_errorTraceTooLong =>
+      'Te veel hops om in één verzoek te tracen. Verwijder enkele hops of kies „Zoals ingevoerd”.';
+
+  @override
+  String get manualTrace_roundTrip => 'Heen en terug';
+
+  @override
+  String get manualTrace_asEntered => 'Zoals ingevoerd';
+
+  @override
+  String get manualTrace_roundTripHint =>
+      'De trace gaat via deze hops heen en komt op dezelfde weg terug.';
+
+  @override
+  String get manualTrace_asEnteredHint =>
+      'De trace volgt precies deze hops. Voeg zelf de hops terug naar jou toe.';
+
+  @override
+  String get manualTrace_menuHint =>
+      'Typ repeater-hashes en volg dat pad, zonder gps';
+
+  @override
   String fieldOps_regionDamaged(int count) {
     return '$count beschadigde tegelbestanden zijn verwijderd (afgebroken of geen afbeelding). Download het gebied opnieuw om ze te vervangen.';
   }

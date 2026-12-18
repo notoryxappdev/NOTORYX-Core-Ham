@@ -13492,6 +13492,115 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bk_rolledBack => '복원에 실패하여 모든 설정을 원래대로 되돌렸습니다. 변경된 것은 없습니다.';
 
   @override
+  String get mapTrust_favoritesOnly => '즐겨찾기만';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => '별표하지 않은 노드 숨기기';
+
+  @override
+  String get ml_title => '목록으로 보는 지도';
+
+  @override
+  String get ml_intro =>
+      '지도의 모든 것을 가까운 순서대로 글로 보여 줍니다. 거리는 무전기로부터의 직선거리입니다. 경로는 메시지가 무선으로 전달되는 방식이며 지상의 길이 아닙니다.';
+
+  @override
+  String get ml_nodes => '노드';
+
+  @override
+  String get ml_waypoints => '경유지';
+
+  @override
+  String get ml_none => '없음';
+
+  @override
+  String get ml_noOwnPosition => '거리 알 수 없음: 무전기에 위치가 없습니다';
+
+  @override
+  String ml_heard(String ago) {
+    return '수신 $ago';
+  }
+
+  @override
+  String ml_distanceDir(String distance, String dir) {
+    String _temp0 = intl.Intl.selectLogic(dir, {
+      'n': '북',
+      'ne': '북동',
+      'e': '동',
+      'se': '남동',
+      's': '남',
+      'sw': '남서',
+      'w': '서',
+      'nw': '북서',
+      'other': '',
+    });
+    return '$_temp0쪽 $distance';
+  }
+
+  @override
+  String get manualTrace_menuItem => '해시로 경로 추적';
+
+  @override
+  String get manualTrace_inputLabel => '리피터 해시';
+
+  @override
+  String manualTrace_helper(String example) {
+    return '예: $example. 쉼표 또는 공백으로 구분하세요.';
+  }
+
+  @override
+  String manualTrace_previewTitle(int count) {
+    return '홉 ($count)';
+  }
+
+  @override
+  String get manualTrace_unknownNode => '알 수 없는 노드';
+
+  @override
+  String get manualTrace_run => '경로 추적 실행';
+
+  @override
+  String get manualTrace_notConnected => '추적을 실행하려면 무선 장치에 연결하세요';
+
+  @override
+  String get manualTrace_errorInvalidHex => '16진수 문자(0-9, A-F)만 사용할 수 있습니다';
+
+  @override
+  String get manualTrace_errorOddLength => '각 해시는 홉 크기에 맞게 16진수 문자 수가 짝수여야 합니다';
+
+  @override
+  String get manualTrace_errorMixedWidths => '모든 해시의 길이가 같아야 합니다';
+
+  @override
+  String get manualTrace_errorUnsupportedWidth =>
+      '해시는 1, 2 또는 3바이트(16진수 2, 4 또는 6자)여야 합니다';
+
+  @override
+  String manualTrace_errorTooManyHops(int max) {
+    return '경로가 너무 깁니다(최대 $max바이트)';
+  }
+
+  @override
+  String get manualTrace_errorTraceTooLong =>
+      '한 번의 요청으로 추적하기에는 홉이 너무 많습니다. 홉을 줄이거나 “입력한 대로”를 선택하세요.';
+
+  @override
+  String get manualTrace_roundTrip => '왕복';
+
+  @override
+  String get manualTrace_asEntered => '입력한 대로';
+
+  @override
+  String get manualTrace_roundTripHint => '추적이 이 홉들을 거쳐 나갔다가 같은 경로로 돌아옵니다.';
+
+  @override
+  String get manualTrace_asEnteredHint =>
+      '추적이 이 홉들을 그대로 따라갑니다. 나에게 돌아오는 홉은 직접 추가하세요.';
+
+  @override
+  String get manualTrace_menuHint => '리피터 해시를 입력해 경로를 추적합니다. GPS가 필요 없습니다';
+
+  @override
   String fieldOps_regionDamaged(int count) {
     return '손상된 타일 파일 $count개를 삭제했습니다(잘렸거나 이미지가 아님). 교체하려면 지역을 다시 다운로드하세요.';
   }

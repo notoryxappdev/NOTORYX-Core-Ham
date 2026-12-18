@@ -14055,6 +14055,121 @@ class AppLocalizationsSk extends AppLocalizations {
       'Obnovenie zlyhalo, preto sa všetky nastavenia vrátili do pôvodného stavu. Nič sa nezmenilo.';
 
   @override
+  String get mapTrust_favoritesOnly => 'Iba obľúbené';
+
+  @override
+  String get mapTrust_favoritesOnlyHint => 'Skryť uzly bez hviezdičky';
+
+  @override
+  String get ml_title => 'Mapa ako zoznam';
+
+  @override
+  String get ml_intro =>
+      'Všetko z mapy slovami, najbližšie najprv. Vzdialenosti sú vzdušnou čiarou od vášho rádia. Trasa je cesta správ cez rádio, nie chodník v teréne.';
+
+  @override
+  String get ml_nodes => 'Uzly';
+
+  @override
+  String get ml_waypoints => 'Body trasy';
+
+  @override
+  String get ml_none => 'Žiadne';
+
+  @override
+  String get ml_noOwnPosition => 'Vzdialenosť neznáma: vaše rádio nemá polohu';
+
+  @override
+  String ml_heard(String ago) {
+    return 'počutý $ago';
+  }
+
+  @override
+  String ml_distanceDir(String distance, String dir) {
+    String _temp0 = intl.Intl.selectLogic(dir, {
+      'n': 'sever',
+      'ne': 'severovýchod',
+      'e': 'východ',
+      'se': 'juhovýchod',
+      's': 'juh',
+      'sw': 'juhozápad',
+      'w': 'západ',
+      'nw': 'severozápad',
+      'other': '',
+    });
+    return '$distance, smer: $_temp0';
+  }
+
+  @override
+  String get manualTrace_menuItem => 'Sledovanie cesty podľa hashov';
+
+  @override
+  String get manualTrace_inputLabel => 'Hashe opakovačov';
+
+  @override
+  String manualTrace_helper(String example) {
+    return 'Príklad: $example. Oddeľte čiarkami alebo medzerami.';
+  }
+
+  @override
+  String manualTrace_previewTitle(int count) {
+    return 'Skoky ($count)';
+  }
+
+  @override
+  String get manualTrace_unknownNode => 'Neznámy uzol';
+
+  @override
+  String get manualTrace_run => 'Spustiť sledovanie cesty';
+
+  @override
+  String get manualTrace_notConnected =>
+      'Na spustenie sledovania sa pripojte k rádiu';
+
+  @override
+  String get manualTrace_errorInvalidHex =>
+      'Povolené sú iba hexadecimálne znaky (0-9, A-F)';
+
+  @override
+  String get manualTrace_errorOddLength =>
+      'Každý hash potrebuje párny počet hexadecimálnych znakov zodpovedajúci veľkosti skoku';
+
+  @override
+  String get manualTrace_errorMixedWidths =>
+      'Všetky hashe musia mať rovnakú dĺžku';
+
+  @override
+  String get manualTrace_errorUnsupportedWidth =>
+      'Hashe musia mať 1, 2 alebo 3 bajty (2, 4 alebo 6 hexadecimálnych znakov)';
+
+  @override
+  String manualTrace_errorTooManyHops(int max) {
+    return 'Cesta je príliš dlhá (maximum $max bajtov)';
+  }
+
+  @override
+  String get manualTrace_errorTraceTooLong =>
+      'Príliš veľa skokov na sledovanie v jednej požiadavke. Odstráňte niektoré skoky alebo zvoľte „Podľa zadania“.';
+
+  @override
+  String get manualTrace_roundTrip => 'Tam a späť';
+
+  @override
+  String get manualTrace_asEntered => 'Podľa zadania';
+
+  @override
+  String get manualTrace_roundTripHint =>
+      'Sledovanie prejde cez tieto skoky a vráti sa rovnakou cestou.';
+
+  @override
+  String get manualTrace_asEnteredHint =>
+      'Sledovanie presne prejde cez tieto skoky. Skoky späť k sebe pridajte sami.';
+
+  @override
+  String get manualTrace_menuHint =>
+      'Zadajte hashe opakovačov a sledujte túto cestu, bez GPS';
+
+  @override
   String fieldOps_regionDamaged(int count) {
     return 'Odstránených $count poškodených súborov dlaždíc (neúplné alebo nie sú obrázky). Stiahnite oblasť znova, aby ste ich nahradili.';
   }

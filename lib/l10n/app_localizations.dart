@@ -23163,6 +23163,174 @@ abstract class AppLocalizations {
   /// **'Restore failed, so every setting was put back as it was. Nothing changed.'**
   String get bk_rolledBack;
 
+  /// No description provided for @mapTrust_favoritesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites only'**
+  String get mapTrust_favoritesOnly;
+
+  /// No description provided for @mapTrust_favoritesOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide every node you haven\'t starred'**
+  String get mapTrust_favoritesOnlyHint;
+
+  /// No description provided for @ml_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Map as a list'**
+  String get ml_title;
+
+  /// No description provided for @ml_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything on the map in words, nearest first. Distances are in a straight line from your radio. A route is how messages travel over the radio, not a path on the ground.'**
+  String get ml_intro;
+
+  /// No description provided for @ml_nodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Nodes'**
+  String get ml_nodes;
+
+  /// No description provided for @ml_waypoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Waypoints'**
+  String get ml_waypoints;
+
+  /// No description provided for @ml_none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get ml_none;
+
+  /// No description provided for @ml_noOwnPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance unknown: your radio has no position'**
+  String get ml_noOwnPosition;
+
+  /// No description provided for @ml_heard.
+  ///
+  /// In en, this message translates to:
+  /// **'heard {ago}'**
+  String ml_heard(String ago);
+
+  /// No description provided for @ml_distanceDir.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} {dir, select, n{north} ne{north-east} e{east} se{south-east} s{south} sw{south-west} w{west} nw{north-west} other{}}'**
+  String ml_distanceDir(String distance, String dir);
+
+  /// No description provided for @manualTrace_menuItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Path trace by hashes'**
+  String get manualTrace_menuItem;
+
+  /// No description provided for @manualTrace_inputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeater hashes'**
+  String get manualTrace_inputLabel;
+
+  /// No description provided for @manualTrace_helper.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: {example}. Separate with commas or spaces.'**
+  String manualTrace_helper(String example);
+
+  /// No description provided for @manualTrace_previewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hops ({count})'**
+  String manualTrace_previewTitle(int count);
+
+  /// No description provided for @manualTrace_unknownNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown node'**
+  String get manualTrace_unknownNode;
+
+  /// No description provided for @manualTrace_run.
+  ///
+  /// In en, this message translates to:
+  /// **'Run path trace'**
+  String get manualTrace_run;
+
+  /// No description provided for @manualTrace_notConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to a radio to run a trace'**
+  String get manualTrace_notConnected;
+
+  /// No description provided for @manualTrace_errorInvalidHex.
+  ///
+  /// In en, this message translates to:
+  /// **'Only hex characters (0-9, A-F) are allowed'**
+  String get manualTrace_errorInvalidHex;
+
+  /// No description provided for @manualTrace_errorOddLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Each hash needs an even number of hex characters, matching the hop size'**
+  String get manualTrace_errorOddLength;
+
+  /// No description provided for @manualTrace_errorMixedWidths.
+  ///
+  /// In en, this message translates to:
+  /// **'All hashes must be the same length'**
+  String get manualTrace_errorMixedWidths;
+
+  /// No description provided for @manualTrace_errorUnsupportedWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Hashes must be 1, 2 or 3 bytes (2, 4 or 6 hex characters)'**
+  String get manualTrace_errorUnsupportedWidth;
+
+  /// No description provided for @manualTrace_errorTooManyHops.
+  ///
+  /// In en, this message translates to:
+  /// **'Path is too long (maximum {max} bytes)'**
+  String manualTrace_errorTooManyHops(int max);
+
+  /// No description provided for @manualTrace_errorTraceTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many hops to trace in one request. Remove some hops or choose As entered.'**
+  String get manualTrace_errorTraceTooLong;
+
+  /// No description provided for @manualTrace_roundTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Round trip'**
+  String get manualTrace_roundTrip;
+
+  /// No description provided for @manualTrace_asEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'As entered'**
+  String get manualTrace_asEntered;
+
+  /// No description provided for @manualTrace_roundTripHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The trace goes out through these hops and comes back the same way.'**
+  String get manualTrace_roundTripHint;
+
+  /// No description provided for @manualTrace_asEnteredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The trace follows these hops exactly. Add the hops back to you yourself.'**
+  String get manualTrace_asEnteredHint;
+
+  /// No description provided for @manualTrace_menuHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type repeater hashes and trace that path, no GPS needed'**
+  String get manualTrace_menuHint;
+
   /// No description provided for @fieldOps_regionDamaged.
   ///
   /// In en, this message translates to:

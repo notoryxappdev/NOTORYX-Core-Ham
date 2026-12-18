@@ -826,24 +826,39 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
         _targetContactIsGuessed = targetGuessed;
 
         _points = <LatLng>[];
+        // SNR of the leg into each plotted point, aligned with [_points]; a
+        // leg that skips unplotted hops takes the weakest of them. The first
+        // point has no leg into it.
+        final pointSnrs = <double?>[];
         if (connector.selfLatitude != null && connector.selfLongitude != null) {
           _points.add(
             LatLng(connector.selfLatitude!, connector.selfLongitude!),
           );
+          pointSnrs.add(null);
         }
+        double? pendingSnr;
         String hopLast = '';
         String hopLastLast = '';
-        for (final hop in _traceData!.pathData) {
+        for (final (i, hop) in _traceData!.pathData.indexed) {
           final hopKey = _hopKey(hop);
           if (hopKey == hopLastLast && widget.flipPathAround) {
             break; //skip duplicate hops in round-trip paths
           }
+          pendingSnr = weakerSnr(
+            pendingSnr,
+            i < _traceData!.snrData.length ? _traceData!.snrData[i] : null,
+          );
+          LatLng? point;
           final contact = _traceData!.pathContacts[hopKey];
           if (contact != null && contact.hasLocation) {
-            _points.add(LatLng(contact.latitude!, contact.longitude!));
+            point = LatLng(contact.latitude!, contact.longitude!);
           } else {
-            final inferred = inferredPositions[hopKey];
-            if (inferred != null) _points.add(inferred);
+            point = inferredPositions[hopKey];
+          }
+          if (point != null) {
+            _points.add(point);
+            pointSnrs.add(_points.length > 1 ? pendingSnr : null);
+            pendingSnr = null;
           }
           hopLastLast = hopLast;
           hopLast = hopKey;
@@ -851,17 +866,20 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
         if (targetPos != null) {
           if (_targetContact != null && _targetContact!.type == advTypeChat) {
             _points.add(targetPos);
+            pointSnrs.add(null);
           }
         }
-        _polylines = _points.length > 1
-            ? [
-                Polyline(
-                  points: _points,
-                  strokeWidth: 4,
-                  color: Colors.blueAccent,
-                ),
-              ]
-            : <Polyline>[];
+        final sf = connector.currentSf;
+        _polylines = [
+          for (var i = 1; i < _points.length; i++)
+            Polyline(
+              points: [_points[i - 1], _points[i]],
+              strokeWidth: 4,
+              color: pointSnrs[i] == null
+                  ? Colors.blueAccent
+                  : snrUiFromSNR(pointSnrs[i], sf).color,
+            ),
+        ];
 
         _initialCenter = _points.isNotEmpty
             ? _points.first
